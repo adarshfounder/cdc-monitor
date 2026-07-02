@@ -137,14 +137,26 @@ repo active during the season, but re-enable it manually after long gaps.
 
 ## Troubleshooting
 
-**"Timed out while fetching OTP" / OTP email not found**
-- `token.json` must belong to the Gmail account where ERP OTP mails arrive.
+**Stuck at "Waiting for OTP" / timed out fetching OTP**
+- First, run the diagnostic (locally with your `.env`, or read the Actions
+  log — the monitor prints the same info):
+
+  ```bash
+  python erp_session.py --check-gmail
+  ```
+
+  It prints **which Google account `token.json` reads** and whether that
+  mailbox contains any ERP OTP mails. The most common cause: the token was
+  generated for the wrong account. ERP sends OTPs to the address registered
+  in ERP (often the institute `@kgpian.iitkgp.ac.in` mail, not a personal
+  Gmail). Log into *that* Google account, redo README step 2 there
+  (it's Google Workspace, so Gmail API setup works the same), regenerate
+  `token.json`, and update the `GMAIL_TOKEN_JSON` secret.
 - If the OAuth app is still in "Testing" status the token dies after 7
   days — publish the app (step 2.4) and regenerate `token.json`, then
   update the `GMAIL_TOKEN_JSON` secret.
-- Check the OTP mail actually arrives with subject
-  "OTP for Sign In in ERP Portal of IIT Kharagpur" (the package searches
-  exactly that) and isn't filtered to spam.
+- The monitor searches spam/trash too and gives up after `OTP_TIMEOUT`
+  seconds (default 300), sending a failure alert instead of hanging.
 
 **Parsing looks wrong / "Skipping malformed row" / ERP layout changed**
 - The cell positions in `fetch.py` mirror metakgp/mftp; if the ERP changes

@@ -1,9 +1,20 @@
+import base64
 import json
 
 import pytest
 
 import erp_session
-from erp_session import ConfigError, SecurityAnswers, build_creds, materialize_gmail_files
+from erp_session import (
+    ConfigError,
+    SecurityAnswers,
+    _extract_otp,
+    build_creds,
+    materialize_gmail_files,
+)
+
+
+def b64(text):
+    return base64.urlsafe_b64encode(text.encode()).decode()
 
 
 BASE_ENV = {
@@ -61,3 +72,43 @@ def test_materialize_gmail_files(tmp_path):
     # existing files are never overwritten
     materialize_gmail_files({"GMAIL_TOKEN_JSON": '{"tok": 2}'}, base_dir=str(tmp_path))
     assert (tmp_path / "token.json").read_text() == '{"tok": 1}'
+
+
+def test_extract_otp_simple_body():
+    payload = {"body": {"data": b64("Your OTP for ERP login is 482913 valid for 10 minutes")}}
+    assert _extract_otp(payload) == "482913"
+
+
+def test_extract_otp_multipart():
+    # Multipart mail: top-level body empty, OTP inside a nested text part —
+    # the case upstream getOTP silently returns None for.
+    payload = {
+        "body": {},
+        "parts": [
+            {"mimeType": "text/plain", "body": {"data": b64("Dear user,")}},
+            {
+                "mimeType": "multipart/alternative",
+                "body": {},
+                "parts": [
+                    {"mimeType": "text/plain", "body": {"data": b64("OTP: 771204")}},
+                ],
+            },
+        ],
+    }
+    assert _extract_otp(payload) == "771204"
+
+
+def test_extract_otp_with_punctuation_falls_back_to_regex():
+    payload = {"body": {"data": b64("Your OTP is 655321. Do not share it.")}}
+    assert _extract_otp(payload) == "655321"
+
+
+def test_extract_otp_prefers_six_digit_run():
+    # A year in the text must not win over the actual 6-digit OTP.
+    payload = {"body": {"data": b64("ERP Portal 2026: your OTP is 482913, valid 10 minutes")}}
+    assert _extract_otp(payload) == "482913"
+
+
+def test_extract_otp_none_when_absent():
+    assert _extract_otp({"body": {"data": b64("no numbers here")}}) is None
+    assert _extract_otp({}) is None

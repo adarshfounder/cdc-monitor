@@ -25,10 +25,13 @@ CLI smoke test:  python erp_session.py --check-login
 """
 
 import argparse
+import base64
 import json
 import logging
 import os
+import re
 import sys
+import time
 
 import requests
 
@@ -42,7 +45,7 @@ except ImportError:  # dotenv is a convenience, not a hard dependency
 import iitkgp_erp_login.erp as erp
 from iitkgp_erp_login.erp import ErpLoginError
 
-log = logging.getLogger(__name__)
+logger = logging.getLogger(__name__)
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 CREDENTIALS_JSON_PATH = os.path.join(BASE_DIR, "credentials.json")
@@ -50,6 +53,12 @@ TOKEN_JSON_PATH = os.path.join(BASE_DIR, "token.json")
 
 # Cached session tokens; written next to this file by the login package.
 SESSION_STORAGE_FILE = ".erp_session"
+
+# OTP mail as sent by the ERP; iitkgp-erp-login searches this exact subject.
+OTP_MAIL_SUBJECT = "OTP for Sign In in ERP Portal of IIT Kharagpur"
+# in:anywhere makes Gmail search spam/trash too (upstream misses spam).
+OTP_MAIL_QUERY = f'subject:"{OTP_MAIL_SUBJECT}" in:anywhere'
+GMAIL_SCOPES = ["https://www.googleapis.com/auth/gmail.readonly"]
 
 # Browser-like headers, same shape mftp uses; the ERP rejects bare clients.
 HEADERS = {
@@ -142,7 +151,7 @@ def materialize_gmail_files(env=None, base_dir=None):
             fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
             with os.fdopen(fd, "w") as f:
                 f.write(content)
-            log.info("Wrote %s from $%s", filename, var)
+            logger.info("Wrote %s from $%s", filename, var)
 
 
 def _otp_mode():
@@ -154,7 +163,7 @@ def _otp_mode():
     if os.path.exists(TOKEN_JSON_PATH) or os.path.exists(CREDENTIALS_JSON_PATH):
         return float(os.environ.get("OTP_CHECK_INTERVAL", "2"))
     if sys.stdin.isatty():
-        log.warning(
+        logger.warning(
             "No token.json/credentials.json found — you will be prompted "
             "to type the OTP manually if a fresh login is needed."
         )
@@ -166,6 +175,152 @@ def _otp_mode():
     )
 
 
+def _gmail_creds():
+    """Gmail API credentials from token.json (headless-safe).
+
+    Unlike the package's generate_token(), this never falls into the
+    interactive browser flow on CI: with no usable token it fails fast with
+    a clear message instead of hanging forever.
+    """
+    from google.auth.transport.requests import Request
+    from google.oauth2.credentials import Credentials
+
+    if not os.path.exists(TOKEN_JSON_PATH):
+        if os.path.exists(CREDENTIALS_JSON_PATH) and sys.stdin.isatty():
+            # Local first-time setup: run the package's interactive flow.
+            from iitkgp_erp_login.utils import generate_token
+
+            return generate_token()
+        raise ErpLoginError(
+            "token.json not found — set GMAIL_TOKEN_JSON or generate it "
+            "locally (README step 2.6)"
+        )
+
+    creds = Credentials.from_authorized_user_file(TOKEN_JSON_PATH, GMAIL_SCOPES)
+    if not creds.valid:
+        if creds.expired and creds.refresh_token:
+            creds.refresh(Request())
+        else:
+            raise ErpLoginError(
+                "token.json is invalid and cannot be refreshed — regenerate "
+                "it (did the OAuth app stay in 'Testing' status past 7 days?)"
+            )
+    return creds
+
+
+def _gmail_service():
+    from googleapiclient.discovery import build
+
+    return build("gmail", "v1", credentials=_gmail_creds())
+
+
+def _gmail_address(service):
+    return service.users().getProfile(userId="me").execute().get("emailAddress", "?")
+
+
+def _otp_mail_ids(service):
+    res = service.users().messages().list(
+        userId="me", q=OTP_MAIL_QUERY, maxResults=5
+    ).execute()
+    return [m["id"] for m in res.get("messages") or []]
+
+
+def _payload_texts(payload):
+    """All decoded text bodies in a Gmail message payload, multipart included."""
+    texts = []
+    data = (payload.get("body") or {}).get("data")
+    if data:
+        texts.append(base64.urlsafe_b64decode(data).decode("utf-8", errors="replace"))
+    for part in payload.get("parts") or []:
+        texts.extend(_payload_texts(part))
+    return texts
+
+
+def _extract_otp(payload):
+    """Pull the OTP out of a Gmail message payload, or None.
+
+    Upstream only reads payload.body.data (missing on multipart mail) and
+    takes the last whitespace-delimited all-digit token — which grabs the
+    '10' from 'valid for 10 minutes'. This handles multipart and prefers
+    a 6-digit run (ERP OTP length), falling back to any 4-8 digit run.
+    """
+    texts = _payload_texts(payload)
+    for pattern in (r"\b\d{6}\b", r"\b\d{4,8}\b"):
+        for text in texts:
+            runs = re.findall(pattern, text)
+            if runs:
+                return runs[-1]
+    return None
+
+
+def _gmail_otp(OTP_CHECK_INTERVAL, headers, session, login_details, log=False):
+    """Drop-in replacement for iitkgp_erp_login.read_mail.getOTP.
+
+    Improvements over upstream: logs WHICH mailbox is being polled (the
+    usual failure is a token for the wrong account), searches spam too,
+    handles multipart mail bodies, and times out after OTP_TIMEOUT seconds
+    (default 300) instead of 600 so failure alerts arrive sooner.
+    """
+    service = _gmail_service()
+    mailbox = _gmail_address(service)
+    timeout = float(os.environ.get("OTP_TIMEOUT", "300"))
+
+    baseline = set(_otp_mail_ids(service))
+    erp.request_otp(headers=headers, session=session, login_details=login_details, log=log)
+    logger.info("Waiting for the OTP mail in %s (timeout %.0fs)", mailbox, timeout)
+
+    deadline = time.time() + timeout
+    last_note = time.time()
+    while True:
+        new_ids = [i for i in _otp_mail_ids(service) if i not in baseline]
+        if new_ids:
+            mail = service.users().messages().get(userId="me", id=new_ids[0]).execute()
+            otp = _extract_otp(mail.get("payload") or {})
+            if otp:
+                return otp
+            raise ErpLoginError("OTP mail arrived but no OTP found in its body")
+        if time.time() > deadline:
+            raise ErpLoginError(
+                f"Timed out after {timeout:.0f}s waiting for the OTP mail in "
+                f"{mailbox} (searched spam too). ERP reported the OTP as sent "
+                f"— if it goes to a different address, regenerate token.json "
+                f"for THAT account and update GMAIL_TOKEN_JSON."
+            )
+        if time.time() - last_note >= 30:
+            logger.info("Still waiting for the OTP mail in %s ...", mailbox)
+            last_note = time.time()
+        time.sleep(OTP_CHECK_INTERVAL)
+
+
+def check_gmail():
+    """Diagnostic: which mailbox does token.json read, and does it see OTP mail?"""
+    materialize_gmail_files()
+    service = _gmail_service()
+    mailbox = _gmail_address(service)
+    print(f"token.json belongs to: {mailbox}")
+
+    ids = _otp_mail_ids(service)
+    if not ids:
+        print("No ERP OTP mails found in this mailbox (spam included).")
+        print(
+            "If your ERP OTPs arrive at a different address, regenerate "
+            "token.json while logged into THAT Google account and update "
+            "the GMAIL_TOKEN_JSON secret."
+        )
+        return 1
+
+    print(f"Found {len(ids)} recent ERP OTP mail(s):")
+    for mail_id in ids:
+        meta = service.users().messages().get(
+            userId="me", id=mail_id, format="metadata",
+            metadataHeaders=["Date", "Subject"],
+        ).execute()
+        headers = {h["name"]: h["value"] for h in meta["payload"].get("headers", [])}
+        print(f"  {headers.get('Date', '?')} — {headers.get('Subject', '?')}")
+    print("This mailbox looks correct.")
+    return 0
+
+
 def get_session():
     """Log in and return (session, sso_token).
 
@@ -175,6 +330,13 @@ def get_session():
     materialize_gmail_files()
     creds = build_creds()
     otp_interval = _otp_mode()
+
+    if otp_interval is not None:
+        # erp.login resolves read_mail.getOTP at call time, so replacing the
+        # module attribute swaps in our diagnosable OTP reader (see _gmail_otp).
+        import iitkgp_erp_login.read_mail as read_mail
+
+        read_mail.getOTP = _gmail_otp
 
     session = requests.Session()
     _session_token, sso_token = erp.login(
@@ -195,13 +357,26 @@ def main(argv=None):
         action="store_true",
         help="attempt a full ERP login and report success/failure",
     )
+    parser.add_argument(
+        "--check-gmail",
+        action="store_true",
+        help="show which mailbox token.json reads and whether it sees ERP OTP mails",
+    )
     args = parser.parse_args(argv)
 
-    if not args.check_login:
+    if not (args.check_login or args.check_gmail):
         parser.print_help()
         return 2
 
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
+
+    if args.check_gmail:
+        try:
+            return check_gmail()
+        except Exception as e:
+            print(f"GMAIL CHECK FAILED: {e}")
+            return 1
+
     try:
         session, sso_token = get_session()
     except (ErpLoginError, ConfigError) as e:
