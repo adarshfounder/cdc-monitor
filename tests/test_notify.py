@@ -1,0 +1,119 @@
+import pytest
+
+import notify
+from diff import DiffResult
+from notify import ConfigError, _config, format_alert, format_failure, format_first_run
+
+
+def record(id_, company, subject="SDE Intern", **overrides):
+    base = {
+        "id": id_,
+        "source": "company",
+        "type": "COMPANY",
+        "company": company,
+        "subject": subject,
+        "date": "2025-07-01 09:00",
+        "deadline": "2025-07-03 23:59",
+        "link": "https://example.test/jd",
+        "applied": "N",
+    }
+    base.update(overrides)
+    return base
+
+
+def test_alert_subject_two_new():
+    subject, body = format_alert(
+        [record("a", "Acme"), record("b", "Globex")], []
+    )
+    assert subject == "[CDC] 2 new: Acme, Globex"
+    assert "NEW (2):" in body
+    assert "https://example.test/jd" in body
+    assert "Deadline: 2025-07-03 23:59" in body
+
+
+def test_alert_subject_mixed_and_truncated():
+    new = [record(str(i), f"Co{i}") for i in range(4)]
+    changed = [record("x", "Changed Co")]
+    subject, body = format_alert(new, changed)
+    assert subject == "[CDC] 4 new, 1 updated: Co0, Co1, Co2, +2 more"
+    assert "UPDATED (1):" in body
+    assert "[UPDATED]" in body
+
+
+def test_alert_missing_deadline_falls_back():
+    _, body = format_alert([record("a", "Acme", deadline=None)], [])
+    assert "Deadline: see notice" in body
+
+
+def test_first_run_and_failure_formats():
+    subject, body = format_first_run(7)
+    assert subject == "[CDC] Monitoring started (7 existing items)"
+    assert "7 existing item(s)" in body
+    assert "will NOT be alerted" in body
+
+    subject, body = format_failure("login/fetch", ValueError("boom"))
+    assert subject == "[CDC] MONITOR FAILURE (login/fetch)"
+    assert "login/fetch" in body
+    assert "boom" in body
+
+
+def test_config_missing(monkeypatch):
+    with pytest.raises(ConfigError, match="SMTP_USER, SMTP_PASS, ALERT_TO"):
+        _config({})
+
+
+def test_config_multiple_recipients():
+    user, password, to = _config(
+        {"SMTP_USER": "u@x.com", "SMTP_PASS": "p", "ALERT_TO": "a@x.com, b@x.com"}
+    )
+    assert to == ["a@x.com", "b@x.com"]
+
+
+def test_send_dry_run_prints(capsys):
+    notify.send("[CDC] subj", "body text", dry_run=True)
+    out = capsys.readouterr().out
+    assert "Subject: [CDC] subj" in out
+    assert "body text" in out
+
+
+def test_send_failure_never_raises(monkeypatch):
+    def explode(*a, **k):
+        raise OSError("smtp down")
+
+    monkeypatch.setattr(notify, "send", explode)
+    notify.send_failure("fetch", ValueError("original"))  # must not raise
+
+
+def test_send_uses_smtp_ssl(monkeypatch):
+    sent = {}
+
+    class FakeSMTP:
+        def __init__(self, host, port, timeout=None):
+            sent["host"], sent["port"] = host, port
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *a):
+            return False
+
+        def login(self, user, password):
+            sent["login"] = (user, password)
+
+        def send_message(self, msg):
+            sent["subject"] = msg["Subject"]
+            sent["to"] = msg["To"]
+
+    monkeypatch.setattr(notify.smtplib, "SMTP_SSL", FakeSMTP)
+    monkeypatch.setenv("SMTP_USER", "u@x.com")
+    monkeypatch.setenv("SMTP_PASS", "apppass")
+    monkeypatch.setenv("ALERT_TO", "me@x.com")
+
+    result = DiffResult(first_run=False, new=[record("a", "Acme")], changed=[])
+    notify.send_alert(result)
+
+    assert sent["host"] == "smtp.gmail.com"
+    assert sent["port"] == 465
+    assert sent["login"] == ("u@x.com", "apppass")
+    assert sent["to"] == "me@x.com"
+    assert sent["subject"] == "[CDC] 1 new: Acme"
