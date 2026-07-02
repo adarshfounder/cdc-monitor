@@ -1,0 +1,237 @@
+{
+  "records": {
+    "company_1_24_2026-2027": {
+      "applied": "",
+      "company": "McKinsey & Company",
+      "date": "2026-07-02 09:47",
+      "deadline": "2026-07-02 21:00",
+      "id": "company_1_24_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/TPJNFView.jsp?jnf_id=1&com_id=24&yop=2026-2027&user_type=SU&rollno=ROLLNO_REDACTED",
+      "source": "company",
+      "subject": "",
+      "type": "COMPANY"
+    },
+    "company_1_32_2026-2027": {
+      "applied": "",
+      "company": "LEK Consulting",
+      "date": "2026-07-02 10:08",
+      "deadline": "2026-07-02 21:00",
+      "id": "company_1_32_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/TPJNFView.jsp?jnf_id=1&com_id=32&yop=2026-2027&user_type=SU&rollno=ROLLNO_REDACTED",
+      "source": "company",
+      "subject": "",
+      "type": "COMPANY"
+    },
+    "company_1_34_2026-2027": {
+      "applied": "",
+      "company": "Boston Consulting Group (BCG), India",
+      "date": "2026-07-02 10:39",
+      "deadline": "2026-07-02 21:00",
+      "id": "company_1_34_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/TPJNFView.jsp?jnf_id=1&com_id=34&yop=2026-2027&user_type=SU&rollno=ROLLNO_REDACTED",
+      "source": "company",
+      "subject": "",
+      "type": "COMPANY"
+    },
+    "company_1_35_2026-2027": {
+      "applied": "",
+      "company": "Bain and Company",
+      "date": "2026-07-02 10:36",
+      "deadline": "2026-07-02 21:00",
+      "id": "company_1_35_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/TPJNFView.jsp?jnf_id=1&com_id=35&yop=2026-2027&user_type=SU&rollno=ROLLNO_REDACTED",
+      "source": "company",
+      "subject": "",
+      "type": "COMPANY"
+    },
+    "notice_10_2026-2027": {
+      "applied": null,
+      "company": "Nomura",
+      "date": "01-07-2026 15:39",
+      "deadline": null,
+      "id": "notice_10_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=10",
+      "source": "notice",
+      "subject": "PPT/Workshop/Seminars etc",
+      "type": "INTERNSHIP"
+    },
+    "notice_11_2026-2027": {
+      "applied": null,
+      "company": "CV Building for Internship 2026-27",
+      "date": "01-07-2026 19:21",
+      "deadline": null,
+      "id": "notice_11_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=11",
+      "source": "notice",
+      "subject": "Urgent",
+      "type": "INTERNSHIP"
+    },
+    "notice_12_2026-2027": {
+      "applied": null,
+      "company": "MCKINSEY & CO.",
+      "date": "02-07-2026 09:48",
+      "deadline": null,
+      "id": "notice_12_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=12",
+      "source": "notice",
+      "subject": "CV Submission",
+      "type": "INTERNSHIP"
+    },
+    "notice_13_2026-2027": {
+      "applied": null,
+      "company": "LEK CONSULTING",
+      "date": "02-07-2026 10:09",
+      "deadline": null,
+      "id": "notice_13_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=13",
+      "source": "notice",
+      "subject": "CV Submission",
+      "type": "INTERNSHIP"
+    },
+    "notice_14_2026-2027": {
+      "applied": null,
+      "company": "BAIN AND COMPANY",
+      "date": "02-07-2026 10:38",
+      "deadline": null,
+      "id": "notice_14_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=14",
+      "source": "notice",
+      "subject": "CV Submission",
+      "type": "INTERNSHIP"
+    },
+    "notice_15_2026-2027": {
+      "applied": null,
+      "company": "BOSTON CONSULTING GROUP (BCG)",
+      "date": "02-07-2026 10:40",
+      "deadline": null,
+      "id": "notice_15_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=15",
+      "source": "notice",
+      "subject": "CV Submission",
+      "type": "INTERNSHIP"
+    },
+    "notice_16_2026-2027": {
+      "applied": null,
+      "company": "Nomura",
+      "date": "02-07-2026 12:13",
+      "deadline": null,
+      "id": "notice_16_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=16",
+      "source": "notice",
+      "subject": "PPT/Workshop/Seminars etc",
+      "type": "INTERNSHIP"
+    },
+    "notice_17_2026-2027": {
+      "applied": null,
+      "company": "BAIN AND COMPANY",
+      "date": "02-07-2026 15:29",
+      "deadline": null,
+      "id": "notice_17_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=17",
+      "source": "notice",
+      "subject": "Urgent",
+      "type": "INTERNSHIP"
+    },
+    "notice_1_2026-2027": {
+      "applied": null,
+      "company": "CV Building for Internship 2026-27",
+      "date": "22-06-2026 18:30",
+      "deadline": null,
+      "id": "notice_1_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=1",
+      "source": "notice",
+      "subject": "Urgent",
+      "type": "INTERNSHIP"
+    },
+    "notice_2_2026-2027": {
+      "applied": null,
+      "company": "Travelling window for potentially eligible students for Internship 2026-27",
+      "date": "23-06-2026 15:32",
+      "deadline": null,
+      "id": "notice_2_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=2",
+      "source": "notice",
+      "subject": "Urgent",
+      "type": "INTERNSHIP"
+    },
+    "notice_3_2026-2027": {
+      "applied": null,
+      "company": "Placement Committee Member for the session 2026-27",
+      "date": "24-06-2026 10:16",
+      "deadline": null,
+      "id": "notice_3_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=3",
+      "source": "notice",
+      "subject": "Urgent",
+      "type": "INTERNSHIP"
+    },
+    "notice_4_2026-2027": {
+      "applied": null,
+      "company": "Placement Committee Member for the session 2026-27",
+      "date": "24-06-2026 10:16",
+      "deadline": null,
+      "id": "notice_4_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=4",
+      "source": "notice",
+      "subject": "Urgent",
+      "type": "PLACEMENT"
+    },
+    "notice_5_2026-2027": {
+      "applied": null,
+      "company": "Travel window for potentially eligible students for Internship 2026-27",
+      "date": "24-06-2026 12:30",
+      "deadline": null,
+      "id": "notice_5_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=5",
+      "source": "notice",
+      "subject": "Urgent",
+      "type": "INTERNSHIP"
+    },
+    "notice_6_2026-2027": {
+      "applied": null,
+      "company": "CV building - URGENT",
+      "date": "24-06-2026 16:03",
+      "deadline": null,
+      "id": "notice_6_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=6",
+      "source": "notice",
+      "subject": "Urgent",
+      "type": "INTERNSHIP"
+    },
+    "notice_7_2026-2027": {
+      "applied": null,
+      "company": "CV Building for Internship 2026-27",
+      "date": "27-06-2026 18:54",
+      "deadline": null,
+      "id": "notice_7_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=7",
+      "source": "notice",
+      "subject": "Date extension",
+      "type": "INTERNSHIP"
+    },
+    "notice_8_2026-2027": {
+      "applied": null,
+      "company": "CV Building for Internship 2026-27",
+      "date": "29-06-2026 18:47",
+      "deadline": null,
+      "id": "notice_8_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=8",
+      "source": "notice",
+      "subject": "Urgent",
+      "type": "INTERNSHIP"
+    },
+    "notice_9_2026-2027": {
+      "applied": null,
+      "company": "CV Building for Internship 2026-27",
+      "date": "30-06-2026 18:44",
+      "deadline": null,
+      "id": "notice_9_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=9",
+      "source": "notice",
+      "subject": "Urgent",
+      "type": "INTERNSHIP"
+    }
+  },
+  "updated_at": "2026-07-02T12:46:08+00:00",
+  "version": 1
+}
