@@ -1,0 +1,107 @@
+# ERP CDC monitor — scheduled run.
+#
+# NOTE: GitHub schedules are best-effort. At busy times (start of the hour,
+# weekdays) runs are commonly delayed by 5-30 minutes, and may occasionally
+# be skipped entirely. */10 is the tightest interval GitHub reliably honors;
+# use the failure-alert emails + the Actions page to spot gaps.
+name: CDC Monitor
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch: {}
+
+# Never run two monitors at once (a delayed cron run can collide with the
+# next one); queue instead of cancelling so no poll is silently dropped.
+concurrency:
+  group: cdc-monitor
+  cancel-in-progress: false
+
+permissions:
+  contents: write # needed to commit the snapshot back
+
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15 # OTP wait alone can take up to 10
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      # The ERP session cache (.erp_session) lets most runs reuse a live
+      # login and skip the OTP dance entirely. actions/cache is fine for
+      # this (losing it just means one extra OTP login), unlike the
+      # snapshot — see the comment on the commit step below.
+      - name: Restore ERP session cache
+        uses: actions/cache@v4
+        with:
+          path: .erp_session
+          key: erp-session-${{ github.run_id }}
+          restore-keys: |
+            erp-session-
+
+      - name: Run monitor
+        env:
+          ERP_ROLL_NUMBER: ${{ secrets.ERP_ROLL_NUMBER }}
+          ERP_PASSWORD: ${{ secrets.ERP_PASSWORD }}
+          ERP_SECURITY_ANSWERS: ${{ secrets.ERP_SECURITY_ANSWERS }}
+          ERP_SECURITY_ANSWER: ${{ secrets.ERP_SECURITY_ANSWER }}
+          GMAIL_CREDENTIALS_JSON: ${{ secrets.GMAIL_CREDENTIALS_JSON }}
+          GMAIL_TOKEN_JSON: ${{ secrets.GMAIL_TOKEN_JSON }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASS: ${{ secrets.SMTP_PASS }}
+          ALERT_TO: ${{ secrets.ALERT_TO }}
+          OTP_CHECK_INTERVAL: "2"
+        run: python main.py
+
+      # State persistence: the snapshot is committed back to the repo rather
+      # than kept in actions/cache. Tradeoff: cache entries are ephemeral
+      # (evicted after ~7 days unused, size pressure, occasional misses) and
+      # a lost snapshot would re-baseline the monitor — you'd get a bogus
+      # "monitoring started" email and could miss real alerts racing it. A
+      # commit is durable and gives an audit trail of every change the
+      # monitor ever saw, at the cost of a slightly noisy git history
+      # ([skip ci] keeps it from triggering other workflows).
+      - name: Commit snapshot
+        if: success()
+        run: |
+          git config user.name "cdc-monitor[bot]"
+          git config user.email "cdc-monitor@users.noreply.github.com"
+          git add data/snapshot.json
+          if git diff --cached --quiet; then
+            echo "Snapshot unchanged; nothing to commit"
+            exit 0
+          fi
+          git commit -m "Update CDC snapshot [skip ci]"
+          # Retry in case a manual run pushed between our checkout and now
+          for i in 1 2 3; do
+            git push && exit 0
+            git pull --rebase
+          done
+          exit 1
+
+      # main.py already emails on its own failures; this catches everything
+      # outside it (checkout/pip/push breakage). notify.py is stdlib-only,
+      # so this works even when dependency installation was the failure.
+      - name: Failure alert
+        if: failure()
+        env:
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASS: ${{ secrets.SMTP_PASS }}
+          ALERT_TO: ${{ secrets.ALERT_TO }}
+        run: |
+          python -c "
+          import notify
+          notify.send_failure(
+              'github-actions workflow',
+              'A step outside main.py failed. See the Actions run: '
+              '${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}',
+          )"
