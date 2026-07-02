@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Fixture: CDC noticeboard jqGrid XML, as served by
+  TrainingPlacementSSO/ERPMonitoring.htm?...jqqueryid=54 (NOTICES_URL).
+
+  Shape reconstructed from metakgp/mftp's notice.py parsing code:
+    cell 1 = notice id, cell 2 = type, cell 3 = subject, cell 4 = company,
+    cell 7 = posted time, cell 8 = view-link HTML whose FIRST double-quoted
+    token is the academic year.
+  ASSUMPTION: cells 5/6 contents, the exact time format, and the jqGrid
+  envelope tags (page/total/records) are educated guesses — verify against
+  a live response during local testing.
+-->
+<rows>
+  <page>1</page>
+  <total>1</total>
+  <records>3</records>
+  <row id="82">
+    <cell><![CDATA[82]]></cell>
+    <cell><![CDATA[INTERNSHIP]]></cell>
+    <cell><![CDATA[Application Open | Data Science Intern | Apply by 04-07-2025 23:59]]></cell>
+    <cell><![CDATA[ACME ANALYTICS PVT LTD]]></cell>
+    <cell><![CDATA[CDC]]></cell>
+    <cell><![CDATA[ALL]]></cell>
+    <cell><![CDATA[02-07-2025 10:15]]></cell>
+    <cell><![CDATA[<a style='cursor:pointer' onclick='ShowContent("2025","82")'>View</a>]]></cell>
+  </row>
+  <row id="81">
+    <cell><![CDATA[81]]></cell>
+    <cell><![CDATA[PLACEMENT]]></cell>
+    <cell><![CDATA[PPT Schedule | Pre-Placement Talk at Netaji Auditorium]]></cell>
+    <cell><![CDATA[GLOBEX CONSULTING]]></cell>
+    <cell><![CDATA[CDC]]></cell>
+    <cell><![CDATA[FINAL YEAR]]></cell>
+    <cell><![CDATA[01-07-2025 18:40]]></cell>
+    <cell><![CDATA[<a style='cursor:pointer' onclick='ShowContent("2025","81")'>View</a>]]></cell>
+  </row>
+  <row id="80">
+    <cell><![CDATA[80]]></cell>
+    <cell><![CDATA[INTERNSHIP]]></cell>
+    <cell><![CDATA[Shortlist for Interview | CV based shortlist released]]></cell>
+    <cell><![CDATA[INITECH SOFTWARE]]></cell>
+    <cell><![CDATA[CDC]]></cell>
+    <cell><![CDATA[ALL]]></cell>
+    <cell><![CDATA[01-07-2025 12:05]]></cell>
+    <cell><![CDATA[<a style='cursor:pointer' onclick='ShowContent("2025","80")'>View</a>]]></cell>
+  </row>
+</rows>

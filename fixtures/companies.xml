@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Fixture: CDC company listing jqGrid XML, as served by
+  TrainingPlacementSSO/ERPMonitoring.htm?...jqqueryid=37 (COMPANIES_URL).
+
+  Shape reconstructed from metakgp/mftp's company.py parsing code:
+    cell 1  = company name inside an <a> tag,
+    cell 4  = role string: split("'")[1] is the role, split("'")[5] holds a
+              JS call whose double-quoted args are (jnf_id, com_id, year),
+    cell 9  = application status Y/N,
+    cell 10 = start date, cell 11 = end date (format YYYY-MM-DD HH:MM),
+    cell 12 = interview date (may be empty).
+  ASSUMPTION: cells 2/3 and 5-8 contents are educated guesses — verify
+  against a live response during local testing.
+-->
+<rows>
+  <page>1</page>
+  <total>1</total>
+  <records>3</records>
+  <row id="1">
+    <cell><![CDATA[<a target='_blank' href='TPComView.jsp?yop=2025&com_id=C101&user_type=SU'>Acme Analytics</a>]]></cell>
+    <cell><![CDATA[IT / Analytics]]></cell>
+    <cell><![CDATA[B.TECH]]></cell>
+    <cell><![CDATA[<a onclick=applyJNF('Data Science Intern','ApplyCV','ViewJD("JNF101","C101","2025")')>Apply</a>]]></cell>
+    <cell><![CDATA[INTERNSHIP]]></cell>
+    <cell><![CDATA[-]]></cell>
+    <cell><![CDATA[-]]></cell>
+    <cell><![CDATA[-]]></cell>
+    <cell><![CDATA[N]]></cell>
+    <cell><![CDATA[2025-07-02 09:00]]></cell>
+    <cell><![CDATA[2025-07-04 23:59]]></cell>
+    <cell><![CDATA[]]></cell>
+  </row>
+  <row id="2">
+    <cell><![CDATA[<a target='_blank' href='TPComView.jsp?yop=2025&com_id=C102&user_type=SU'>Globex Consulting</a>]]></cell>
+    <cell><![CDATA[Consulting]]></cell>
+    <cell><![CDATA[ALL]]></cell>
+    <cell><![CDATA[<a onclick=applyJNF('Strategy Intern','ApplyCV','ViewJD("JNF102","C102","2025")')>Apply</a>]]></cell>
+    <cell><![CDATA[INTERNSHIP]]></cell>
+    <cell><![CDATA[-]]></cell>
+    <cell><![CDATA[-]]></cell>
+    <cell><![CDATA[-]]></cell>
+    <cell><![CDATA[Y]]></cell>
+    <cell><![CDATA[2025-06-28 10:00]]></cell>
+    <cell><![CDATA[2025-07-01 23:59]]></cell>
+    <cell><![CDATA[2025-07-06 09:00]]></cell>
+  </row>
+  <row id="3">
+    <cell><![CDATA[<a target='_blank' href='TPComView.jsp?yop=2025&com_id=C103&user_type=SU'>Initech Software</a>]]></cell>
+    <cell><![CDATA[Software]]></cell>
+    <cell><![CDATA[B.TECH,M.TECH]]></cell>
+    <cell><![CDATA[<a onclick=applyJNF('SDE Intern','ApplyCV','ViewJD("JNF103","C103","2025")')>Apply</a>]]></cell>
+    <cell><![CDATA[INTERNSHIP]]></cell>
+    <cell><![CDATA[-]]></cell>
+    <cell><![CDATA[-]]></cell>
+    <cell><![CDATA[-]]></cell>
+    <cell><![CDATA[N]]></cell>
+    <cell><![CDATA[2025-06-25 09:00]]></cell>
+    <cell><![CDATA[2025-06-27 23:59]]></cell>
+    <cell><![CDATA[]]></cell>
+  </row>
+</rows>

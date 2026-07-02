@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Fixture: a jqGrid response with no rows (e.g. start of season). -->
+<rows>
+  <page>1</page>
+  <total>0</total>
+  <records>0</records>
+</rows>
