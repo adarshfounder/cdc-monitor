@@ -4,7 +4,7 @@
       "applied": "",
       "company": "McKinsey & Company",
       "date": "2026-07-02 09:47",
-      "deadline": "2026-07-02 21:00",
+      "deadline": "2026-07-03 11:00",
       "id": "company_1_24_2026-2027",
       "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/TPJNFView.jsp?jnf_id=1&com_id=24&yop=2026-2027&user_type=SU&rollno=ROLLNO_REDACTED",
       "source": "company",
@@ -15,7 +15,7 @@
       "applied": "",
       "company": "LEK Consulting",
       "date": "2026-07-02 10:08",
-      "deadline": "2026-07-02 21:00",
+      "deadline": "2026-07-03 11:00",
       "id": "company_1_32_2026-2027",
       "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/TPJNFView.jsp?jnf_id=1&com_id=32&yop=2026-2027&user_type=SU&rollno=ROLLNO_REDACTED",
       "source": "company",
@@ -26,7 +26,7 @@
       "applied": "",
       "company": "Boston Consulting Group (BCG), India",
       "date": "2026-07-02 10:39",
-      "deadline": "2026-07-02 21:00",
+      "deadline": "2026-07-03 11:00",
       "id": "company_1_34_2026-2027",
       "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/TPJNFView.jsp?jnf_id=1&com_id=34&yop=2026-2027&user_type=SU&rollno=ROLLNO_REDACTED",
       "source": "company",
@@ -37,7 +37,7 @@
       "applied": "",
       "company": "Bain and Company",
       "date": "2026-07-02 10:36",
-      "deadline": "2026-07-02 21:00",
+      "deadline": "2026-07-03 11:00",
       "id": "company_1_35_2026-2027",
       "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/TPJNFView.jsp?jnf_id=1&com_id=35&yop=2026-2027&user_type=SU&rollno=ROLLNO_REDACTED",
       "source": "company",
@@ -132,6 +132,28 @@
       "subject": "Urgent",
       "type": "INTERNSHIP"
     },
+    "notice_18_2026-2027": {
+      "applied": null,
+      "company": "BOSTON CONSULTING GROUP (BCG)",
+      "date": "02-07-2026 21:10",
+      "deadline": null,
+      "id": "notice_18_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=18",
+      "source": "notice",
+      "subject": "CV Submission",
+      "type": "INTERNSHIP"
+    },
+    "notice_19_2026-2027": {
+      "applied": null,
+      "company": "BAIN AND COMPANY",
+      "date": "02-07-2026 21:11",
+      "deadline": null,
+      "id": "notice_19_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=19",
+      "source": "notice",
+      "subject": "CV Submission",
+      "type": "INTERNSHIP"
+    },
     "notice_1_2026-2027": {
       "applied": null,
       "company": "CV Building for Internship 2026-27",
@@ -139,6 +161,39 @@
       "deadline": null,
       "id": "notice_1_2026-2027",
       "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=1",
+      "source": "notice",
+      "subject": "Urgent",
+      "type": "INTERNSHIP"
+    },
+    "notice_20_2026-2027": {
+      "applied": null,
+      "company": "LEK CONSULTING",
+      "date": "02-07-2026 21:12",
+      "deadline": null,
+      "id": "notice_20_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=20",
+      "source": "notice",
+      "subject": "CV Submission",
+      "type": "INTERNSHIP"
+    },
+    "notice_21_2026-2027": {
+      "applied": null,
+      "company": "MCKINSEY & CO.",
+      "date": "02-07-2026 21:14",
+      "deadline": null,
+      "id": "notice_21_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=21",
+      "source": "notice",
+      "subject": "CV Submission",
+      "type": "INTERNSHIP"
+    },
+    "notice_22_2026-2027": {
+      "applied": null,
+      "company": "CV Building for Internship 2026-27",
+      "date": "02-07-2026 21:33",
+      "deadline": null,
+      "id": "notice_22_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=22",
       "source": "notice",
       "subject": "Urgent",
       "type": "INTERNSHIP"
@@ -232,6 +287,6 @@
       "type": "INTERNSHIP"
     }
   },
-  "updated_at": "2026-07-02T13:57:03+00:00",
+  "updated_at": "2026-07-02T16:06:52+00:00",
   "version": 1
 }
