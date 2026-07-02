@@ -1,0 +1,17 @@
+# Secrets and credentials — never committed
+.env
+credentials.json
+token.json
+
+# Cached ERP session tokens (written by iitkgp-erp-login)
+.erp_session
+
+# Local snapshot artifacts (the canonical CI snapshot lives in data/ and IS committed)
+*.snapshot.local.json
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/

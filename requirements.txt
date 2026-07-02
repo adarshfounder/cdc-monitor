@@ -1,0 +1,12 @@
+iitkgp-erp-login>=2.4.6
+requests
+beautifulsoup4
+lxml
+python-dotenv
+# Pulled in by iitkgp-erp-login for Gmail-API OTP retrieval; pinned here so a
+# fresh CI install never misses them.
+google-auth
+google-auth-oauthlib
+google-auth-httplib2
+google-api-python-client
+pytest
