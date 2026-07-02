@@ -243,8 +243,15 @@ def _extract_otp(payload):
     takes the last whitespace-delimited all-digit token — which grabs the
     '10' from 'valid for 10 minutes'. This handles multipart and prefers
     a 6-digit run (ERP OTP length), falling back to any 4-8 digit run.
+
+    The ERP also puts the OTP in the subject line itself
+    ("OTP for Sign In in ERP Portal of IIT Kharagpur is 903624"),
+    so the Subject header is scanned as well.
     """
     texts = _payload_texts(payload)
+    for header in payload.get("headers") or []:
+        if header.get("name", "").lower() == "subject":
+            texts.append(header.get("value", ""))
     for pattern in (r"\b\d{6}\b", r"\b\d{4,8}\b"):
         for text in texts:
             runs = re.findall(pattern, text)

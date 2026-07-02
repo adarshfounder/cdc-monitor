@@ -109,6 +109,17 @@ def test_extract_otp_prefers_six_digit_run():
     assert _extract_otp(payload) == "482913"
 
 
+def test_extract_otp_from_subject_header():
+    # Real ERP mail carries the OTP in the subject line; body may be empty.
+    payload = {
+        "headers": [
+            {"name": "Subject", "value": "OTP for Sign In in ERP Portal of IIT Kharagpur is 903624"},
+        ],
+        "body": {},
+    }
+    assert _extract_otp(payload) == "903624"
+
+
 def test_extract_otp_none_when_absent():
     assert _extract_otp({"body": {"data": b64("no numbers here")}}) is None
     assert _extract_otp({}) is None
