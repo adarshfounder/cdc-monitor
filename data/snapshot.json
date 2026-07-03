@@ -15,7 +15,7 @@
       "applied": "",
       "company": "LEK Consulting",
       "date": "2026-07-02 10:08",
-      "deadline": "2026-07-03 11:00",
+      "deadline": "2026-07-03 18:00",
       "id": "company_1_32_2026-2027",
       "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/TPJNFView.jsp?jnf_id=1&com_id=32&yop=2026-2027&user_type=SU&rollno=ROLLNO_REDACTED",
       "source": "company",
@@ -37,7 +37,7 @@
       "applied": "",
       "company": "Bain and Company",
       "date": "2026-07-02 10:36",
-      "deadline": "2026-07-03 11:00",
+      "deadline": "2026-07-03 18:00",
       "id": "company_1_35_2026-2027",
       "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/TPJNFView.jsp?jnf_id=1&com_id=35&yop=2026-2027&user_type=SU&rollno=ROLLNO_REDACTED",
       "source": "company",
@@ -209,6 +209,28 @@
       "subject": "PPT/Workshop/Seminars etc",
       "type": "INTERNSHIP"
     },
+    "notice_24_2026-2027": {
+      "applied": null,
+      "company": "Bain and Company",
+      "date": "03-07-2026 14:28",
+      "deadline": null,
+      "id": "notice_24_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=24",
+      "source": "notice",
+      "subject": "CV Submission",
+      "type": "INTERNSHIP"
+    },
+    "notice_25_2026-2027": {
+      "applied": null,
+      "company": "Lek Consulting",
+      "date": "03-07-2026 14:29",
+      "deadline": null,
+      "id": "notice_25_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=25",
+      "source": "notice",
+      "subject": "CV Submission",
+      "type": "INTERNSHIP"
+    },
     "notice_2_2026-2027": {
       "applied": null,
       "company": "Travelling window for potentially eligible students for Internship 2026-27",
@@ -298,6 +320,6 @@
       "type": "INTERNSHIP"
     }
   },
-  "updated_at": "2026-07-03T07:42:09+00:00",
+  "updated_at": "2026-07-03T10:20:08+00:00",
   "version": 1
 }
