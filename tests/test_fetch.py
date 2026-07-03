@@ -95,6 +95,68 @@ def test_malformed_company_row_is_skipped():
     assert records[0]["company"] == "Good Corp"
 
 
+class DetailFakeSession:
+    """Serves a notice body page and a PDF depending on URL."""
+
+    def __init__(self, pdf=b"%PDF-1.4 fake pdf bytes"):
+        self.pdf = pdf
+        self.urls = []
+
+    def get(self, url, headers=None, stream=False):
+        self.urls.append(url)
+
+        class R:
+            pass
+
+        r = R()
+        if "AdmFilePDF" in url:
+            data = self.pdf
+            r.iter_content = lambda size, d=data: iter([d])
+        else:
+            r.text = (
+                "<html><body><div id='printableArea'>"
+                "<p>Apply via ERP by <b>04-07-2025</b>.</p></div></body></html>"
+            )
+        return r
+
+
+def test_fetch_notice_details():
+    session = DetailFakeSession()
+    record = {"id": "notice_82_2025", "source": "notice", "company": "Acme Analytics"}
+    details = fetch.fetch_notice_details(session, record, headers={})
+
+    assert "Apply via ERP by" in details["text"]
+    assert "printableArea" in details["html"]
+    assert len(details["attachments"]) == 1
+    name, data = details["attachments"][0]
+    assert name == "Acme_Analytics_notice_82.pdf"
+    assert data.startswith(b"%PDF")
+    assert "year=2025&id=82" in session.urls[0]
+
+
+def test_fetch_notice_details_no_pdf():
+    # AdmFilePDF returns an HTML error page when there is no attachment
+    session = DetailFakeSession(pdf=b"<html>No file found</html>")
+    record = {"id": "notice_82_2025", "source": "notice", "company": "Acme"}
+    details = fetch.fetch_notice_details(session, record, headers={})
+    assert details["attachments"] == []
+
+
+def test_fetch_company_details_id_parsing():
+    session = DetailFakeSession()
+    record = {
+        "id": "company_JNF101_C101_2025",
+        "source": "company",
+        "company": "Acme Analytics",
+        "link": "https://erp.example/jd",
+    }
+    details = fetch.fetch_details(session, record, headers={})
+    assert details["text"]  # JD page text captured
+    assert details["attachments"][0][0].endswith(".pdf")
+    # JNF PDF URL rebuilt from the record id
+    assert "type=JNF&year=2025&jnf_id=JNF101&com_id=C101" in session.urls[-1]
+
+
 def test_fetch_notices_request_sequence(monkeypatch):
     """fetch_notices must prime TPStudent.jsp with the ssoToken, then read
     Notice.jsp and the notices data endpoint."""

@@ -22,6 +22,7 @@ import argparse
 import json
 import logging
 import os
+import re
 import sys
 import xml.etree.ElementTree as ET
 
@@ -47,6 +48,11 @@ NOTICES_URL = (
     "&rows=20&page=1&sidx=&sord=asc&totalrows=50"
 )
 NOTICE_CONTENT_URL = "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year={}&id={}"
+NOTICE_PDF_URL = "https://erp.iitkgp.ac.in/TrainingPlacementSSO/AdmFilePDF.htm?type=NOTICE&year={}&id={}"
+JNF_PDF_URL = (
+    "https://erp.iitkgp.ac.in/TrainingPlacementSSO/AdmFilePDF.htm"
+    "?type=JNF&year={}&jnf_id={}&com_id={}"
+)
 COMPANY_DETAILS_URL = "https://erp.iitkgp.ac.in/TrainingPlacementSSO/TPComView.jsp?yop={}&com_id={}&user_type=SU"
 JD_URL = (
     "https://erp.iitkgp.ac.in/TrainingPlacementSSO/TPJNFView.jsp"
@@ -173,6 +179,88 @@ def fetch_companies(session, sso_token, headers, roll_number=None):
     )
     r = session.get(COMPANIES_URL, headers=headers)
     return parse_companies(r.text, roll_number=roll_number)
+
+
+# --- Per-record detail enrichment ---------------------------------------------
+# Fetched only for new/changed records (after diff), never for the whole
+# listing, so scheduled runs stay light on the ERP.
+
+MAX_ATTACHMENT_BYTES = 10 * 1024 * 1024  # skip anything bigger; ERP link remains
+
+
+def _download_pdf(session, url, headers):
+    """Download a PDF, or None when absent/not-a-PDF/too big.
+
+    AdmFilePDF.htm serves an HTML error page when there is no attachment,
+    hence the %PDF magic check (mftp attaches blindly; we don't).
+    """
+    r = session.get(url, headers=headers, stream=True)
+    data = b""
+    for chunk in r.iter_content(4096):
+        data += chunk
+        if len(data) > MAX_ATTACHMENT_BYTES:
+            log.warning("Attachment at %s exceeds %d bytes; skipping", url, MAX_ATTACHMENT_BYTES)
+            return None
+    if not data.startswith(b"%PDF"):
+        return None
+    return data
+
+
+def _collapse_text(soup):
+    return "\n".join(soup.stripped_strings)
+
+
+def _safe_filename(stem):
+    return re.sub(r"[^A-Za-z0-9._-]+", "_", stem).strip("_") or "attachment"
+
+
+def fetch_notice_details(session, record, headers):
+    """Body HTML/text and PDF attachment for one notice record."""
+    _, notice_id, year = record["id"].split("_")
+    details = {"text": None, "html": None, "attachments": []}
+
+    r = session.get(NOTICE_CONTENT_URL.format(year, notice_id), headers=headers)
+    soup = bs(r.text, "html.parser")
+    # mftp reads the div with id='printableArea' as the notice body.
+    area = soup.find("div", {"id": "printableArea"})
+    if area:
+        details["html"] = str(area)
+        details["text"] = _collapse_text(area)
+
+    pdf = _download_pdf(session, NOTICE_PDF_URL.format(year, notice_id), headers)
+    if pdf:
+        name = _safe_filename(f"{record.get('company', 'notice')}_notice_{notice_id}")
+        details["attachments"].append((f"{name}.pdf", pdf))
+    return details
+
+
+def fetch_company_details(session, record, headers):
+    """JD page text and JNF PDF for one company record."""
+    parts = record["id"].split("_")
+    year, com_id = parts[-1], parts[-2]
+    jnf_id = "_".join(parts[1:-2])
+    details = {"text": None, "html": None, "attachments": []}
+
+    # The record link is the JD view page (TPJNFView.jsp) when the roll
+    # number is configured; its text carries the full job description.
+    # ASSUMPTION: the JD page is a plain server-rendered table (mftp scrapes
+    # its CTC cell the same way) — verify formatting on the first rich alert.
+    r = session.get(record["link"], headers=headers)
+    text = _collapse_text(bs(r.text, "html.parser"))
+    details["text"] = text[:8000] or None
+
+    pdf = _download_pdf(session, JNF_PDF_URL.format(year, jnf_id, com_id), headers)
+    if pdf:
+        name = _safe_filename(f"{record.get('company', 'company')}_JNF_{jnf_id}")
+        details["attachments"].append((f"{name}.pdf", pdf))
+    return details
+
+
+def fetch_details(session, record, headers):
+    """Dispatch enrichment by record source."""
+    if record["source"] == "notice":
+        return fetch_notice_details(session, record, headers)
+    return fetch_company_details(session, record, headers)
 
 
 # --- Combined entry point -----------------------------------------------------

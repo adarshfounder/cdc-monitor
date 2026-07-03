@@ -16,6 +16,7 @@ Real run (needs .env / secrets):
 
 import argparse
 import logging
+import os
 import sys
 
 import diff
@@ -24,28 +25,50 @@ from fetch import parse_fixture
 
 log = logging.getLogger("cdc-monitor")
 
+# Full details (notice body, PDFs, JD text) are fetched only for this many
+# new/changed items per run; the rest still get the basic alert line.
+DETAIL_FETCH_LIMIT = int(os.environ.get("DETAIL_FETCH_LIMIT", "8"))
+
 
 def gather_records(fixtures):
-    """Fetch fresh records, either from fixtures or from the live ERP."""
+    """Fetch fresh records from fixtures or the live ERP.
+
+    Returns (records, session) — session is None in fixture mode and is
+    reused later to fetch per-item details.
+    """
     if fixtures:
         records = []
         for path in fixtures:
             records += parse_fixture(path)
         log.info("Parsed %d records from %d fixture(s)", len(records), len(fixtures))
-        return records
+        return records, None
 
     from erp_session import HEADERS, get_session
     from fetch import fetch_all
 
     log.info("Logging into ERP")
     session, sso_token = get_session()
-    return fetch_all(session, sso_token, HEADERS)
+    return fetch_all(session, sso_token, HEADERS), session
+
+
+def gather_details(session, records):
+    """Fetch body/PDF details per record; failures degrade to a basic alert."""
+    from erp_session import HEADERS
+    from fetch import fetch_details
+
+    details = {}
+    for record in records[:DETAIL_FETCH_LIMIT]:
+        try:
+            details[record["id"]] = fetch_details(session, record, HEADERS)
+        except Exception as e:
+            log.warning("Could not fetch details for %s: %s", record["id"], e)
+    return details
 
 
 def run(fixtures=None, dry_run=False):
     stage = "login/fetch"
     try:
-        records = gather_records(fixtures)
+        records, session = gather_records(fixtures)
         if not records:
             # A totally empty result usually means a broken/redirected
             # response, not an empty noticeboard — refuse to diff against
@@ -61,7 +84,12 @@ def run(fixtures=None, dry_run=False):
             notify.send_first_run(result.total, dry_run=dry_run)
         elif result.has_alerts:
             log.info("%d new, %d changed items", len(result.new), len(result.changed))
-            notify.send_alert(result, dry_run=dry_run)
+            details = {}
+            if session is not None:
+                stage = "details"
+                details = gather_details(session, result.new + result.changed)
+            stage = "notify"
+            notify.send_alert(result, details=details, dry_run=dry_run)
         else:
             log.info("No changes (%d items tracked)", result.total)
 

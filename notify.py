@@ -16,6 +16,7 @@ CLI smoke test:
 """
 
 import argparse
+import html as html_lib
 import logging
 import os
 import smtplib
@@ -35,6 +36,8 @@ SMTP_HOST = os.environ.get("SMTP_HOST", "smtp.gmail.com")
 SMTP_PORT = int(os.environ.get("SMTP_PORT", "465"))  # SSL
 
 SUBJECT_MAX_COMPANIES = 3
+DETAIL_TEXT_LIMIT = 3000          # chars of body text quoted per item
+TOTAL_ATTACHMENT_BUDGET = 18 * 1024 * 1024  # stay under Gmail's 25MB cap
 
 
 class ConfigError(Exception):
@@ -56,17 +59,62 @@ def _config(env=None):
     return user, password, to
 
 
-def _item_lines(record, tag):
+def _item_lines(record, tag, details=None):
     deadline = record.get("deadline") or "see notice"
-    return [
+    lines = [
         f"* {record.get('company', '?')} — {record.get('subject', '?')}  [{tag}]",
         f"  Type: {record.get('type', '?')} | Posted: {record.get('date', '?')} | Deadline: {deadline}",
-        f"  {record.get('link', '')}",
-        "",
+        f"  {record.get('link', '')}  (needs ERP login)",
     ]
+    detail = (details or {}).get(record["id"]) or {}
+    text = detail.get("text")
+    if text:
+        snippet = text[:DETAIL_TEXT_LIMIT]
+        if len(text) > DETAIL_TEXT_LIMIT:
+            snippet += "\n  [… truncated, full content in ERP]"
+        lines.append("  ----")
+        lines.extend(f"  {line}" for line in snippet.splitlines() if line.strip())
+        lines.append("  ----")
+    for name, data in detail.get("attachments") or []:
+        lines.append(f"  [attached: {name}, {len(data) // 1024} KB]")
+    lines.append("")
+    return lines
 
 
-def format_alert(new, changed):
+def _item_html(record, tag, details=None):
+    deadline = record.get("deadline") or "see notice"
+    esc = html_lib.escape
+    parts = [
+        "<div style='margin:0 0 20px 0;padding:12px;border:1px solid #ddd;border-radius:6px'>",
+        f"<b>{esc(record.get('company', '?'))}</b> — {esc(record.get('subject', '?'))} "
+        f"<span style='color:#888'>[{esc(tag)}]</span><br>",
+        f"Type: {esc(record.get('type', '?'))} | Posted: {esc(record.get('date', '?'))} | "
+        f"<b>Deadline: {esc(str(deadline))}</b><br>",
+        f"<a href='{esc(record.get('link', ''))}'>Open in ERP</a> (needs login)",
+    ]
+    detail = (details or {}).get(record["id"]) or {}
+    if detail.get("html"):
+        # Notice body straight from the ERP (its own markup, shown as-is).
+        parts.append(
+            "<div style='margin-top:10px;padding:10px;background:#fafafa;"
+            f"border-left:3px solid #bbb'>{detail['html']}</div>"
+        )
+    elif detail.get("text"):
+        snippet = detail["text"][:DETAIL_TEXT_LIMIT]
+        if len(detail["text"]) > DETAIL_TEXT_LIMIT:
+            snippet += "\n[… truncated, full content in ERP]"
+        parts.append(
+            "<pre style='margin-top:10px;padding:10px;background:#fafafa;"
+            "border-left:3px solid #bbb;white-space:pre-wrap;font-family:inherit'>"
+            f"{esc(snippet)}</pre>"
+        )
+    for name, data in detail.get("attachments") or []:
+        parts.append(f"<br><i>attached: {html_lib.escape(name)} ({len(data) // 1024} KB)</i>")
+    parts.append("</div>")
+    return "".join(parts)
+
+
+def format_alert(new, changed, details=None):
     """Build (subject, body) for new/changed records."""
     counts = []
     if new:
@@ -90,14 +138,41 @@ def format_alert(new, changed):
         lines.append(f"NEW ({len(new)}):")
         lines.append("")
         for record in new:
-            lines += _item_lines(record, "NEW")
+            lines += _item_lines(record, "NEW", details)
     if changed:
         lines.append(f"UPDATED ({len(changed)}):")
         lines.append("")
         for record in changed:
-            lines += _item_lines(record, "UPDATED")
+            lines += _item_lines(record, "UPDATED", details)
     lines.append("— CDC monitor")
     return subject, "\n".join(lines)
+
+
+def format_alert_html(new, changed, details=None):
+    """HTML alternative for the alert body."""
+    parts = []
+    if new:
+        parts.append(f"<h3>NEW ({len(new)})</h3>")
+        parts += [_item_html(r, "NEW", details) for r in new]
+    if changed:
+        parts.append(f"<h3>UPDATED ({len(changed)})</h3>")
+        parts += [_item_html(r, "UPDATED", details) for r in changed]
+    parts.append("<p style='color:#888'>— CDC monitor</p>")
+    return "".join(parts)
+
+
+def collect_attachments(records, details):
+    """Flatten per-record PDFs, respecting the total size budget."""
+    attachments, total = [], 0
+    for record in records:
+        detail = (details or {}).get(record["id"]) or {}
+        for name, data in detail.get("attachments") or []:
+            if total + len(data) > TOTAL_ATTACHMENT_BUDGET:
+                log.warning("Attachment budget reached; skipping %s", name)
+                continue
+            attachments.append((name, data))
+            total += len(data)
+    return attachments
 
 
 def format_first_run(total):
@@ -123,10 +198,13 @@ def format_failure(stage, error):
     return subject, body
 
 
-def send(subject, body, dry_run=False):
-    """Send one plain-text email to ALERT_TO. Raises on failure."""
+def send(subject, body, html=None, attachments=None, dry_run=False):
+    """Send one email (plain text, optional HTML alternative and PDF
+    attachments) to ALERT_TO. Raises on failure."""
     if dry_run:
         print(f"--- DRY RUN: email not sent ---\nSubject: {subject}\n\n{body}")
+        for name, data in attachments or []:
+            print(f"[would attach: {name}, {len(data) // 1024} KB]")
         return
 
     user, password, to = _config()
@@ -135,16 +213,26 @@ def send(subject, body, dry_run=False):
     msg["From"] = user
     msg["To"] = ", ".join(to)
     msg.set_content(body)
+    if html:
+        msg.add_alternative(html, subtype="html")
+    for name, data in attachments or []:
+        msg.add_attachment(data, maintype="application", subtype="pdf", filename=name)
 
     with smtplib.SMTP_SSL(SMTP_HOST, SMTP_PORT, timeout=30) as smtp:
         smtp.login(user, password)
         smtp.send_message(msg)
-    log.info("Sent email to %s: %s", ", ".join(to), subject)
+    log.info(
+        "Sent email to %s: %s (%d attachment(s))",
+        ", ".join(to), subject, len(attachments or []),
+    )
 
 
-def send_alert(result, dry_run=False):
-    subject, body = format_alert(result.new, result.changed)
-    send(subject, body, dry_run=dry_run)
+def send_alert(result, details=None, dry_run=False):
+    records = result.new + result.changed
+    subject, body = format_alert(result.new, result.changed, details)
+    html = format_alert_html(result.new, result.changed, details) if details else None
+    attachments = collect_attachments(records, details)
+    send(subject, body, html=html, attachments=attachments, dry_run=dry_run)
 
 
 def send_first_run(total, dry_run=False):

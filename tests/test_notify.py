@@ -84,26 +84,29 @@ def test_send_failure_never_raises(monkeypatch):
     notify.send_failure("fetch", ValueError("original"))  # must not raise
 
 
-def test_send_uses_smtp_ssl(monkeypatch):
+class FakeSMTP:
     sent = {}
 
-    class FakeSMTP:
-        def __init__(self, host, port, timeout=None):
-            sent["host"], sent["port"] = host, port
+    def __init__(self, host, port, timeout=None):
+        FakeSMTP.sent["host"], FakeSMTP.sent["port"] = host, port
 
-        def __enter__(self):
-            return self
+    def __enter__(self):
+        return self
 
-        def __exit__(self, *a):
-            return False
+    def __exit__(self, *a):
+        return False
 
-        def login(self, user, password):
-            sent["login"] = (user, password)
+    def login(self, user, password):
+        FakeSMTP.sent["login"] = (user, password)
 
-        def send_message(self, msg):
-            sent["subject"] = msg["Subject"]
-            sent["to"] = msg["To"]
+    def send_message(self, msg):
+        FakeSMTP.sent["subject"] = msg["Subject"]
+        FakeSMTP.sent["to"] = msg["To"]
+        FakeSMTP.sent["msg"] = msg
 
+
+def test_send_uses_smtp_ssl(monkeypatch):
+    sent = FakeSMTP.sent = {}
     monkeypatch.setattr(notify.smtplib, "SMTP_SSL", FakeSMTP)
     monkeypatch.setenv("SMTP_USER", "u@x.com")
     monkeypatch.setenv("SMTP_PASS", "apppass")
@@ -117,3 +120,46 @@ def test_send_uses_smtp_ssl(monkeypatch):
     assert sent["login"] == ("u@x.com", "apppass")
     assert sent["to"] == "me@x.com"
     assert sent["subject"] == "[CDC] 1 new: Acme"
+
+
+def test_send_alert_with_details_attaches_pdf_and_html(monkeypatch):
+    FakeSMTP.sent = {}
+    monkeypatch.setattr(notify.smtplib, "SMTP_SSL", FakeSMTP)
+    monkeypatch.setenv("SMTP_USER", "u@x.com")
+    monkeypatch.setenv("SMTP_PASS", "apppass")
+    monkeypatch.setenv("ALERT_TO", "me@x.com")
+
+    rec = record("notice_82_2025", "Acme")
+    details = {
+        "notice_82_2025": {
+            "text": "Apply by 04-07-2025.",
+            "html": "<div id='printableArea'><p>Apply by <b>04-07-2025</b>.</p></div>",
+            "attachments": [("Acme_notice_82.pdf", b"%PDF-1.4 data")],
+        }
+    }
+    result = DiffResult(first_run=False, new=[rec], changed=[])
+    notify.send_alert(result, details=details)
+
+    msg = FakeSMTP.sent["msg"]
+    attachments = list(msg.iter_attachments())
+    assert [a.get_filename() for a in attachments] == ["Acme_notice_82.pdf"]
+    assert attachments[0].get_content() == b"%PDF-1.4 data"
+
+    body = msg.get_body(preferencelist=("html",))
+    assert body is not None
+    assert "printableArea" in body.get_content()
+
+    plain = msg.get_body(preferencelist=("plain",)).get_content()
+    assert "Apply by 04-07-2025." in plain
+    assert "[attached: Acme_notice_82.pdf" in plain
+
+
+def test_collect_attachments_respects_budget(monkeypatch):
+    monkeypatch.setattr(notify, "TOTAL_ATTACHMENT_BUDGET", 100)
+    recs = [record("a", "A"), record("b", "B")]
+    details = {
+        "a": {"attachments": [("a.pdf", b"x" * 80)]},
+        "b": {"attachments": [("b.pdf", b"x" * 80)]},
+    }
+    kept = notify.collect_attachments(recs, details)
+    assert [name for name, _ in kept] == ["a.pdf"]
