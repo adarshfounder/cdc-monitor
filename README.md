@@ -109,6 +109,19 @@ Troubleshooting.
 
 Optional: `python notify.py --test` sends a real test email to `ALERT_TO`.
 
+To verify the **rich alert format** (notice body inline + PDFs attached)
+against real ERP data without waiting for a new notice, send yourself a
+test alert for existing items:
+
+```bash
+python main.py --test-alert 2                  # first two live items
+python main.py --test-alert notice_82_2025     # or one specific record id
+python main.py --test-alert 2 --dry-run        # print instead of sending
+```
+
+The mail arrives with a `[TEST]` subject prefix and the snapshot is not
+touched.
+
 ### 5. GitHub deployment
 
 1. Push this repo to GitHub as a **private** repository.

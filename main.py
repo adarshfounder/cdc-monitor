@@ -65,6 +65,31 @@ def gather_details(session, records):
     return details
 
 
+def run_test_alert(selector, dry_run=False):
+    """Send a rich alert for EXISTING live item(s) to verify the format.
+
+    selector: a record id (e.g. 'notice_82_2025') or a count like '2'
+    (first N live records). Sends a real email with '[TEST]' in the
+    subject; does not touch the snapshot.
+    """
+    records, session = gather_records(None)
+    if selector.isdigit():
+        picked = records[: int(selector)]
+    else:
+        picked = [r for r in records if r["id"] == selector]
+    if not picked:
+        log.error("No records match %r (have: %s)", selector, [r["id"] for r in records])
+        return 1
+
+    details = gather_details(session, picked)
+    subject, body = notify.format_alert(picked, [], details)
+    html = notify.format_alert_html(picked, [], details)
+    attachments = notify.collect_attachments(picked, details)
+    notify.send("[TEST] " + subject, body, html=html, attachments=attachments, dry_run=dry_run)
+    log.info("Test alert sent for %d item(s), %d attachment(s)", len(picked), len(attachments))
+    return 0
+
+
 def run(fixtures=None, dry_run=False):
     stage = "login/fetch"
     try:
@@ -119,12 +144,20 @@ def main(argv=None):
         action="store_true",
         help="print emails instead of sending, and do not save the snapshot",
     )
+    parser.add_argument(
+        "--test-alert",
+        metavar="N_OR_ID",
+        help="send a rich [TEST] alert for existing live item(s): a record "
+        "id or a count like '2'; verifies body/PDF fetching end to end",
+    )
     args = parser.parse_args(argv)
 
     logging.basicConfig(
         level=logging.INFO,
         format="%(asctime)s %(levelname)s [%(name)s] %(message)s",
     )
+    if args.test_alert:
+        return run_test_alert(args.test_alert, dry_run=args.dry_run)
     return run(fixtures=args.fixture, dry_run=args.dry_run)
 
 
