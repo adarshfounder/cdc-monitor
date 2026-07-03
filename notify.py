@@ -64,19 +64,19 @@ def _config(env=None):
 # uses INTERNSHIP, PLACEMENT, ...) gets its own heading, and the company
 # application forms (the Apply grid) get theirs.
 
-CATEGORY_COMPANY = "🏢 Company application forms"
+CATEGORY_COMPANY = "Company application forms"
 
 
 def _category(record):
     if record.get("source") == "company":
         return CATEGORY_COMPANY
     kind = (record.get("type") or "").strip().title() or "Other"
-    return f"📢 {kind} notices"
+    return f"{kind} notices"
 
 
 def _grouped(records):
     """Group records by category, in a stable reader-friendly order."""
-    priority = {"📢 Internship notices": 0, "📢 Placement notices": 1, CATEGORY_COMPANY: 3}
+    priority = {"Internship notices": 0, "Placement notices": 1, CATEGORY_COMPANY: 3}
     groups = {}
     for record in records:
         groups.setdefault(_category(record), []).append(record)
@@ -106,28 +106,32 @@ def _item_lines(record, tag, details=None):
 
 
 # All styles are inline: Gmail and most mobile clients drop <style> blocks,
-# so an email "page" has to carry its design attribute by attribute.
+# so the design has to be carried attribute by attribute. The design itself
+# is deliberately minimal — typography, whitespace and hairline rules only;
+# no fills, buttons or icons.
 
-TAG_COLORS = {"NEW": ("#1a7f37", "#e6f4ea"), "UPDATED": ("#9a6700", "#fff8e1")}
+TAG_COLORS = {"NEW": "#1a7f37", "UPDATED": "#9a6700"}
+
+_LABEL = (
+    "font-size:11px;font-weight:600;letter-spacing:.1em;"
+    "text-transform:uppercase;color:#6b7280"
+)
 
 
 def _wrap_html(inner, summary):
     esc = html_lib.escape
     return (
-        "<!DOCTYPE html><html><body style='margin:0;padding:0;background:#eef1f5'>"
-        "<div style='max-width:680px;margin:0 auto;padding:24px 12px;"
-        "font-family:-apple-system,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif'>"
-        "<div style='background:#1f3a5f;color:#ffffff;padding:18px 22px;"
-        "border-radius:12px 12px 0 0'>"
-        "<div style='font-size:19px;font-weight:700'>&#127891; CDC Monitor</div>"
-        f"<div style='font-size:13px;color:#c7d2e0;margin-top:3px'>{esc(summary)}</div>"
-        "</div>"
-        "<div style='background:#fbfcfd;padding:20px 22px;border:1px solid #e3e6ea;"
-        "border-top:none;border-radius:0 0 12px 12px'>"
+        "<!DOCTYPE html><html><body style='margin:0;padding:0;background:#ffffff'>"
+        "<div style='max-width:620px;margin:0 auto;padding:40px 20px;"
+        "font-family:-apple-system,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif;"
+        "color:#111111'>"
+        f"<div style='{_LABEL}'>CDC Monitor &middot; IIT KGP ERP</div>"
+        f"<div style='font-size:22px;font-weight:600;letter-spacing:-.01em;"
+        f"margin:6px 0 0'>{esc(summary)}</div>"
+        "<hr style='border:none;border-top:1px solid #e5e7eb;margin:24px 0 0'>"
         + inner +
-        "</div>"
-        "<p style='color:#9aa4b2;font-size:12px;text-align:center;margin:16px 0 0'>"
-        "— CDC monitor · automated alert, do not reply</p>"
+        "<hr style='border:none;border-top:1px solid #e5e7eb;margin:32px 0 10px'>"
+        "<div style='font-size:11px;color:#9ca3af'>Automated alert &mdash; do not reply</div>"
         "</div></body></html>"
     )
 
@@ -135,53 +139,48 @@ def _wrap_html(inner, summary):
 def _item_html(record, tag, details=None):
     deadline = record.get("deadline")
     esc = html_lib.escape
-    tag_color, tag_bg = TAG_COLORS.get(tag, ("#555", "#eee"))
+    meta = [f"Posted {esc(record.get('date', '?'))}"]
     if deadline:
-        deadline_html = (
-            "<span style='background:#fdecea;color:#b3261e;padding:2px 9px;"
-            "border-radius:10px;font-size:12px;font-weight:600'>"
-            f"&#9203; Deadline: {esc(str(deadline))}</span>"
+        meta.append(
+            f"<span style='color:#b3261e;font-weight:600'>Due {esc(str(deadline))}</span>"
         )
     else:
-        deadline_html = (
-            "<span style='color:#8a929c;font-size:12px'>Deadline: see notice</span>"
-        )
+        meta.append("Deadline: see notice")
+    meta.append(
+        f"<a href='{esc(record.get('link', ''))}' style='color:#111111;"
+        "font-weight:600;text-decoration:underline'>Open in ERP &#8594;</a>"
+    )
     parts = [
-        "<div style='margin:0 0 14px;padding:16px;border:1px solid #e3e6ea;"
-        "border-radius:10px;background:#ffffff'>",
-        f"<div style='font-size:16px;font-weight:700;color:#1f2937'>"
-        f"{esc(record.get('company', '?'))} "
-        f"<span style='font-size:11px;font-weight:700;color:{tag_color};background:{tag_bg};"
-        f"padding:2px 8px;border-radius:10px;vertical-align:middle'>{esc(tag)}</span></div>",
-        f"<div style='color:#374151;margin:3px 0 8px'>{esc(record.get('subject', '?'))}</div>",
-        f"<div style='font-size:12px;color:#6b7280;margin-bottom:12px'>"
-        f"Posted: {esc(record.get('date', '?'))} &nbsp; {deadline_html}</div>",
-        f"<a href='{esc(record.get('link', ''))}' style='display:inline-block;"
-        "background:#2563eb;color:#ffffff;text-decoration:none;padding:8px 16px;"
-        "border-radius:6px;font-size:13px;font-weight:600'>Open in ERP</a>"
-        "<span style='font-size:11px;color:#9ca3af'>&nbsp; (needs login)</span>",
+        "<div style='padding:14px 0;border-bottom:1px solid #f0f1f3'>",
+        "<div style='font-size:15px;font-weight:600;color:#111111'>"
+        f"{esc(record.get('company', '?'))}"
+        f"<span style='font-size:10px;font-weight:700;letter-spacing:.1em;"
+        f"color:{TAG_COLORS.get(tag, '#6b7280')};margin-left:8px'>{esc(tag)}</span></div>",
+        f"<div style='font-size:13px;color:#4b5563;margin:1px 0 5px'>"
+        f"{esc(record.get('subject', '?'))}</div>",
+        f"<div style='font-size:12px;color:#6b7280'>{' &nbsp;&middot;&nbsp; '.join(meta)}</div>",
     ]
     detail = (details or {}).get(record["id"]) or {}
     if detail.get("html"):
         # Detail pages straight from the ERP (their own markup, shown as-is).
         parts.append(
-            "<div style='margin-top:12px;padding:12px;background:#f8fafc;"
-            "border:1px solid #e5e7eb;border-left:4px solid #94a3b8;border-radius:6px;"
-            f"font-size:13px;color:#111827;overflow:auto'>{detail['html']}</div>"
+            "<div style='margin:12px 0 2px;padding:2px 0 2px 14px;"
+            "border-left:2px solid #e5e7eb;font-size:13px;color:#374151;"
+            f"overflow:auto'>{detail['html']}</div>"
         )
     elif detail.get("text"):
         snippet = detail["text"][:DETAIL_TEXT_LIMIT]
         if len(detail["text"]) > DETAIL_TEXT_LIMIT:
             snippet += "\n[… truncated, full content in ERP]"
         parts.append(
-            "<pre style='margin-top:12px;padding:12px;background:#f8fafc;"
-            "border:1px solid #e5e7eb;border-left:4px solid #94a3b8;border-radius:6px;"
-            f"white-space:pre-wrap;font-family:inherit;font-size:13px'>{esc(snippet)}</pre>"
+            "<pre style='margin:12px 0 2px;padding:2px 0 2px 14px;"
+            "border-left:2px solid #e5e7eb;white-space:pre-wrap;"
+            f"font-family:inherit;font-size:13px;color:#374151'>{esc(snippet)}</pre>"
         )
     for name, data in detail.get("attachments") or []:
         parts.append(
-            f"<div style='margin-top:8px;font-size:12px;color:#6b7280'>&#128206; "
-            f"{esc(name)} ({len(data) // 1024} KB) — attached to this mail</div>"
+            "<div style='margin-top:7px;font-size:12px;color:#6b7280'>"
+            f"Attached &mdash; {esc(name)} ({len(data) // 1024} KB)</div>"
         )
     parts.append("</div>")
     return "".join(parts)
@@ -235,20 +234,17 @@ def format_alert_html(new, changed, details=None):
     for tag, records in (("NEW", new), ("UPDATED", changed)):
         if not records:
             continue
-        color, bg = TAG_COLORS[tag]
         parts.append(
-            "<div style='margin:20px 0 12px'>"
-            f"<span style='background:{bg};color:{color};font-size:14px;font-weight:700;"
-            f"padding:4px 14px;border-radius:14px'>{tag} ({len(records)})</span></div>"
+            f"<div style='margin:28px 0 0;font-size:12px;font-weight:700;"
+            f"letter-spacing:.1em;text-transform:uppercase;"
+            f"color:{TAG_COLORS[tag]}'>{tag} ({len(records)})</div>"
         )
         for category, group in _grouped(records):
             parts.append(
-                "<div style='margin:14px 0 10px;padding:7px 12px;background:#eef3f8;"
-                "border-left:4px solid #4a78a8;border-radius:0 6px 6px 0;"
-                f"font-size:14px;font-weight:600;color:#1f3a5f'>{esc(category)} ({len(group)})</div>"
+                f"<div style='margin:18px 0 0;{_LABEL}'>{esc(category)} ({len(group)})</div>"
             )
             parts += [_item_html(r, tag, details) for r in group]
-    return _wrap_html("".join(parts), f"{', '.join(counts)} on the ERP noticeboard")
+    return _wrap_html("".join(parts), ", ".join(counts))
 
 
 def collect_attachments(records, details):

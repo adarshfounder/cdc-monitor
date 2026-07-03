@@ -21,8 +21,8 @@ main.py:  erp_session.py ──> fetch.py ──> diff.py ──> notify.py
 ```
 
 - One email per run: `[CDC] 2 new: CompanyX, CompanyY`, sectioned by
-  category — separate headings for 📢 Internship notices, 📢 Placement
-  notices (and any other noticeboard type), and 🏢 Company application
+  category — separate headings for Internship notices, Placement
+  notices (and any other noticeboard type), and Company application
   forms — with company, role, deadline, and direct ERP link per item —
   plus the full detail pages
   embedded inline and any notice/JNF **PDFs attached**, so alerts are
