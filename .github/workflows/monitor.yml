@@ -9,7 +9,14 @@ name: CDC Monitor
 on:
   schedule:
     - cron: "*/10 * * * *"
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      test_alert:
+        description: >-
+          Send a [TEST] alert instead of a normal run: 'all', a count
+          like '4', or one record id. Leave empty for a normal run.
+        required: false
+        default: ""
 
 # Never run two monitors at once (a delayed cron run can collide with the
 # next one); queue instead of cancelling so no poll is silently dropped.
@@ -60,7 +67,14 @@ jobs:
           SMTP_PASS: ${{ secrets.SMTP_PASS }}
           ALERT_TO: ${{ secrets.ALERT_TO }}
           OTP_CHECK_INTERVAL: "2"
-        run: python main.py
+          # Empty on scheduled runs; set from the Run-workflow form.
+          TEST_ALERT: ${{ inputs.test_alert }}
+        run: |
+          if [ -n "$TEST_ALERT" ]; then
+            python main.py --test-alert "$TEST_ALERT"
+          else
+            python main.py
+          fi
 
       # State persistence: the snapshot is committed back to the repo rather
       # than kept in actions/cache. Tradeoff: cache entries are ephemeral

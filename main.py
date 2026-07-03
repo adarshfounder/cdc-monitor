@@ -51,13 +51,15 @@ def gather_records(fixtures):
     return fetch_all(session, sso_token, HEADERS), session
 
 
-def gather_details(session, records):
+def gather_details(session, records, limit=None):
     """Fetch body/PDF details per record; failures degrade to a basic alert."""
     from erp_session import HEADERS
     from fetch import fetch_details
 
+    if limit is None:
+        limit = DETAIL_FETCH_LIMIT
     details = {}
-    for record in records[:DETAIL_FETCH_LIMIT]:
+    for record in records[:limit]:
         try:
             details[record["id"]] = fetch_details(session, record, HEADERS)
         except Exception as e:
@@ -68,12 +70,14 @@ def gather_details(session, records):
 def run_test_alert(selector, dry_run=False):
     """Send a rich alert for EXISTING live item(s) to verify the format.
 
-    selector: a record id (e.g. 'notice_82_2025') or a count like '2'
-    (first N live records). Sends a real email with '[TEST]' in the
-    subject; does not touch the snapshot.
+    selector: a record id (e.g. 'notice_82_2025'), a count like '2'
+    (first N live records), or 'all' (every current item). Sends a real
+    email with '[TEST]' in the subject; does not touch the snapshot.
     """
     records, session = gather_records(None)
-    if selector.isdigit():
+    if selector == "all":
+        picked = records
+    elif selector.isdigit():
         picked = records[: int(selector)]
     else:
         picked = [r for r in records if r["id"] == selector]
@@ -81,7 +85,9 @@ def run_test_alert(selector, dry_run=False):
         log.error("No records match %r (have: %s)", selector, [r["id"] for r in records])
         return 1
 
-    details = gather_details(session, picked)
+    # Test mode is for verifying delivery: fetch COMPLETE details for every
+    # picked item instead of stopping at DETAIL_FETCH_LIMIT.
+    details = gather_details(session, picked, limit=len(picked))
     subject, body = notify.format_alert(picked, [], details)
     html = notify.format_alert_html(picked, [], details)
     attachments = notify.collect_attachments(picked, details)
@@ -146,9 +152,9 @@ def main(argv=None):
     )
     parser.add_argument(
         "--test-alert",
-        metavar="N_OR_ID",
+        metavar="N_OR_ID_OR_ALL",
         help="send a rich [TEST] alert for existing live item(s): a record "
-        "id or a count like '2'; verifies body/PDF fetching end to end",
+        "id, a count like '2', or 'all'; verifies body/PDF fetching end to end",
     )
     args = parser.parse_args(argv)
 

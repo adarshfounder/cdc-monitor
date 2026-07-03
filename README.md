@@ -112,18 +112,25 @@ Troubleshooting.
 
 Optional: `python notify.py --test` sends a real test email to `ALERT_TO`.
 
-To verify the **rich alert format** (notice body inline + PDFs attached)
+To verify the **rich alert format** (detail pages inline + PDFs attached)
 against real ERP data without waiting for a new notice, send yourself a
 test alert for existing items:
 
 ```bash
+python main.py --test-alert all                # every current live item
 python main.py --test-alert 2                  # first two live items
 python main.py --test-alert notice_82_2025     # or one specific record id
 python main.py --test-alert 2 --dry-run        # print instead of sending
 ```
 
-The mail arrives with a `[TEST]` subject prefix and the snapshot is not
-touched.
+The mail arrives with a `[TEST]` subject prefix, complete details are
+fetched for every selected item (the per-run `DETAIL_FETCH_LIMIT` cap
+does not apply in test mode), and the snapshot is not touched.
+
+No local setup needed — you can also send it from GitHub: **Actions →
+CDC Monitor → Run workflow**, type `all` (or a count / record id) in the
+*test_alert* box, and press **Run workflow**. Leaving the box empty runs
+the normal monitor instead.
 
 ### 5. GitHub deployment
 
