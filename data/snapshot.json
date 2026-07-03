@@ -231,6 +231,17 @@
       "subject": "CV Submission",
       "type": "INTERNSHIP"
     },
+    "notice_26_2026-2027": {
+      "applied": null,
+      "company": "CV Building for Internship 2026-27",
+      "date": "03-07-2026 18:09",
+      "deadline": null,
+      "id": "notice_26_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=26",
+      "source": "notice",
+      "subject": "Urgent",
+      "type": "INTERNSHIP"
+    },
     "notice_2_2026-2027": {
       "applied": null,
       "company": "Travelling window for potentially eligible students for Internship 2026-27",
@@ -320,6 +331,6 @@
       "type": "INTERNSHIP"
     }
   },
-  "updated_at": "2026-07-03T12:22:44+00:00",
+  "updated_at": "2026-07-03T14:41:05+00:00",
   "version": 1
 }
