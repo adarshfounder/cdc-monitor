@@ -40,6 +40,28 @@ def test_alert_subject_mixed_and_truncated():
     assert "[UPDATED]" in body
 
 
+def test_alert_body_sectioned_by_category():
+    new = [
+        record("c1", "Bain and Company"),  # source=company
+        record("n1", "Acme", source="notice", type="PLACEMENT"),
+        record("n2", "Globex", source="notice", type="INTERNSHIP"),
+    ]
+    _, body = format_alert(new, [])
+    internship = body.index("Internship notices (1)")
+    placement = body.index("Placement notices (1)")
+    company = body.index("Company application forms (1)")
+    # Fixed reading order: internships, placements, then apply forms
+    assert internship < placement < company
+    # Each item sits under its own category heading
+    assert internship < body.index("Globex") < placement
+    assert placement < body.index("Acme") < company
+
+    html = notify.format_alert_html(new, [])
+    assert "Internship notices" in html
+    assert "Company application forms" in html
+    assert html.index("NEW (3)") < html.index("Internship notices")
+
+
 def test_alert_missing_deadline_falls_back():
     _, body = format_alert([record("a", "Acme", deadline=None)], [])
     assert "Deadline: see notice" in body

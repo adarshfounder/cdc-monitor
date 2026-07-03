@@ -59,11 +59,35 @@ def _config(env=None):
     return user, password, to
 
 
+# --- Category grouping --------------------------------------------------------
+# Alerts are sectioned by what the item IS: each noticeboard type (the ERP
+# uses INTERNSHIP, PLACEMENT, ...) gets its own heading, and the company
+# application forms (the Apply grid) get theirs.
+
+CATEGORY_COMPANY = "🏢 Company application forms"
+
+
+def _category(record):
+    if record.get("source") == "company":
+        return CATEGORY_COMPANY
+    kind = (record.get("type") or "").strip().title() or "Other"
+    return f"📢 {kind} notices"
+
+
+def _grouped(records):
+    """Group records by category, in a stable reader-friendly order."""
+    priority = {"📢 Internship notices": 0, "📢 Placement notices": 1, CATEGORY_COMPANY: 3}
+    groups = {}
+    for record in records:
+        groups.setdefault(_category(record), []).append(record)
+    return sorted(groups.items(), key=lambda kv: (priority.get(kv[0], 2), kv[0]))
+
+
 def _item_lines(record, tag, details=None):
     deadline = record.get("deadline") or "see notice"
     lines = [
         f"* {record.get('company', '?')} — {record.get('subject', '?')}  [{tag}]",
-        f"  Type: {record.get('type', '?')} | Posted: {record.get('date', '?')} | Deadline: {deadline}",
+        f"  Posted: {record.get('date', '?')} | Deadline: {deadline}",
         f"  {record.get('link', '')}  (needs ERP login)",
     ]
     detail = (details or {}).get(record["id"]) or {}
@@ -88,7 +112,7 @@ def _item_html(record, tag, details=None):
         "<div style='margin:0 0 20px 0;padding:12px;border:1px solid #ddd;border-radius:6px'>",
         f"<b>{esc(record.get('company', '?'))}</b> — {esc(record.get('subject', '?'))} "
         f"<span style='color:#888'>[{esc(tag)}]</span><br>",
-        f"Type: {esc(record.get('type', '?'))} | Posted: {esc(record.get('date', '?'))} | "
+        f"Posted: {esc(record.get('date', '?'))} | "
         f"<b>Deadline: {esc(str(deadline))}</b><br>",
         f"<a href='{esc(record.get('link', ''))}'>Open in ERP</a> (needs login)",
     ]
@@ -134,29 +158,38 @@ def format_alert(new, changed, details=None):
     subject = f"[CDC] {', '.join(counts)}: {', '.join(shown)}"
 
     lines = []
-    if new:
-        lines.append(f"NEW ({len(new)}):")
+    for tag, records in (("NEW", new), ("UPDATED", changed)):
+        if not records:
+            continue
+        lines.append(f"{tag} ({len(records)}):")
         lines.append("")
-        for record in new:
-            lines += _item_lines(record, "NEW", details)
-    if changed:
-        lines.append(f"UPDATED ({len(changed)}):")
-        lines.append("")
-        for record in changed:
-            lines += _item_lines(record, "UPDATED", details)
+        for category, group in _grouped(records):
+            lines.append(f"===== {category} ({len(group)}) =====")
+            lines.append("")
+            for record in group:
+                lines += _item_lines(record, tag, details)
     lines.append("— CDC monitor")
     return subject, "\n".join(lines)
 
 
 def format_alert_html(new, changed, details=None):
-    """HTML alternative for the alert body."""
+    """HTML alternative for the alert body, sectioned by category."""
+    esc = html_lib.escape
     parts = []
-    if new:
-        parts.append(f"<h3>NEW ({len(new)})</h3>")
-        parts += [_item_html(r, "NEW", details) for r in new]
-    if changed:
-        parts.append(f"<h3>UPDATED ({len(changed)})</h3>")
-        parts += [_item_html(r, "UPDATED", details) for r in changed]
+    for tag, records in (("NEW", new), ("UPDATED", changed)):
+        if not records:
+            continue
+        color = "#1a7f37" if tag == "NEW" else "#9a6700"
+        parts.append(
+            f"<h2 style='margin:24px 0 4px;color:{color}'>{tag} ({len(records)})</h2>"
+        )
+        for category, group in _grouped(records):
+            parts.append(
+                "<h3 style='margin:16px 0 10px;padding:6px 10px;background:#eef3f8;"
+                "border-left:4px solid #4a78a8;font-weight:600'>"
+                f"{esc(category)} ({len(group)})</h3>"
+            )
+            parts += [_item_html(r, tag, details) for r in group]
     parts.append("<p style='color:#888'>— CDC monitor</p>")
     return "".join(parts)
 
