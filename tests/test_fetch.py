@@ -157,6 +157,70 @@ def test_fetch_company_details_id_parsing():
     assert "type=JNF&year=2025&jnf_id=JNF101&com_id=C101" in session.urls[-1]
 
 
+def test_fetch_company_details_fetches_jnf_view_and_overview():
+    """Both the JNF view (Apply / 'more details' page) and the company
+    overview (allowed departments) go into one alert."""
+    session = DetailFakeSession()
+    record = {
+        "id": "company_JNF101_C101_2025",
+        "source": "company",
+        "company": "Bain and Company",
+        "link": fetch.JD_URL.format("JNF101", "C101", "2025", "24XX12345"),
+    }
+    details = fetch.fetch_details(session, record, headers={})
+
+    page_urls = [u for u in session.urls if "AdmFilePDF" not in u]
+    assert page_urls[0] == record["link"]  # TPJNFView first (most detail)
+    assert "TPComView.jsp" in page_urls[1]
+    assert "com_id=C101" in page_urls[1]
+    # Both pages embedded in the HTML body, separated for readability
+    assert details["html"].count("printableArea") == 2
+    assert "<hr>" in details["html"]
+
+
+def test_collapse_text_pairs_table_cells():
+    soup = fetch.bs(
+        "<table>"
+        "<tr><th>Form Type</th><th>Stipend per month</th></tr>"
+        "<tr><td>INTERNSHIP</td><td>140000 INR</td></tr>"
+        "</table><p>Job Description</p>",
+        "html.parser",
+    )
+    text = fetch._collapse_text(soup)
+    assert "Form Type | Stipend per month" in text
+    assert "INTERNSHIP | 140000 INR" in text
+    assert "Job Description" in text
+
+
+def test_fetch_fragment_sanitizes_for_email():
+    class FragmentSession:
+        def get(self, url, headers=None, stream=False):
+            class R:
+                text = (
+                    "<html><body>"
+                    "<script>alert('x')</script>"
+                    "<input type='button' value='Print This Page'>"
+                    "<a href=\"javascript:viewMore('J1')\">Click Here for more details</a>"
+                    "<a href='AdmFilePDF.htm?type=JNF'>JNF PDF</a>"
+                    "<table><tr><td>CGPA Cut-off</td><td>7.5</td></tr></table>"
+                    "</body></html>"
+                )
+
+            return R()
+
+    html, text = fetch._fetch_fragment(
+        FragmentSession(),
+        "https://erp.iitkgp.ac.in/TrainingPlacementSSO/TPJNFView.jsp?x=1",
+        headers={},
+    )
+    assert "script" not in html and "Print This Page" not in html
+    # javascript: link unwrapped to plain text; relative link absolutized
+    assert "javascript:" not in html
+    assert "Click Here for more details" in html
+    assert "https://erp.iitkgp.ac.in/TrainingPlacementSSO/AdmFilePDF.htm?type=JNF" in html
+    assert "CGPA Cut-off | 7.5" in text
+
+
 def test_fetch_notices_request_sequence(monkeypatch):
     """fetch_notices must prime TPStudent.jsp with the ssoToken, then read
     Notice.jsp and the notices data endpoint."""

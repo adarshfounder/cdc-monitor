@@ -25,6 +25,7 @@ import os
 import re
 import sys
 import xml.etree.ElementTree as ET
+from urllib.parse import urljoin
 
 from bs4 import BeautifulSoup as bs
 
@@ -207,7 +208,74 @@ def _download_pdf(session, url, headers):
 
 
 def _collapse_text(soup):
-    return "\n".join(soup.stripped_strings)
+    """Flatten markup to readable text.
+
+    Table rows become single ' | '-joined lines so the ERP's label/value
+    tables (Job Profile, Other Details) stay paired instead of scattering
+    labels and values across separate lines.
+    """
+    lines = []
+
+    def emit(node):
+        name = getattr(node, "name", None)
+        if name == "tr":
+            cells = [
+                " ".join(cell.stripped_strings)
+                for cell in node.find_all(["th", "td"], recursive=False)
+            ]
+            cells = [c for c in cells if c]
+            if cells:
+                lines.append(" | ".join(cells))
+            return
+        if name is None:  # text node
+            text = node.strip()
+            if text:
+                lines.append(text)
+            return
+        for child in node.children:
+            emit(child)
+
+    emit(soup)
+    return "\n".join(lines)
+
+
+def _sanitize(root, base_url):
+    """Make an ERP page fragment safe/useful to embed in an email, in place.
+
+    Drops scripts, styles and form controls; rewrites relative links to
+    absolute ERP URLs; unwraps javascript: pseudo-links (dead in a mail).
+    """
+    for tag in root(
+        ["script", "style", "meta", "link", "iframe", "form",
+         "input", "button", "select", "textarea", "img"]
+    ):
+        tag.decompose()
+    for anchor in root.find_all("a", href=True):
+        href = anchor["href"].strip()
+        if not href or href == "#" or href.lower().startswith("javascript:"):
+            anchor.unwrap()
+        else:
+            anchor["href"] = urljoin(base_url, href)
+
+
+# Per-page cap for HTML embedded in the alert mail; over the cap we fall
+# back to the plain-text rendering of the same page.
+MAX_FRAGMENT_HTML = 150 * 1024
+
+
+def _fetch_fragment(session, url, headers):
+    """GET one ERP detail page and return (embeddable_html, text)."""
+    r = session.get(url, headers=headers)
+    soup = bs(r.text, "html.parser")
+    _sanitize(soup, url)
+    body = soup.body or soup
+    text = _collapse_text(body).strip()
+    if not text:
+        return None, None
+    html = body.decode_contents() if soup.body else str(soup)
+    if len(html) > MAX_FRAGMENT_HTML:
+        html = None
+    return html, text
 
 
 def _safe_filename(stem):
@@ -219,11 +287,13 @@ def fetch_notice_details(session, record, headers):
     _, notice_id, year = record["id"].split("_")
     details = {"text": None, "html": None, "attachments": []}
 
-    r = session.get(NOTICE_CONTENT_URL.format(year, notice_id), headers=headers)
+    url = NOTICE_CONTENT_URL.format(year, notice_id)
+    r = session.get(url, headers=headers)
     soup = bs(r.text, "html.parser")
     # mftp reads the div with id='printableArea' as the notice body.
     area = soup.find("div", {"id": "printableArea"})
     if area:
+        _sanitize(area, url)
         details["html"] = str(area)
         details["text"] = _collapse_text(area)
 
@@ -235,19 +305,44 @@ def fetch_notice_details(session, record, headers):
 
 
 def fetch_company_details(session, record, headers):
-    """JD page text and JNF PDF for one company record."""
+    """Everything the ERP shows for one company/JNF record.
+
+    Two pages are fetched and embedded in the alert:
+      * the full JNF view (TPJNFView.jsp) — Job Profile, Job Description,
+        and the 'Other Details' block (stipend, tentative CTC/PPO,
+        internship duration, CGPA criteria...). This is the page the ERP
+        shows behind the Apply link / 'Click Here for more details'.
+      * the company overview (TPComView.jsp) — eligibility note, CGPA
+        cut-off, and the 'Allowed Departments and degrees' list.
+    Plus the JNF PDF attachment when one exists.
+    """
     parts = record["id"].split("_")
     year, com_id = parts[-1], parts[-2]
     jnf_id = "_".join(parts[1:-2])
     details = {"text": None, "html": None, "attachments": []}
 
-    # The record link is the JD view page (TPJNFView.jsp) when the roll
-    # number is configured; its text carries the full job description.
-    # ASSUMPTION: the JD page is a plain server-rendered table (mftp scrapes
-    # its CTC cell the same way) — verify formatting on the first rich alert.
-    r = session.get(record["link"], headers=headers)
-    text = _collapse_text(bs(r.text, "html.parser"))
-    details["text"] = text[:8000] or None
+    # record['link'] is the JNF view (with rollno) when ERP_ROLL_NUMBER is
+    # configured, else already the company overview — don't fetch it twice.
+    urls = [record["link"]]
+    overview_url = COMPANY_DETAILS_URL.format(year, com_id)
+    if overview_url != record["link"]:
+        urls.append(overview_url)
+
+    texts, htmls = [], []
+    for url in urls:
+        try:
+            html, text = _fetch_fragment(session, url, headers)
+        except Exception as e:
+            log.warning("Could not fetch company page %s: %s", url, e)
+            continue
+        if text:
+            texts.append(text)
+        if html:
+            htmls.append(html)
+
+    details["text"] = "\n\n".join(texts)[:12000] or None
+    if htmls:
+        details["html"] = "<hr>".join(htmls)
 
     pdf = _download_pdf(session, JNF_PDF_URL.format(year, jnf_id, com_id), headers)
     if pdf:

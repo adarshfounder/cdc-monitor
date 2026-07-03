@@ -21,10 +21,13 @@ main.py:  erp_session.py ──> fetch.py ──> diff.py ──> notify.py
 ```
 
 - One email per run: `[CDC] 2 new: CompanyX, CompanyY` with company, role,
-  deadline, and direct ERP link per item — plus the full notice body /
-  job-description text inline and any notice/JNF **PDFs attached**, so most
-  alerts are readable without logging into the ERP (applying still needs
-  the portal).
+  deadline, and direct ERP link per item — plus the full detail pages
+  embedded inline and any notice/JNF **PDFs attached**, so alerts are
+  readable without logging into the ERP. For a company this includes both
+  pages the portal shows behind Apply / "Click Here for more details":
+  Job Profile, Job Description, Other Details (stipend, tentative CTC/PPO,
+  duration, CGPA criteria) and the Allowed Departments list. Actually
+  *applying* still needs the portal.
 - First ever run sends a single "Monitoring started (N existing items)"
   email instead of N alerts.
 - Any failure (login, fetch, parse) triggers a distinct

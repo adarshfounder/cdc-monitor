@@ -36,7 +36,7 @@ SMTP_HOST = os.environ.get("SMTP_HOST", "smtp.gmail.com")
 SMTP_PORT = int(os.environ.get("SMTP_PORT", "465"))  # SSL
 
 SUBJECT_MAX_COMPANIES = 3
-DETAIL_TEXT_LIMIT = 3000          # chars of body text quoted per item
+DETAIL_TEXT_LIMIT = 6000          # chars of body text quoted per item
 TOTAL_ATTACHMENT_BUDGET = 18 * 1024 * 1024  # stay under Gmail's 25MB cap
 
 
