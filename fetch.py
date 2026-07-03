@@ -259,8 +259,10 @@ def _sanitize(root, base_url):
 
 
 # Per-page cap for HTML embedded in the alert mail; over the cap we fall
-# back to the plain-text rendering of the same page.
-MAX_FRAGMENT_HTML = 150 * 1024
+# back to the plain-text rendering of the same page. Generous on purpose:
+# Gmail only collapses long mails behind "View entire message", so a big
+# page costs one click rather than losing information.
+MAX_FRAGMENT_HTML = 400 * 1024
 
 
 def _fetch_fragment(session, url, headers):
@@ -340,7 +342,8 @@ def fetch_company_details(session, record, headers):
         if html:
             htmls.append(html)
 
-    details["text"] = "\n\n".join(texts)[:12000] or None
+    # Cap is a safety valve only; real JNF + overview pages sit well below it.
+    details["text"] = "\n\n".join(texts)[:40000] or None
     if htmls:
         details["html"] = "<hr>".join(htmls)
 

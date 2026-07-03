@@ -26,8 +26,9 @@ from fetch import parse_fixture
 log = logging.getLogger("cdc-monitor")
 
 # Full details (notice body, PDFs, JD text) are fetched only for this many
-# new/changed items per run; the rest still get the basic alert line.
-DETAIL_FETCH_LIMIT = int(os.environ.get("DETAIL_FETCH_LIMIT", "8"))
+# new/changed items per run; the rest still get the basic alert line. 20 is
+# high enough that even a season-opening burst gets full details.
+DETAIL_FETCH_LIMIT = int(os.environ.get("DETAIL_FETCH_LIMIT", "20"))
 
 
 def gather_records(fixtures):
@@ -88,9 +89,10 @@ def run_test_alert(selector, dry_run=False):
     # Test mode is for verifying delivery: fetch COMPLETE details for every
     # picked item instead of stopping at DETAIL_FETCH_LIMIT.
     details = gather_details(session, picked, limit=len(picked))
-    subject, body = notify.format_alert(picked, [], details)
-    html = notify.format_alert_html(picked, [], details)
     attachments = notify.collect_attachments(picked, details)
+    attached = {name for name, _ in attachments}
+    subject, body = notify.format_alert(picked, [], details, attached=attached)
+    html = notify.format_alert_html(picked, [], details, attached=attached)
     notify.send("[TEST] " + subject, body, html=html, attachments=attachments, dry_run=dry_run)
     log.info("Test alert sent for %d item(s), %d attachment(s)", len(picked), len(attachments))
     return 0

@@ -176,6 +176,40 @@ def test_send_alert_with_details_attaches_pdf_and_html(monkeypatch):
     assert "[attached: Acme_notice_82.pdf" in plain
 
 
+def test_alert_shows_applied_status():
+    _, body = format_alert([record("a", "Acme", applied="N")], [])
+    assert "Applied: No" in body
+    html = notify.format_alert_html([record("a", "Acme", applied="Y")], [])
+    assert "Applied: Yes" in html
+    # Notices have no applied flag and must not show one
+    _, body = format_alert([record("n", "Acme", source="notice", applied=None)], [])
+    assert "Applied:" not in body
+
+
+def test_skipped_attachment_is_reported_honestly(monkeypatch):
+    FakeSMTP.sent = {}
+    monkeypatch.setattr(notify.smtplib, "SMTP_SSL", FakeSMTP)
+    monkeypatch.setenv("SMTP_USER", "u@x.com")
+    monkeypatch.setenv("SMTP_PASS", "apppass")
+    monkeypatch.setenv("ALERT_TO", "me@x.com")
+    monkeypatch.setattr(notify, "TOTAL_ATTACHMENT_BUDGET", 100)
+
+    recs = [record("a", "A"), record("b", "B")]
+    details = {
+        "a": {"text": "t", "attachments": [("a.pdf", b"x" * 80)]},
+        "b": {"text": "t", "attachments": [("b.pdf", b"x" * 80)]},
+    }
+    notify.send_alert(DiffResult(first_run=False, new=recs, changed=[]), details=details)
+
+    msg = FakeSMTP.sent["msg"]
+    assert [a.get_filename() for a in msg.iter_attachments()] == ["a.pdf"]
+    plain = msg.get_body(preferencelist=("plain",)).get_content()
+    assert "[attached: a.pdf" in plain
+    assert "PDF too big for this mail: b.pdf" in plain
+    html = msg.get_body(preferencelist=("html",)).get_content()
+    assert "PDF too big for this mail" in html
+
+
 def test_collect_attachments_respects_budget(monkeypatch):
     monkeypatch.setattr(notify, "TOTAL_ATTACHMENT_BUDGET", 100)
     recs = [record("a", "A"), record("b", "B")]

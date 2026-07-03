@@ -36,7 +36,10 @@ SMTP_HOST = os.environ.get("SMTP_HOST", "smtp.gmail.com")
 SMTP_PORT = int(os.environ.get("SMTP_PORT", "465"))  # SSL
 
 SUBJECT_MAX_COMPANIES = 3
-DETAIL_TEXT_LIMIT = 6000          # chars of body text quoted per item
+# Safety valve only — high enough that real ERP pages never hit it, so the
+# mail carries the complete detail text. (Gmail merely collapses very long
+# mails behind a "View entire message" link; nothing is lost.)
+DETAIL_TEXT_LIMIT = 20000         # chars of body text quoted per item
 TOTAL_ATTACHMENT_BUDGET = 18 * 1024 * 1024  # stay under Gmail's 25MB cap
 
 
@@ -83,11 +86,21 @@ def _grouped(records):
     return sorted(groups.items(), key=lambda kv: (priority.get(kv[0], 2), kv[0]))
 
 
-def _item_lines(record, tag, details=None):
+def _applied_text(record):
+    applied = record.get("applied")
+    if applied is None:
+        return None
+    return {"Y": "Applied: Yes", "N": "Applied: No"}.get(applied, f"Applied: {applied}")
+
+
+def _item_lines(record, tag, details=None, attached=None):
     deadline = record.get("deadline") or "see notice"
+    meta = [f"Posted: {record.get('date', '?')}", f"Deadline: {deadline}"]
+    if _applied_text(record):
+        meta.append(_applied_text(record))
     lines = [
         f"* {record.get('company', '?')} — {record.get('subject', '?')}  [{tag}]",
-        f"  Posted: {record.get('date', '?')} | Deadline: {deadline}",
+        f"  {' | '.join(meta)}",
         f"  {record.get('link', '')}  (needs ERP login)",
     ]
     detail = (details or {}).get(record["id"]) or {}
@@ -100,7 +113,13 @@ def _item_lines(record, tag, details=None):
         lines.extend(f"  {line}" for line in snippet.splitlines() if line.strip())
         lines.append("  ----")
     for name, data in detail.get("attachments") or []:
-        lines.append(f"  [attached: {name}, {len(data) // 1024} KB]")
+        if attached is None or name in attached:
+            lines.append(f"  [attached: {name}, {len(data) // 1024} KB]")
+        else:
+            lines.append(
+                f"  [PDF too big for this mail: {name}, {len(data) // 1024} KB "
+                "— download via the ERP link]"
+            )
     lines.append("")
     return lines
 
@@ -136,7 +155,7 @@ def _wrap_html(inner, summary):
     )
 
 
-def _item_html(record, tag, details=None):
+def _item_html(record, tag, details=None, attached=None):
     deadline = record.get("deadline")
     esc = html_lib.escape
     meta = [f"Posted {esc(record.get('date', '?'))}"]
@@ -146,6 +165,8 @@ def _item_html(record, tag, details=None):
         )
     else:
         meta.append("Deadline: see notice")
+    if _applied_text(record):
+        meta.append(esc(_applied_text(record)))
     meta.append(
         f"<a href='{esc(record.get('link', ''))}' style='color:#111111;"
         "font-weight:600;text-decoration:underline'>Open in ERP &#8594;</a>"
@@ -178,16 +199,24 @@ def _item_html(record, tag, details=None):
             f"font-family:inherit;font-size:13px;color:#374151'>{esc(snippet)}</pre>"
         )
     for name, data in detail.get("attachments") or []:
-        parts.append(
-            "<div style='margin-top:7px;font-size:12px;color:#6b7280'>"
-            f"Attached &mdash; {esc(name)} ({len(data) // 1024} KB)</div>"
-        )
+        if attached is None or name in attached:
+            note = f"Attached &mdash; {esc(name)} ({len(data) // 1024} KB)"
+        else:
+            note = (
+                f"PDF too big for this mail &mdash; {esc(name)} "
+                f"({len(data) // 1024} KB), download via the ERP link"
+            )
+        parts.append(f"<div style='margin-top:7px;font-size:12px;color:#6b7280'>{note}</div>")
     parts.append("</div>")
     return "".join(parts)
 
 
-def format_alert(new, changed, details=None):
-    """Build (subject, body) for new/changed records."""
+def format_alert(new, changed, details=None, attached=None):
+    """Build (subject, body) for new/changed records.
+
+    attached: set of filenames actually attached to the mail (None means
+    all of them) — items whose PDF was left out say so honestly.
+    """
     counts = []
     if new:
         counts.append(f"{len(new)} new")
@@ -215,12 +244,12 @@ def format_alert(new, changed, details=None):
             lines.append(f"===== {category} ({len(group)}) =====")
             lines.append("")
             for record in group:
-                lines += _item_lines(record, tag, details)
+                lines += _item_lines(record, tag, details, attached)
     lines.append("— CDC monitor")
     return subject, "\n".join(lines)
 
 
-def format_alert_html(new, changed, details=None):
+def format_alert_html(new, changed, details=None, attached=None):
     """HTML alternative for the alert body: a styled page, sectioned by
     NEW/UPDATED and then by category."""
     esc = html_lib.escape
@@ -243,7 +272,7 @@ def format_alert_html(new, changed, details=None):
             parts.append(
                 f"<div style='margin:18px 0 0;{_LABEL}'>{esc(category)} ({len(group)})</div>"
             )
-            parts += [_item_html(r, tag, details) for r in group]
+            parts += [_item_html(r, tag, details, attached) for r in group]
     return _wrap_html("".join(parts), ", ".join(counts))
 
 
@@ -315,9 +344,14 @@ def send(subject, body, html=None, attachments=None, dry_run=False):
 
 def send_alert(result, details=None, dry_run=False):
     records = result.new + result.changed
-    subject, body = format_alert(result.new, result.changed, details)
-    html = format_alert_html(result.new, result.changed, details) if details else None
     attachments = collect_attachments(records, details)
+    attached = {name for name, _ in attachments}
+    subject, body = format_alert(result.new, result.changed, details, attached=attached)
+    html = (
+        format_alert_html(result.new, result.changed, details, attached=attached)
+        if details
+        else None
+    )
     send(subject, body, html=html, attachments=attachments, dry_run=dry_run)
 
 
