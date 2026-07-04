@@ -15,7 +15,7 @@
       "applied": "",
       "company": "LEK Consulting",
       "date": "2026-07-02 10:08",
-      "deadline": "2026-07-03 18:00",
+      "deadline": "2026-07-04 18:00",
       "id": "company_1_32_2026-2027",
       "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/TPJNFView.jsp?jnf_id=1&com_id=32&yop=2026-2027&user_type=SU&rollno=ROLLNO_REDACTED",
       "source": "company",
@@ -242,6 +242,28 @@
       "subject": "Urgent",
       "type": "INTERNSHIP"
     },
+    "notice_27_2026-2027": {
+      "applied": null,
+      "company": "Lek Consulting",
+      "date": "04-07-2026 12:27",
+      "deadline": null,
+      "id": "notice_27_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=27",
+      "source": "notice",
+      "subject": "CV Submission",
+      "type": "INTERNSHIP"
+    },
+    "notice_28_2026-2027": {
+      "applied": null,
+      "company": "Boston Consulting Group (BCG)",
+      "date": "04-07-2026 12:29",
+      "deadline": null,
+      "id": "notice_28_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=28",
+      "source": "notice",
+      "subject": "Urgent",
+      "type": "INTERNSHIP"
+    },
     "notice_2_2026-2027": {
       "applied": null,
       "company": "Travelling window for potentially eligible students for Internship 2026-27",
@@ -331,6 +353,6 @@
       "type": "INTERNSHIP"
     }
   },
-  "updated_at": "2026-07-04T05:08:40+00:00",
+  "updated_at": "2026-07-04T08:04:29+00:00",
   "version": 1
 }
