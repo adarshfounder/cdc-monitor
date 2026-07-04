@@ -26,7 +26,7 @@
       "applied": "",
       "company": "Boston Consulting Group (BCG), India",
       "date": "2026-07-02 10:39",
-      "deadline": "2026-07-03 11:00",
+      "deadline": "2026-07-05 23:59",
       "id": "company_1_34_2026-2027",
       "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/TPJNFView.jsp?jnf_id=1&com_id=34&yop=2026-2027&user_type=SU&rollno=ROLLNO_REDACTED",
       "source": "company",
@@ -264,6 +264,17 @@
       "subject": "Urgent",
       "type": "INTERNSHIP"
     },
+    "notice_29_2026-2027": {
+      "applied": null,
+      "company": "Boston Consulting Group (BCG)",
+      "date": "04-07-2026 17:06",
+      "deadline": null,
+      "id": "notice_29_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=29",
+      "source": "notice",
+      "subject": "CV Submission",
+      "type": "INTERNSHIP"
+    },
     "notice_2_2026-2027": {
       "applied": null,
       "company": "Travelling window for potentially eligible students for Internship 2026-27",
@@ -353,6 +364,6 @@
       "type": "INTERNSHIP"
     }
   },
-  "updated_at": "2026-07-04T10:23:08+00:00",
+  "updated_at": "2026-07-04T11:51:40+00:00",
   "version": 1
 }
