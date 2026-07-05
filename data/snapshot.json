@@ -297,6 +297,17 @@
       "subject": "Urgent",
       "type": "INTERNSHIP"
     },
+    "notice_31_2026-2027": {
+      "applied": null,
+      "company": "Ebullient Securities",
+      "date": "05-07-2026 13:24",
+      "deadline": null,
+      "id": "notice_31_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=31",
+      "source": "notice",
+      "subject": "PPT/Workshop/Seminars etc",
+      "type": "INTERNSHIP"
+    },
     "notice_3_2026-2027": {
       "applied": null,
       "company": "Placement Committee Member for the session 2026-27",
@@ -375,6 +386,6 @@
       "type": "INTERNSHIP"
     }
   },
-  "updated_at": "2026-07-05T05:40:13+00:00",
+  "updated_at": "2026-07-05T08:31:20+00:00",
   "version": 1
 }
