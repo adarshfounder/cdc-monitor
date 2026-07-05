@@ -308,6 +308,17 @@
       "subject": "PPT/Workshop/Seminars etc",
       "type": "INTERNSHIP"
     },
+    "notice_32_2026-2027": {
+      "applied": null,
+      "company": "CV Building for Internship 2026-27",
+      "date": "05-07-2026 18:08",
+      "deadline": null,
+      "id": "notice_32_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=32",
+      "source": "notice",
+      "subject": "Urgent",
+      "type": "INTERNSHIP"
+    },
     "notice_3_2026-2027": {
       "applied": null,
       "company": "Placement Committee Member for the session 2026-27",
@@ -386,6 +397,6 @@
       "type": "INTERNSHIP"
     }
   },
-  "updated_at": "2026-07-05T12:06:27+00:00",
+  "updated_at": "2026-07-05T14:04:59+00:00",
   "version": 1
 }
