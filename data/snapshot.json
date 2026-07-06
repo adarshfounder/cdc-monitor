@@ -462,6 +462,17 @@
       "subject": "CV Submission",
       "type": "INTERNSHIP"
     },
+    "notice_43_2026-2027": {
+      "applied": null,
+      "company": "Ebullient Securities (Tradewalk Broking Pvt Ltd )&#8232;",
+      "date": "06-07-2026 22:35",
+      "deadline": null,
+      "id": "notice_43_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=43",
+      "source": "notice",
+      "subject": "CV Submission",
+      "type": "INTERNSHIP"
+    },
     "notice_4_2026-2027": {
       "applied": null,
       "company": "Placement Committee Member for the session 2026-27",
@@ -529,6 +540,6 @@
       "type": "INTERNSHIP"
     }
   },
-  "updated_at": "2026-07-06T16:43:45+00:00",
+  "updated_at": "2026-07-06T18:34:16+00:00",
   "version": 1
 }
