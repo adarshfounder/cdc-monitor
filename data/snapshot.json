@@ -1,5 +1,16 @@
 {
   "records": {
+    "company_1_18_2026-2027": {
+      "applied": "",
+      "company": "Trexquant (India) Business Consulting LLP",
+      "date": "2026-07-06 16:10",
+      "deadline": "2026-07-07 15:00",
+      "id": "company_1_18_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/TPJNFView.jsp?jnf_id=1&com_id=18&yop=2026-2027&user_type=SU&rollno=ROLLNO_REDACTED",
+      "source": "company",
+      "subject": "",
+      "type": "COMPANY"
+    },
     "company_1_24_2026-2027": {
       "applied": "",
       "company": "McKinsey & Company",
@@ -26,7 +37,7 @@
       "applied": "",
       "company": "Boston Consulting Group (BCG), India",
       "date": "2026-07-02 10:39",
-      "deadline": "2026-07-06 23:59",
+      "deadline": "2026-07-07 11:59",
       "id": "company_1_34_2026-2027",
       "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/TPJNFView.jsp?jnf_id=1&com_id=34&yop=2026-2027&user_type=SU&rollno=ROLLNO_REDACTED",
       "source": "company",
@@ -40,6 +51,17 @@
       "deadline": "2026-07-03 18:00",
       "id": "company_1_35_2026-2027",
       "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/TPJNFView.jsp?jnf_id=1&com_id=35&yop=2026-2027&user_type=SU&rollno=ROLLNO_REDACTED",
+      "source": "company",
+      "subject": "",
+      "type": "COMPANY"
+    },
+    "company_1_42_2026-2027": {
+      "applied": "",
+      "company": "Microsoft Corporation",
+      "date": "2026-07-06 16:08",
+      "deadline": "2026-07-07 15:00",
+      "id": "company_1_42_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/TPJNFView.jsp?jnf_id=1&com_id=42&yop=2026-2027&user_type=SU&rollno=ROLLNO_REDACTED",
       "source": "company",
       "subject": "",
       "type": "COMPANY"
@@ -363,6 +385,39 @@
       "subject": "Urgent",
       "type": "INTERNSHIP"
     },
+    "notice_37_2026-2027": {
+      "applied": null,
+      "company": "MICROSOFT",
+      "date": "06-07-2026 16:09",
+      "deadline": null,
+      "id": "notice_37_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=37",
+      "source": "notice",
+      "subject": "CV Submission",
+      "type": "INTERNSHIP"
+    },
+    "notice_38_2026-2027": {
+      "applied": null,
+      "company": "TREXQUANT (INDIA) BUSINESS CONSULTING LLP",
+      "date": "06-07-2026 16:11",
+      "deadline": null,
+      "id": "notice_38_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=38",
+      "source": "notice",
+      "subject": "CV Submission",
+      "type": "INTERNSHIP"
+    },
+    "notice_39_2026-2027": {
+      "applied": null,
+      "company": "AUXIA",
+      "date": "06-07-2026 16:54",
+      "deadline": null,
+      "id": "notice_39_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=39",
+      "source": "notice",
+      "subject": "PPT/Workshop/Seminars etc",
+      "type": "INTERNSHIP"
+    },
     "notice_3_2026-2027": {
       "applied": null,
       "company": "Placement Committee Member for the session 2026-27",
@@ -372,6 +427,39 @@
       "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=3",
       "source": "notice",
       "subject": "Urgent",
+      "type": "INTERNSHIP"
+    },
+    "notice_40_2026-2027": {
+      "applied": null,
+      "company": "D. E. Shaw India",
+      "date": "06-07-2026 16:55",
+      "deadline": null,
+      "id": "notice_40_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=40",
+      "source": "notice",
+      "subject": "PPT/Workshop/Seminars etc",
+      "type": "INTERNSHIP"
+    },
+    "notice_41_2026-2027": {
+      "applied": null,
+      "company": "Dynamic Technology Labs",
+      "date": "06-07-2026 17:00",
+      "deadline": null,
+      "id": "notice_41_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=41",
+      "source": "notice",
+      "subject": "PPT/Workshop/Seminars etc",
+      "type": "INTERNSHIP"
+    },
+    "notice_42_2026-2027": {
+      "applied": null,
+      "company": "BOSTON CONSULTING GROUP (BCG)",
+      "date": "06-07-2026 19:02",
+      "deadline": null,
+      "id": "notice_42_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=42",
+      "source": "notice",
+      "subject": "CV Submission",
       "type": "INTERNSHIP"
     },
     "notice_4_2026-2027": {
@@ -441,6 +529,6 @@
       "type": "INTERNSHIP"
     }
   },
-  "updated_at": "2026-07-06T09:46:18+00:00",
+  "updated_at": "2026-07-06T13:35:11+00:00",
   "version": 1
 }
