@@ -59,7 +59,7 @@
       "applied": "",
       "company": "Microsoft Corporation",
       "date": "2026-07-06 16:08",
-      "deadline": "2026-07-07 23:59",
+      "deadline": "2026-07-08 23:59",
       "id": "company_1_42_2026-2027",
       "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/TPJNFView.jsp?jnf_id=1&com_id=42&yop=2026-2027&user_type=SU&rollno=ROLLNO_REDACTED",
       "source": "company",
@@ -517,6 +517,28 @@
       "subject": "Date extension",
       "type": "INTERNSHIP"
     },
+    "notice_48_2026-2027": {
+      "applied": null,
+      "company": "Zanskar Research",
+      "date": "07-07-2026 17:12",
+      "deadline": null,
+      "id": "notice_48_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=48",
+      "source": "notice",
+      "subject": "PPT/Workshop/Seminars etc",
+      "type": "INTERNSHIP"
+    },
+    "notice_49_2026-2027": {
+      "applied": null,
+      "company": "CV Building for Internship 2026-27",
+      "date": "07-07-2026 18:19",
+      "deadline": null,
+      "id": "notice_49_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=49",
+      "source": "notice",
+      "subject": "Urgent",
+      "type": "INTERNSHIP"
+    },
     "notice_4_2026-2027": {
       "applied": null,
       "company": "Placement Committee Member for the session 2026-27",
@@ -527,6 +549,28 @@
       "source": "notice",
       "subject": "Urgent",
       "type": "PLACEMENT"
+    },
+    "notice_50_2026-2027": {
+      "applied": null,
+      "company": "MICROSOFT",
+      "date": "07-07-2026 18:51",
+      "deadline": null,
+      "id": "notice_50_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=50",
+      "source": "notice",
+      "subject": "CV Submission",
+      "type": "INTERNSHIP"
+    },
+    "notice_51_2026-2027": {
+      "applied": null,
+      "company": "EBULLIENT SECURITIES",
+      "date": "07-07-2026 19:01",
+      "deadline": null,
+      "id": "notice_51_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=51",
+      "source": "notice",
+      "subject": "CV Submission",
+      "type": "INTERNSHIP"
     },
     "notice_5_2026-2027": {
       "applied": null,
@@ -584,6 +628,6 @@
       "type": "INTERNSHIP"
     }
   },
-  "updated_at": "2026-07-07T11:33:44+00:00",
+  "updated_at": "2026-07-07T13:51:11+00:00",
   "version": 1
 }
