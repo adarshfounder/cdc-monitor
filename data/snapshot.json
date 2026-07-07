@@ -473,6 +473,17 @@
       "subject": "CV Submission",
       "type": "INTERNSHIP"
     },
+    "notice_44_2026-2027": {
+      "applied": null,
+      "company": "Stripe",
+      "date": "07-07-2026 12:03",
+      "deadline": null,
+      "id": "notice_44_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=44",
+      "source": "notice",
+      "subject": "PPT/Workshop/Seminars etc",
+      "type": "INTERNSHIP"
+    },
     "notice_4_2026-2027": {
       "applied": null,
       "company": "Placement Committee Member for the session 2026-27",
@@ -540,6 +551,6 @@
       "type": "INTERNSHIP"
     }
   },
-  "updated_at": "2026-07-07T05:10:51+00:00",
+  "updated_at": "2026-07-07T08:46:30+00:00",
   "version": 1
 }
