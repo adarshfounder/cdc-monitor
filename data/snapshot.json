@@ -55,6 +55,17 @@
       "subject": "",
       "type": "COMPANY"
     },
+    "company_1_41_2026-2027": {
+      "applied": "Y",
+      "company": "Google",
+      "date": "2026-07-08 16:19",
+      "deadline": "2026-07-10 23:59",
+      "id": "company_1_41_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/TPJNFView.jsp?jnf_id=1&com_id=41&yop=2026-2027&user_type=SU&rollno=ROLLNO_REDACTED",
+      "source": "company",
+      "subject": "",
+      "type": "COMPANY"
+    },
     "company_1_42_2026-2027": {
       "applied": "",
       "company": "Microsoft Corporation",
@@ -594,6 +605,17 @@
       "subject": "PPT/Workshop/Seminars etc",
       "type": "INTERNSHIP"
     },
+    "notice_54_2026-2027": {
+      "applied": null,
+      "company": "GOOGLE",
+      "date": "08-07-2026 16:21",
+      "deadline": null,
+      "id": "notice_54_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=54",
+      "source": "notice",
+      "subject": "CV Submission",
+      "type": "INTERNSHIP"
+    },
     "notice_5_2026-2027": {
       "applied": null,
       "company": "Travel window for potentially eligible students for Internship 2026-27",
@@ -650,6 +672,6 @@
       "type": "INTERNSHIP"
     }
   },
-  "updated_at": "2026-07-08T09:02:47+00:00",
+  "updated_at": "2026-07-08T11:13:53+00:00",
   "version": 1
 }
