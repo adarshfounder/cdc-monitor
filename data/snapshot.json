@@ -4,7 +4,7 @@
       "applied": "",
       "company": "Trexquant (India) Business Consulting LLP",
       "date": "2026-07-06 16:10",
-      "deadline": "2026-07-08 11:59",
+      "deadline": "2026-07-08 23:59",
       "id": "company_1_18_2026-2027",
       "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/TPJNFView.jsp?jnf_id=1&com_id=18&yop=2026-2027&user_type=SU&rollno=ROLLNO_REDACTED",
       "source": "company",
@@ -572,6 +572,28 @@
       "subject": "CV Submission",
       "type": "INTERNSHIP"
     },
+    "notice_52_2026-2027": {
+      "applied": null,
+      "company": "TREXQUANT (INDIA) BUSINESS CONSULTING LLP",
+      "date": "08-07-2026 13:02",
+      "deadline": null,
+      "id": "notice_52_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=52",
+      "source": "notice",
+      "subject": "Date extension",
+      "type": "INTERNSHIP"
+    },
+    "notice_53_2026-2027": {
+      "applied": null,
+      "company": "Stripe",
+      "date": "08-07-2026 13:03",
+      "deadline": null,
+      "id": "notice_53_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=53",
+      "source": "notice",
+      "subject": "PPT/Workshop/Seminars etc",
+      "type": "INTERNSHIP"
+    },
     "notice_5_2026-2027": {
       "applied": null,
       "company": "Travel window for potentially eligible students for Internship 2026-27",
@@ -628,6 +650,6 @@
       "type": "INTERNSHIP"
     }
   },
-  "updated_at": "2026-07-08T03:43:47+00:00",
+  "updated_at": "2026-07-08T09:02:47+00:00",
   "version": 1
 }
