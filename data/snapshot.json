@@ -1,5 +1,16 @@
 {
   "records": {
+    "company_1_11_2026-2027": {
+      "applied": "",
+      "company": "Stripe India Pvt Ltd",
+      "date": "2026-07-08 17:31",
+      "deadline": "2026-07-10 23:59",
+      "id": "company_1_11_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/TPJNFView.jsp?jnf_id=1&com_id=11&yop=2026-2027&user_type=SU&rollno=ROLLNO_REDACTED",
+      "source": "company",
+      "subject": "",
+      "type": "COMPANY"
+    },
     "company_1_18_2026-2027": {
       "applied": "",
       "company": "Trexquant (India) Business Consulting LLP",
@@ -73,6 +84,28 @@
       "deadline": "2026-07-08 23:59",
       "id": "company_1_42_2026-2027",
       "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/TPJNFView.jsp?jnf_id=1&com_id=42&yop=2026-2027&user_type=SU&rollno=ROLLNO_REDACTED",
+      "source": "company",
+      "subject": "",
+      "type": "COMPANY"
+    },
+    "company_1_53_2026-2027": {
+      "applied": "",
+      "company": "Nomura",
+      "date": "2026-07-08 16:52",
+      "deadline": "2026-07-09 23:59",
+      "id": "company_1_53_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/TPJNFView.jsp?jnf_id=1&com_id=53&yop=2026-2027&user_type=SU&rollno=ROLLNO_REDACTED",
+      "source": "company",
+      "subject": "",
+      "type": "COMPANY"
+    },
+    "company_2_53_2026-2027": {
+      "applied": "",
+      "company": "Nomura",
+      "date": "2026-07-08 16:52",
+      "deadline": "2026-07-09 23:59",
+      "id": "company_2_53_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/TPJNFView.jsp?jnf_id=2&com_id=53&yop=2026-2027&user_type=SU&rollno=ROLLNO_REDACTED",
       "source": "company",
       "subject": "",
       "type": "COMPANY"
@@ -616,6 +649,61 @@
       "subject": "CV Submission",
       "type": "INTERNSHIP"
     },
+    "notice_55_2026-2027": {
+      "applied": null,
+      "company": "NOMURA",
+      "date": "08-07-2026 16:54",
+      "deadline": null,
+      "id": "notice_55_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=55",
+      "source": "notice",
+      "subject": "CV Submission",
+      "type": "INTERNSHIP"
+    },
+    "notice_56_2026-2027": {
+      "applied": null,
+      "company": "GOOGLE",
+      "date": "08-07-2026 16:55",
+      "deadline": null,
+      "id": "notice_56_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=56",
+      "source": "notice",
+      "subject": "PPT/Workshop/Seminars etc",
+      "type": "INTERNSHIP"
+    },
+    "notice_57_2026-2027": {
+      "applied": null,
+      "company": "NOMURA",
+      "date": "08-07-2026 17:29",
+      "deadline": null,
+      "id": "notice_57_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=57",
+      "source": "notice",
+      "subject": "CV Submission",
+      "type": "INTERNSHIP"
+    },
+    "notice_58_2026-2027": {
+      "applied": null,
+      "company": "GOOGLE",
+      "date": "08-07-2026 17:30",
+      "deadline": null,
+      "id": "notice_58_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=58",
+      "source": "notice",
+      "subject": "CV Submission",
+      "type": "INTERNSHIP"
+    },
+    "notice_59_2026-2027": {
+      "applied": null,
+      "company": "STRIPE",
+      "date": "08-07-2026 17:31",
+      "deadline": null,
+      "id": "notice_59_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=59",
+      "source": "notice",
+      "subject": "CV Submission",
+      "type": "INTERNSHIP"
+    },
     "notice_5_2026-2027": {
       "applied": null,
       "company": "Travel window for potentially eligible students for Internship 2026-27",
@@ -625,6 +713,17 @@
       "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=5",
       "source": "notice",
       "subject": "Urgent",
+      "type": "INTERNSHIP"
+    },
+    "notice_60_2026-2027": {
+      "applied": null,
+      "company": "STRIPE",
+      "date": "08-07-2026 17:46",
+      "deadline": null,
+      "id": "notice_60_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=60",
+      "source": "notice",
+      "subject": "CV Submission",
       "type": "INTERNSHIP"
     },
     "notice_6_2026-2027": {
@@ -672,6 +771,6 @@
       "type": "INTERNSHIP"
     }
   },
-  "updated_at": "2026-07-08T11:13:53+00:00",
+  "updated_at": "2026-07-08T12:55:30+00:00",
   "version": 1
 }
