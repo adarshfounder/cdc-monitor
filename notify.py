@@ -56,18 +56,51 @@ def _config(env=None):
     return user, password, to
 
 
+# Per-item detail fields, in display order, as (label, record-key). Every
+# extractable field is shown so the alert is self-contained; 'id' (internal)
+# and 'link' (excluded by request) are deliberately left out.
+ITEM_FIELDS = [
+    ("Company", "company"),
+    ("Subject", "subject"),
+    ("Type", "type"),
+    ("Source", "source"),
+    ("Posted", "date"),
+    ("Deadline", "deadline"),
+    ("Applied", "applied"),
+]
+
+_LABEL_WIDTH = max(len(label) for label, _ in ITEM_FIELDS) + 1
+
+
+def _company_first(records):
+    """Order records company-first, everything else after; stable within groups."""
+    return sorted(records, key=lambda r: 0 if r.get("source") == "company" else 1)
+
+
 def _item_lines(record, tag):
-    deadline = record.get("deadline") or "see notice"
-    return [
-        f"* {record.get('company', '?')} — {record.get('subject', '?')}  [{tag}]",
-        f"  Type: {record.get('type', '?')} | Posted: {record.get('date', '?')} | Deadline: {deadline}",
-        f"  {record.get('link', '')}",
-        "",
-    ]
+    """Structured, link-free detail block for one record.
+
+    One 'Label: value' line per available field; empty fields are skipped so
+    notices (no deadline/applied) don't render blank rows.
+    """
+    lines = [f"[{tag}]"]
+    for label, key in ITEM_FIELDS:
+        value = record.get(key)
+        if key == "deadline" and not value:
+            value = "see notice"
+        if value in (None, ""):
+            continue
+        lines.append(f"  {(label + ':'):<{_LABEL_WIDTH}} {value}")
+    lines.append("")
+    return lines
 
 
 def format_alert(new, changed):
-    """Build (subject, body) for new/changed records."""
+    """Build (subject, body) for new/changed records.
+
+    Within each section records are ordered company-first, then everything
+    else, and each is rendered as a structured, link-free detail block.
+    """
     counts = []
     if new:
         counts.append(f"{len(new)} new")
@@ -75,7 +108,7 @@ def format_alert(new, changed):
         counts.append(f"{len(changed)} updated")
 
     companies = []
-    for record in new + changed:
+    for record in _company_first(new) + _company_first(changed):
         name = record.get("company", "?")
         if name not in companies:
             companies.append(name)
@@ -89,12 +122,12 @@ def format_alert(new, changed):
     if new:
         lines.append(f"NEW ({len(new)}):")
         lines.append("")
-        for record in new:
+        for record in _company_first(new):
             lines += _item_lines(record, "NEW")
     if changed:
         lines.append(f"UPDATED ({len(changed)}):")
         lines.append("")
-        for record in changed:
+        for record in _company_first(changed):
             lines += _item_lines(record, "UPDATED")
     lines.append("— CDC monitor")
     return subject, "\n".join(lines)
