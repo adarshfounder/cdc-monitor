@@ -27,8 +27,48 @@ def test_alert_subject_two_new():
     )
     assert subject == "[CDC] 2 new: Acme, Globex"
     assert "NEW (2):" in body
-    assert "https://example.test/jd" in body
     assert "Deadline: 2025-07-03 23:59" in body
+
+
+def test_alert_body_omits_link():
+    _, body = format_alert([record("a", "Acme")], [])
+    assert "https://example.test/jd" not in body
+    assert "http" not in body
+
+
+def test_alert_body_extracts_all_details():
+    _, body = format_alert([record("a", "Acme")], [])
+    for line in (
+        "Company:  Acme",
+        "Subject:  SDE Intern",
+        "Type:     COMPANY",
+        "Source:   company",
+        "Posted:   2025-07-01 09:00",
+        "Deadline: 2025-07-03 23:59",
+        "Applied:  N",
+    ):
+        assert line in body
+
+
+def test_alert_orders_companies_before_notices():
+    notice = record(
+        "n", "Notice Co", subject="Placement talk",
+        source="notice", type="PLACEMENT", deadline=None, applied=None,
+    )
+    company = record("c", "Real Co")
+    _, body = format_alert([notice, company], [])
+    # Company block must appear before the notice block regardless of input order.
+    assert body.index("Real Co") < body.index("Notice Co")
+
+
+def test_alert_skips_empty_fields_for_notices():
+    notice = record(
+        "n", "Notice Co", source="notice", type="NOTICE",
+        deadline=None, applied=None,
+    )
+    _, body = format_alert([notice], [])
+    assert "Deadline: see notice" in body
+    assert "Applied:" not in body
 
 
 def test_alert_subject_mixed_and_truncated():
