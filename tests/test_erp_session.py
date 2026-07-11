@@ -112,3 +112,45 @@ def test_extract_otp_prefers_six_digit_run():
 def test_extract_otp_none_when_absent():
     assert _extract_otp({"body": {"data": b64("no numbers here")}}) is None
     assert _extract_otp({}) is None
+
+
+class _FakeSession:
+    def __init__(self):
+        self.got = []
+        self.closed = False
+
+    def get(self, url, headers=None):
+        self.got.append(url)
+
+    def close(self):
+        self.closed = True
+
+
+def test_logout_confirms_and_closes(monkeypatch, tmp_path):
+    # A cache file exists; logout should hit the endpoint, confirm via
+    # session_alive, close the session, and delete the cache.
+    cache = tmp_path / erp_session.SESSION_STORAGE_FILE
+    cache.write_text("stale")
+    monkeypatch.setattr(erp_session, "BASE_DIR", str(tmp_path))
+    monkeypatch.setattr(erp_session.erp, "session_alive", lambda s: False)
+
+    session = _FakeSession()
+    assert erp_session.logout(session) is True
+    assert erp_session.LOGOUT_URL in session.got
+    assert session.closed
+    assert not cache.exists()
+
+
+def test_logout_never_raises(monkeypatch, tmp_path):
+    # A network error during logout must not propagate, and the session is
+    # still closed.
+    monkeypatch.setattr(erp_session, "BASE_DIR", str(tmp_path))
+
+    session = _FakeSession()
+
+    def boom(url, headers=None):
+        raise RuntimeError("network down")
+
+    session.get = boom
+    assert erp_session.logout(session) is False
+    assert session.closed

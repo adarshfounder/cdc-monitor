@@ -1,10 +1,14 @@
-# ERP CDC monitor — manual run only.
+# ERP CDC monitor — scheduled run.
 #
-# The schedule trigger is disabled; trigger a run manually from the
-# Actions tab (workflow_dispatch) when needed.
+# NOTE: GitHub schedules are best-effort. At busy times (start of the hour,
+# weekdays) runs are commonly delayed by 5-30 minutes, and may occasionally
+# be skipped entirely. */10 is the tightest interval GitHub reliably honors;
+# use the failure-alert emails + the Actions page to spot gaps.
 name: CDC Monitor
 
 on:
+  schedule:
+    - cron: "*/10 * * * *"
   workflow_dispatch: {}
 
 # Never run two monitors at once (a delayed cron run can collide with the
