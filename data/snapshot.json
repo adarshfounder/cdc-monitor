@@ -37,7 +37,7 @@
       "applied": "Y",
       "company": "Amazon",
       "date": "2026-07-11 15:45",
-      "deadline": "2026-07-11 23:59",
+      "deadline": "2026-07-12 15:59",
       "id": "company_1_23_2026-2027",
       "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/TPJNFView.jsp?jnf_id=1&com_id=23&yop=2026-2027&user_type=SU&rollno=ROLLNO_REDACTED",
       "source": "company",
@@ -103,7 +103,7 @@
       "applied": "Y",
       "company": "Google",
       "date": "2026-07-08 16:19",
-      "deadline": "2026-07-11 23:59",
+      "deadline": "2026-07-12 23:59",
       "id": "company_1_41_2026-2027",
       "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/TPJNFView.jsp?jnf_id=1&com_id=41&yop=2026-2027&user_type=SU&rollno=ROLLNO_REDACTED",
       "source": "company",
@@ -180,7 +180,7 @@
       "applied": "",
       "company": "Pluswealth Capital Management LLP",
       "date": "2026-07-10 19:49",
-      "deadline": "2026-07-11 18:00",
+      "deadline": "2026-07-12 18:00",
       "id": "company_2_46_2026-2027",
       "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/TPJNFView.jsp?jnf_id=2&com_id=46&yop=2026-2027&user_type=SU&rollno=ROLLNO_REDACTED",
       "source": "company",
@@ -1078,6 +1078,39 @@
       "subject": "Urgent",
       "type": "INTERNSHIP"
     },
+    "notice_83_2026-2027": {
+      "applied": null,
+      "company": "PlusWealth Capital Managemen",
+      "date": "11-07-2026 23:25",
+      "deadline": null,
+      "id": "notice_83_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=83",
+      "source": "notice",
+      "subject": "Date extension",
+      "type": "INTERNSHIP"
+    },
+    "notice_84_2026-2027": {
+      "applied": null,
+      "company": "AMAZON",
+      "date": "11-07-2026 23:26",
+      "deadline": null,
+      "id": "notice_84_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=84",
+      "source": "notice",
+      "subject": "Date extension",
+      "type": "INTERNSHIP"
+    },
+    "notice_85_2026-2027": {
+      "applied": null,
+      "company": "GOOGLE",
+      "date": "11-07-2026 23:27",
+      "deadline": null,
+      "id": "notice_85_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=85",
+      "source": "notice",
+      "subject": "Date extension",
+      "type": "INTERNSHIP"
+    },
     "notice_8_2026-2027": {
       "applied": null,
       "company": "CV Building for Internship 2026-27",
@@ -1101,6 +1134,6 @@
       "type": "INTERNSHIP"
     }
   },
-  "updated_at": "2026-07-11T17:30:13+00:00",
+  "updated_at": "2026-07-11T19:46:26+00:00",
   "version": 1
 }
