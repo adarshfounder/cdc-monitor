@@ -34,12 +34,17 @@ def gather_records(fixtures):
         log.info("Parsed %d records from %d fixture(s)", len(records), len(fixtures))
         return records
 
-    from erp_session import HEADERS, get_session
+    from erp_session import HEADERS, get_session, logout
     from fetch import fetch_all
 
     log.info("Logging into ERP")
     session, sso_token = get_session()
-    return fetch_all(session, sso_token, HEADERS)
+    try:
+        return fetch_all(session, sso_token, HEADERS)
+    finally:
+        # Always sign out once fetching is done — even if the fetch failed —
+        # so a run never leaves a live ERP session behind.
+        logout(session, HEADERS)
 
 
 def run(fixtures=None, dry_run=False):

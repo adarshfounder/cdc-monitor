@@ -54,6 +54,10 @@ TOKEN_JSON_PATH = os.path.join(BASE_DIR, "token.json")
 # Cached session tokens; written next to this file by the login package.
 SESSION_STORAGE_FILE = ".erp_session"
 
+# ERP SSO sign-out. Hitting this invalidates the server-side session so an
+# automated run never leaves a live login behind after it is done fetching.
+LOGOUT_URL = "https://erp.iitkgp.ac.in/SSOAdministration/logout.htm"
+
 # OTP mail as sent by the ERP; iitkgp-erp-login searches this exact subject.
 OTP_MAIL_SUBJECT = "OTP for Sign In in ERP Portal of IIT Kharagpur"
 # in:anywhere makes Gmail search spam/trash too (upstream misses spam).
@@ -348,6 +352,47 @@ def get_session():
         SESSION_STORAGE_FILE=SESSION_STORAGE_FILE,
     )
     return session, sso_token
+
+
+def _clear_session_cache():
+    """Delete the cached session file so a now-invalid session isn't reused.
+
+    After logout the cached ssoToken is dead; leaving it would make the next
+    run try (and fail) to reuse it before falling back to a fresh login.
+    """
+    path = os.path.join(BASE_DIR, SESSION_STORAGE_FILE)
+    try:
+        os.remove(path)
+    except FileNotFoundError:
+        pass
+    except OSError as e:
+        logger.warning("Could not remove session cache %s: %s", path, e)
+
+
+def logout(session, headers=None):
+    """Best-effort ERP logout after a run.
+
+    Invalidates the server-side session, closes the HTTP session, and drops
+    the local session cache. Never raises: a failed logout must not turn an
+    otherwise-successful run into a failure. Returns True when the session is
+    confirmed signed out.
+    """
+    headers = HEADERS if headers is None else headers
+    logged_out = False
+    try:
+        session.get(LOGOUT_URL, headers=headers)
+        # welcome.jsp is served only when NOT logged in — use it to confirm.
+        logged_out = not erp.session_alive(session)
+        if logged_out:
+            logger.info("Logged out of ERP")
+        else:
+            logger.warning("ERP logout request sent but session still appears alive")
+    except Exception as e:
+        logger.warning("ERP logout failed (ignored): %s", e)
+    finally:
+        session.close()
+        _clear_session_cache()
+    return logged_out
 
 
 def main(argv=None):
