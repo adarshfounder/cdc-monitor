@@ -33,6 +33,17 @@
       "subject": "",
       "type": "COMPANY"
     },
+    "company_1_23_2026-2027": {
+      "applied": "Y",
+      "company": "Amazon",
+      "date": "2026-07-11 15:45",
+      "deadline": "2026-07-11 23:59",
+      "id": "company_1_23_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/TPJNFView.jsp?jnf_id=1&com_id=23&yop=2026-2027&user_type=SU&rollno=ROLLNO_REDACTED",
+      "source": "company",
+      "subject": "",
+      "type": "COMPANY"
+    },
     "company_1_24_2026-2027": {
       "applied": "",
       "company": "McKinsey & Company",
@@ -117,6 +128,17 @@
       "deadline": "2026-07-11 18:00",
       "id": "company_1_46_2026-2027",
       "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/TPJNFView.jsp?jnf_id=1&com_id=46&yop=2026-2027&user_type=SU&rollno=ROLLNO_REDACTED",
+      "source": "company",
+      "subject": "",
+      "type": "COMPANY"
+    },
+    "company_1_52_2026-2027": {
+      "applied": "",
+      "company": "Optiver",
+      "date": "2026-07-11 15:49",
+      "deadline": "2026-07-12 16:00",
+      "id": "company_1_52_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/TPJNFView.jsp?jnf_id=1&com_id=52&yop=2026-2027&user_type=SU&rollno=ROLLNO_REDACTED",
       "source": "company",
       "subject": "",
       "type": "COMPANY"
@@ -1023,6 +1045,39 @@
       "subject": "Date extension",
       "type": "INTERNSHIP"
     },
+    "notice_80_2026-2027": {
+      "applied": null,
+      "company": "AMAZON",
+      "date": "11-07-2026 15:47",
+      "deadline": null,
+      "id": "notice_80_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=80",
+      "source": "notice",
+      "subject": "CV Submission",
+      "type": "INTERNSHIP"
+    },
+    "notice_81_2026-2027": {
+      "applied": null,
+      "company": "OPTIVER",
+      "date": "11-07-2026 15:50",
+      "deadline": null,
+      "id": "notice_81_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=81",
+      "source": "notice",
+      "subject": "CV Submission",
+      "type": "INTERNSHIP"
+    },
+    "notice_82_2026-2027": {
+      "applied": null,
+      "company": "IMC",
+      "date": "11-07-2026 15:52",
+      "deadline": null,
+      "id": "notice_82_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=82",
+      "source": "notice",
+      "subject": "Urgent",
+      "type": "INTERNSHIP"
+    },
     "notice_8_2026-2027": {
       "applied": null,
       "company": "CV Building for Internship 2026-27",
@@ -1046,6 +1101,6 @@
       "type": "INTERNSHIP"
     }
   },
-  "updated_at": "2026-07-11T06:11:05+00:00",
+  "updated_at": "2026-07-11T16:22:34+00:00",
   "version": 1
 }
