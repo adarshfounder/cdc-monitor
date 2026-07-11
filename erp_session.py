@@ -56,7 +56,7 @@ SESSION_STORAGE_FILE = ".erp_session"
 
 # ERP SSO sign-out. Hitting this invalidates the server-side session so an
 # automated run never leaves a live login behind after it is done fetching.
-LOGOUT_URL = "https://erp.iitkgp.ac.in/SSOAdministration/logout.htm"
+LOGOUT_URL = "https://erp.iitkgp.ac.in/IIT_ERP3/logout.htm"
 
 # OTP mail as sent by the ERP; iitkgp-erp-login searches this exact subject.
 OTP_MAIL_SUBJECT = "OTP for Sign In in ERP Portal of IIT Kharagpur"
