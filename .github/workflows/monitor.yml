@@ -75,12 +75,14 @@ jobs:
         run: |
           git config user.name "cdc-monitor[bot]"
           git config user.email "cdc-monitor@users.noreply.github.com"
-          git add data/snapshot.json
+          # Snapshot plus the daily-digest marker; -A picks up last_digest.txt
+          # even on the first run when it did not exist before.
+          git add -A data/
           if git diff --cached --quiet; then
-            echo "Snapshot unchanged; nothing to commit"
+            echo "State unchanged; nothing to commit"
             exit 0
           fi
-          git commit -m "Update CDC snapshot [skip ci]"
+          git commit -m "Update CDC monitor state [skip ci]"
           # Retry in case a manual run pushed between our checkout and now
           for i in 1 2 3; do
             git push && exit 0

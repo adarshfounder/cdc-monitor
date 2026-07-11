@@ -144,6 +144,17 @@ def format_first_run(total):
     return subject, body
 
 
+def format_digest(total):
+    subject = f"[CDC] Daily digest — {total} items tracked"
+    body = (
+        "CDC monitor daily check-in.\n\n"
+        f"No new or changed items since the last alert. {total} item(s) are "
+        "currently tracked; you'll get an immediate email the moment something "
+        "new appears or an existing item changes.\n\n— CDC monitor"
+    )
+    return subject, body
+
+
 def format_failure(stage, error):
     subject = f"[CDC] MONITOR FAILURE ({stage})"
     body = (
@@ -182,6 +193,11 @@ def send_alert(result, dry_run=False):
 
 def send_first_run(total, dry_run=False):
     subject, body = format_first_run(total)
+    send(subject, body, dry_run=dry_run)
+
+
+def send_digest(total, dry_run=False):
+    subject, body = format_digest(total)
     send(subject, body, dry_run=dry_run)
 
 
