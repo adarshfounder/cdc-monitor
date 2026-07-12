@@ -37,7 +37,7 @@
       "applied": "Y",
       "company": "Amazon",
       "date": "2026-07-11 15:45",
-      "deadline": "2026-07-12 15:59",
+      "deadline": "2026-07-12 23:59",
       "id": "company_1_23_2026-2027",
       "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/TPJNFView.jsp?jnf_id=1&com_id=23&yop=2026-2027&user_type=SU&rollno=ROLLNO_REDACTED",
       "source": "company",
@@ -1133,6 +1133,17 @@
       "subject": "Urgent",
       "type": "INTERNSHIP"
     },
+    "notice_88_2026-2027": {
+      "applied": null,
+      "company": "AMAZON",
+      "date": "12-07-2026 16:12",
+      "deadline": null,
+      "id": "notice_88_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=88",
+      "source": "notice",
+      "subject": "Date extension",
+      "type": "INTERNSHIP"
+    },
     "notice_8_2026-2027": {
       "applied": null,
       "company": "CV Building for Internship 2026-27",
@@ -1156,6 +1167,6 @@
       "type": "INTERNSHIP"
     }
   },
-  "updated_at": "2026-07-12T09:22:25+00:00",
+  "updated_at": "2026-07-12T10:53:56+00:00",
   "version": 1
 }
