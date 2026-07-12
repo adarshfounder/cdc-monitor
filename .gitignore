@@ -6,6 +6,9 @@ token.json
 # Cached ERP session tokens (written by iitkgp-erp-login)
 .erp_session
 
+# Per-run marker: main.py already sent a failure email (workflow dedup)
+.failure_notified
+
 # Local snapshot artifacts (the canonical CI snapshot lives in data/ and IS committed)
 *.snapshot.local.json
 

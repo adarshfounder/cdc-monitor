@@ -38,6 +38,31 @@ def test_quiet_run_sends_one_digest_per_day(tmp_path, monkeypatch):
     assert calls == []
 
 
+def test_failure_writes_notified_marker(tmp_path, monkeypatch):
+    marker = tmp_path / ".failure_notified"
+    monkeypatch.setattr(main, "FAILURE_MARKER", str(marker))
+    monkeypatch.setattr(main, "gather_records",
+                        lambda fixtures: (_ for _ in ()).throw(RuntimeError("boom")))
+    sent = []
+    monkeypatch.setattr(main.notify, "send_failure",
+                        lambda stage, err, dry_run=False: sent.append(stage))
+
+    assert main.run(fixtures=["ignored"]) == 1
+    assert sent == ["login/fetch"]
+    assert marker.exists()
+
+
+def test_failure_marker_skipped_on_dry_run(tmp_path, monkeypatch):
+    marker = tmp_path / ".failure_notified"
+    monkeypatch.setattr(main, "FAILURE_MARKER", str(marker))
+    monkeypatch.setattr(main, "gather_records",
+                        lambda fixtures: (_ for _ in ()).throw(RuntimeError("boom")))
+    monkeypatch.setattr(main.notify, "send_failure", lambda *a, **k: None)
+
+    assert main.run(fixtures=["ignored"], dry_run=True) == 1
+    assert not marker.exists()
+
+
 def test_alert_suppresses_the_days_digest(tmp_path, monkeypatch):
     result = DiffResult(first_run=False, new=[{"id": "n"}], changed=[], total=3)
     calls = _stub_run(monkeypatch, tmp_path, result)
