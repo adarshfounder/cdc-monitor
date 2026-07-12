@@ -91,6 +91,13 @@ def _item_lines(record, tag):
         if value in (None, ""):
             continue
         lines.append(f"  {(label + ':'):<{_LABEL_WIDTH}} {value}")
+
+    # Full detail-page text (JNF fields / notice body), when it was fetched.
+    detail = record.get("detail")
+    if detail:
+        lines.append("  Details:")
+        lines += [f"    {dl}" for dl in detail.splitlines()]
+
     lines.append("")
     return lines
 

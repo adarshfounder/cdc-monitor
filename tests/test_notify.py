@@ -91,6 +91,19 @@ def test_alert_missing_deadline_falls_back():
     assert "Deadline: see notice" in body
 
 
+def test_alert_renders_detail_block():
+    rec = record("a", "Acme", detail="CTC: 18 LPA\nCGPA Cutoff: 7.5")
+    _, body = format_alert([rec], [])
+    assert "Details:" in body
+    assert "CTC: 18 LPA" in body
+    assert "CGPA Cutoff: 7.5" in body
+
+
+def test_alert_no_detail_block_when_absent():
+    _, body = format_alert([record("a", "Acme")], [])
+    assert "Details:" not in body
+
+
 def test_first_run_and_failure_formats():
     subject, body = format_first_run(7)
     assert subject == "[CDC] Monitoring started (7 existing items)"

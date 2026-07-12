@@ -46,14 +46,32 @@ def _mark_failure_notified(path=None):
         log.warning("Could not write failure marker %s: %s", path, e)
 
 
+# Fields attached transiently for the alert email (per-item detail-page text)
+# but never persisted — a snapshot carrying detail text would make every later
+# run see a field mismatch and re-alert the item as "changed".
+TRANSIENT_FIELDS = ("detail",)
+
+
+def _strip_transient(records_by_id):
+    for record in records_by_id.values():
+        for key in TRANSIENT_FIELDS:
+            record.pop(key, None)
+
+
 def gather_records(fixtures):
-    """Fetch fresh records, either from fixtures or from the live ERP."""
+    """Fetch fresh records; return (records, session, headers).
+
+    session/headers are None in fixture mode. In live mode the session is left
+    OPEN so the caller can enrich the items it is about to email; the caller
+    owns logging out (run()'s finally block). A fetch failure logs out here so
+    a broken fetch never leaks a live session.
+    """
     if fixtures:
         records = []
         for path in fixtures:
             records += parse_fixture(path)
         log.info("Parsed %d records from %d fixture(s)", len(records), len(fixtures))
-        return records
+        return records, None, None
 
     from erp_session import HEADERS, get_session, logout
     from fetch import fetch_all
@@ -61,17 +79,19 @@ def gather_records(fixtures):
     log.info("Logging into ERP")
     session, sso_token = get_session()
     try:
-        return fetch_all(session, sso_token, HEADERS)
-    finally:
-        # Always sign out once fetching is done — even if the fetch failed —
-        # so a run never leaves a live ERP session behind.
+        records = fetch_all(session, sso_token, HEADERS)
+    except Exception:
         logout(session, HEADERS)
+        raise
+    return records, session, HEADERS
 
 
 def run(fixtures=None, dry_run=False):
+    session = None
+    headers = None
     stage = "login/fetch"
     try:
-        records = gather_records(fixtures)
+        records, session, headers = gather_records(fixtures)
         if not records:
             # A totally empty result usually means a broken/redirected
             # response, not an empty noticeboard — refuse to diff against
@@ -80,6 +100,16 @@ def run(fixtures=None, dry_run=False):
 
         stage = "diff"
         result, merged = diff.detect(records)
+
+        stage = "enrich"
+        # Only the items we are about to email are worth a detail-page fetch,
+        # and only when we have a live session (fixtures carry no detail page).
+        if session is not None and result.has_alerts:
+            from fetch import enrich_records
+
+            to_alert = result.new + result.changed
+            log.info("Fetching detail pages for %d item(s)", len(to_alert))
+            enrich_records(session, headers, to_alert)
 
         stage = "notify"
         # Automatic runs email only when there is something to report: the
@@ -97,6 +127,8 @@ def run(fixtures=None, dry_run=False):
         if dry_run:
             log.info("Dry run: snapshot not saved")
         else:
+            # Drop transient detail text before persisting (see TRANSIENT_FIELDS).
+            _strip_transient(merged)
             diff.save_snapshot(merged)
         return 0
 
@@ -108,6 +140,16 @@ def run(fixtures=None, dry_run=False):
             # doesn't send a second, vaguer alert for the same run.
             _mark_failure_notified()
         return 1
+
+    finally:
+        # Sign out of any live session, whatever happened above.
+        if session is not None:
+            from erp_session import logout
+
+            try:
+                logout(session, headers)
+            except Exception:
+                log.warning("Logout failed", exc_info=True)
 
 
 def main(argv=None):

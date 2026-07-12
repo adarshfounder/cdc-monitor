@@ -175,6 +175,77 @@ def fetch_companies(session, sso_token, headers, roll_number=None):
     return parse_companies(r.text, roll_number=roll_number)
 
 
+# --- Per-item detail pages ----------------------------------------------------
+# The listing endpoints only carry a row's summary. Each record's 'link' points
+# at a full detail page — the JNF/job-description form for companies, the notice
+# body for notices — which holds the fields a student actually needs (CTC, CGPA
+# cutoff, eligible branches, full instructions, etc). enrich_records() follows
+# those links for the handful of items about to be emailed.
+
+DETAIL_MAX_CHARS = 4000
+
+
+def _extract_detail(html, max_chars=DETAIL_MAX_CHARS):
+    """Best-effort readable text from an ERP detail page.
+
+    Detail pages come in two shapes: label/value tables (JNF & company view)
+    and prose (notice body). Two-column table rows are rendered as
+    'Label: value'; otherwise the page text is flattened. Both forms carry
+    layout boilerplate, so consecutive duplicate lines are dropped and the
+    result is capped — enough to decide relevance without shipping the whole
+    page.
+    """
+    soup = bs(html, "html.parser")
+    for tag in soup(["script", "style", "noscript"]):
+        tag.decompose()
+
+    pairs = []
+    for tr in soup.find_all("tr"):
+        cells = [c.get_text(" ", strip=True) for c in tr.find_all(["td", "th"])]
+        cells = [c for c in cells if c]
+        # A label/value row: short label, one value. Skip layout tables.
+        if len(cells) == 2 and 0 < len(cells[0]) <= 60:
+            pairs.append(f"{cells[0]}: {cells[1]}")
+
+    text = "\n".join(pairs) if pairs else soup.get_text("\n", strip=True)
+
+    deduped = []
+    for line in (ln.strip() for ln in text.splitlines()):
+        if line and (not deduped or deduped[-1] != line):
+            deduped.append(line)
+    text = "\n".join(deduped)
+
+    if len(text) > max_chars:
+        text = text[:max_chars].rstrip() + "\n…(truncated)"
+    return text
+
+
+def fetch_detail(session, headers, url, timeout=30):
+    """Fetch one detail page and return its extracted text."""
+    r = session.get(url, headers=headers, timeout=timeout)
+    r.raise_for_status()
+    return _extract_detail(r.text)
+
+
+def enrich_records(session, headers, records):
+    """Attach record['detail'] (full detail-page text) to each record in place.
+
+    Best-effort: a failed detail fetch leaves that record without 'detail'
+    instead of aborting the run. 'detail' is transient — it is put in the
+    alert email but stripped before the snapshot is saved, so it never
+    pollutes change detection.
+    """
+    for record in records:
+        url = record.get("link")
+        if not url:
+            continue
+        try:
+            record["detail"] = fetch_detail(session, headers, url)
+        except Exception as e:
+            log.warning("Detail fetch failed for %s: %s", record.get("id"), e)
+    return records
+
+
 # --- Combined entry point -----------------------------------------------------
 
 def fetch_all(session, sso_token, headers=None):
