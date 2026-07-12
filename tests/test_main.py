@@ -2,40 +2,74 @@ import main
 from diff import DiffResult
 
 
-def test_digest_due_and_mark(tmp_path):
-    path = str(tmp_path / "last_digest.txt")
-    assert main._digest_due(path) is True
-    main._mark_email_sent(path)
-    assert main._digest_due(path) is False
-
-
-def _stub_run(monkeypatch, tmp_path, result):
+def _stub_run(monkeypatch, result, merged=None):
     """Wire run() so it reaches the notify stage without ERP/disk access."""
     calls = []
-    monkeypatch.setattr(main, "DIGEST_STATE_FILE", str(tmp_path / "d.txt"))
-    monkeypatch.setattr(main, "gather_records", lambda fixtures: [{"id": "x"}])
-    monkeypatch.setattr(main.diff, "detect", lambda *a, **k: (result, {}))
-    monkeypatch.setattr(main.diff, "save_snapshot", lambda *a, **k: None)
-    monkeypatch.setattr(main.notify, "send_digest",
-                        lambda total, dry_run=False: calls.append(("digest", total)))
+    monkeypatch.setattr(main, "gather_records",
+                        lambda fixtures: ([{"id": "x"}], None, None))
+    monkeypatch.setattr(main.diff, "detect",
+                        lambda *a, **k: (result, {} if merged is None else merged))
+    monkeypatch.setattr(main.diff, "save_snapshot",
+                        lambda records, *a, **k: calls.append(("save", records)))
     monkeypatch.setattr(main.notify, "send_alert",
                         lambda *a, **k: calls.append(("alert",)))
     monkeypatch.setattr(main.notify, "send_first_run",
-                        lambda *a, **k: calls.append(("first_run",)))
+                        lambda total, dry_run=False: calls.append(("first_run", total)))
     return calls
 
 
-def test_quiet_run_sends_one_digest_per_day(tmp_path, monkeypatch):
-    calls = _stub_run(monkeypatch, tmp_path,
-                      DiffResult(first_run=False, total=5))
+def _mail_calls(calls):
+    return [c for c in calls if c[0] in ("alert", "first_run")]
 
-    assert main.run(fixtures=["ignored"]) == 0
-    assert calls == [("digest", 5)]
 
-    # Same day, still quiet: no second digest.
-    calls.clear()
+def test_quiet_run_sends_no_mail(monkeypatch):
+    calls = _stub_run(monkeypatch, DiffResult(first_run=False, total=5))
     assert main.run(fixtures=["ignored"]) == 0
-    assert calls == []
+    assert _mail_calls(calls) == []
+
+
+def test_new_items_send_alert(monkeypatch):
+    result = DiffResult(first_run=False, new=[{"id": "n"}], changed=[], total=3)
+    calls = _stub_run(monkeypatch, result)
+    assert main.run(fixtures=["ignored"]) == 0
+    assert _mail_calls(calls) == [("alert",)]
+
+
+def test_first_run_sends_baseline(monkeypatch):
+    calls = _stub_run(monkeypatch, DiffResult(first_run=True, total=9))
+    assert main.run(fixtures=["ignored"]) == 0
+    assert _mail_calls(calls) == [("first_run", 9)]
+
+
+def test_detail_stripped_before_snapshot(monkeypatch):
+    # Records enriched with 'detail' for the email must be persisted without it.
+    merged = {"n": {"id": "n", "detail": "full JNF text"}}
+    result = DiffResult(first_run=False, new=[merged["n"]], changed=[], total=1)
+    calls = _stub_run(monkeypatch, result, merged=merged)
+    assert main.run(fixtures=["ignored"]) == 0
+    saved = [c[1] for c in calls if c[0] == "save"][0]
+    assert "detail" not in saved["n"]
+
+
+def test_live_enriches_only_alerted(monkeypatch):
+    # Live mode (session present) fetches detail pages for the alerted items.
+    session = object()
+    new = [{"id": "n", "link": "http://x/jd"}]
+    result = DiffResult(first_run=False, new=new, changed=[], total=1)
+    monkeypatch.setattr(main, "gather_records",
+                        lambda fixtures: ([{"id": "n"}], session, {"H": "1"}))
+    monkeypatch.setattr(main.diff, "detect", lambda *a, **k: (result, {}))
+    monkeypatch.setattr(main.diff, "save_snapshot", lambda *a, **k: None)
+    monkeypatch.setattr(main.notify, "send_alert", lambda *a, **k: None)
+
+    enriched = []
+    import fetch
+    monkeypatch.setattr(fetch, "enrich_records",
+                        lambda s, h, recs: enriched.append((s, recs)))
+    monkeypatch.setattr("erp_session.logout", lambda *a, **k: None)
+
+    assert main.run(fixtures=None) == 0
+    assert enriched == [(session, new)]
 
 
 def test_failure_writes_notified_marker(tmp_path, monkeypatch):
@@ -61,19 +95,3 @@ def test_failure_marker_skipped_on_dry_run(tmp_path, monkeypatch):
 
     assert main.run(fixtures=["ignored"], dry_run=True) == 1
     assert not marker.exists()
-
-
-def test_alert_suppresses_the_days_digest(tmp_path, monkeypatch):
-    result = DiffResult(first_run=False, new=[{"id": "n"}], changed=[], total=3)
-    calls = _stub_run(monkeypatch, tmp_path, result)
-
-    assert main.run(fixtures=["ignored"]) == 0
-    assert calls == [("alert",)]
-
-    # An alert already proved the monitor is alive today, so a later quiet
-    # run must NOT also send a digest.
-    calls.clear()
-    monkeypatch.setattr(main.diff, "detect",
-                        lambda *a, **k: (DiffResult(first_run=False, total=3), {}))
-    assert main.run(fixtures=["ignored"]) == 0
-    assert calls == []

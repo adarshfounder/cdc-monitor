@@ -121,3 +121,61 @@ def test_fetch_notices_request_sequence(monkeypatch):
     )
     assert calls[1][1] == fetch.NOTICEBOARD_URL
     assert calls[2][1] == fetch.NOTICES_URL
+
+
+# --- detail-page extraction ---------------------------------------------------
+
+def test_extract_detail_table_pairs():
+    html = """
+    <html><body>
+      <script>ignore()</script>
+      <table>
+        <tr><td>CTC</td><td>18 LPA</td></tr>
+        <tr><td>CGPA Cutoff</td><td>7.5</td></tr>
+        <tr><td>Eligible Branches</td><td>CSE, ECE</td></tr>
+      </table>
+    </body></html>
+    """
+    text = fetch._extract_detail(html)
+    assert "CTC: 18 LPA" in text
+    assert "CGPA Cutoff: 7.5" in text
+    assert "Eligible Branches: CSE, ECE" in text
+    assert "ignore()" not in text
+
+
+def test_extract_detail_prose_dedup_and_cap():
+    body = "Line A\nLine A\nLine B"
+    text = fetch._extract_detail(f"<html><body><p>{body}</p></body></html>")
+    # consecutive duplicate lines collapse
+    assert text.count("Line A") == 1
+    assert "Line B" in text
+
+    long = "<p>" + ("x" * 5000) + "</p>"
+    capped = fetch._extract_detail(f"<html><body>{long}</body></html>", max_chars=100)
+    assert len(capped) <= 100 + len("\n…(truncated)")
+    assert capped.endswith("…(truncated)")
+
+
+def test_enrich_records_attaches_detail_best_effort():
+    class FakeResp:
+        def __init__(self, text):
+            self.text = text
+
+        def raise_for_status(self):
+            pass
+
+    class FakeSession:
+        def get(self, url, headers=None, timeout=None):
+            if "boom" in url:
+                raise RuntimeError("network down")
+            return FakeResp("<table><tr><td>Role</td><td>SDE</td></tr></table>")
+
+    records = [
+        {"id": "a", "link": "http://x/ok"},
+        {"id": "b", "link": "http://x/boom"},   # fetch fails, skipped
+        {"id": "c"},                            # no link, skipped
+    ]
+    fetch.enrich_records(FakeSession(), {}, records)
+    assert "Role: SDE" in records[0]["detail"]
+    assert "detail" not in records[1]
+    assert "detail" not in records[2]

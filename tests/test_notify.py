@@ -6,7 +6,6 @@ from notify import (
     ConfigError,
     _config,
     format_alert,
-    format_digest,
     format_failure,
     format_first_run,
 )
@@ -92,11 +91,17 @@ def test_alert_missing_deadline_falls_back():
     assert "Deadline: see notice" in body
 
 
-def test_digest_format():
-    subject, body = format_digest(12)
-    assert subject == "[CDC] Daily digest — 12 items tracked"
-    assert "12 item(s)" in body
-    assert "daily check-in" in body
+def test_alert_renders_detail_block():
+    rec = record("a", "Acme", detail="CTC: 18 LPA\nCGPA Cutoff: 7.5")
+    _, body = format_alert([rec], [])
+    assert "Details:" in body
+    assert "CTC: 18 LPA" in body
+    assert "CGPA Cutoff: 7.5" in body
+
+
+def test_alert_no_detail_block_when_absent():
+    _, body = format_alert([record("a", "Acme")], [])
+    assert "Details:" not in body
 
 
 def test_first_run_and_failure_formats():

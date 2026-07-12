@@ -26,15 +26,14 @@ from fetch import parse_fixture
 
 log = logging.getLogger("cdc-monitor")
 
-# Tracks the date (UTC) of the last day an email went out, so a "still alive"
-# digest is sent at most once per quiet day. Lives under data/ so the workflow
-# commits it back alongside the snapshot and it survives across runs.
-DIGEST_STATE_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "last_digest.txt")
-
 # Written when main.py has already sent its own failure email, so the
 # workflow-level failure step can skip a duplicate alert. Not under data/,
 # so it is never committed; the runner checks out fresh each run.
 FAILURE_MARKER = os.path.join(os.path.dirname(os.path.abspath(__file__)), ".failure_notified")
+
+
+def _today():
+    return datetime.datetime.now(datetime.timezone.utc).date().isoformat()
 
 
 def _mark_failure_notified(path=None):
@@ -47,36 +46,32 @@ def _mark_failure_notified(path=None):
         log.warning("Could not write failure marker %s: %s", path, e)
 
 
-def _today():
-    return datetime.datetime.now(datetime.timezone.utc).date().isoformat()
+# Fields attached transiently for the alert email (per-item detail-page text)
+# but never persisted — a snapshot carrying detail text would make every later
+# run see a field mismatch and re-alert the item as "changed".
+TRANSIENT_FIELDS = ("detail",)
 
 
-def _digest_due(path=None):
-    """True when no email has gone out yet today."""
-    path = path or DIGEST_STATE_FILE
-    try:
-        with open(path) as f:
-            return f.read().strip() != _today()
-    except FileNotFoundError:
-        return True
-
-
-def _mark_email_sent(path=None):
-    """Record that an email went out today (suppresses the day's digest)."""
-    path = path or DIGEST_STATE_FILE
-    os.makedirs(os.path.dirname(path), exist_ok=True)
-    with open(path, "w") as f:
-        f.write(_today() + "\n")
+def _strip_transient(records_by_id):
+    for record in records_by_id.values():
+        for key in TRANSIENT_FIELDS:
+            record.pop(key, None)
 
 
 def gather_records(fixtures):
-    """Fetch fresh records, either from fixtures or from the live ERP."""
+    """Fetch fresh records; return (records, session, headers).
+
+    session/headers are None in fixture mode. In live mode the session is left
+    OPEN so the caller can enrich the items it is about to email; the caller
+    owns logging out (run()'s finally block). A fetch failure logs out here so
+    a broken fetch never leaks a live session.
+    """
     if fixtures:
         records = []
         for path in fixtures:
             records += parse_fixture(path)
         log.info("Parsed %d records from %d fixture(s)", len(records), len(fixtures))
-        return records
+        return records, None, None
 
     from erp_session import HEADERS, get_session, logout
     from fetch import fetch_all
@@ -84,17 +79,19 @@ def gather_records(fixtures):
     log.info("Logging into ERP")
     session, sso_token = get_session()
     try:
-        return fetch_all(session, sso_token, HEADERS)
-    finally:
-        # Always sign out once fetching is done — even if the fetch failed —
-        # so a run never leaves a live ERP session behind.
+        records = fetch_all(session, sso_token, HEADERS)
+    except Exception:
         logout(session, HEADERS)
+        raise
+    return records, session, HEADERS
 
 
 def run(fixtures=None, dry_run=False):
+    session = None
+    headers = None
     stage = "login/fetch"
     try:
-        records = gather_records(fixtures)
+        records, session, headers = gather_records(fixtures)
         if not records:
             # A totally empty result usually means a broken/redirected
             # response, not an empty noticeboard — refuse to diff against
@@ -104,32 +101,34 @@ def run(fixtures=None, dry_run=False):
         stage = "diff"
         result, merged = diff.detect(records)
 
+        stage = "enrich"
+        # Only the items we are about to email are worth a detail-page fetch,
+        # and only when we have a live session (fixtures carry no detail page).
+        if session is not None and result.has_alerts:
+            from fetch import enrich_records
+
+            to_alert = result.new + result.changed
+            log.info("Fetching detail pages for %d item(s)", len(to_alert))
+            enrich_records(session, headers, to_alert)
+
         stage = "notify"
-        sent_mail = False
+        # Automatic runs email only when there is something to report: the
+        # first run's baseline, or new/changed items. Quiet runs stay silent.
         if result.first_run:
             log.info("First run: %d existing items", result.total)
             notify.send_first_run(result.total, dry_run=dry_run)
-            sent_mail = True
         elif result.has_alerts:
             log.info("%d new, %d changed items", len(result.new), len(result.changed))
             notify.send_alert(result, dry_run=dry_run)
-            sent_mail = True
-        elif _digest_due():
-            # Nothing changed, but no mail has gone out today: send a short
-            # daily digest so silence never looks like a broken monitor.
-            log.info("Daily digest: %d items tracked", result.total)
-            notify.send_digest(result.total, dry_run=dry_run)
-            sent_mail = True
         else:
             log.info("No changes (%d items tracked)", result.total)
-
-        if sent_mail and not dry_run:
-            _mark_email_sent()
 
         stage = "snapshot"
         if dry_run:
             log.info("Dry run: snapshot not saved")
         else:
+            # Drop transient detail text before persisting (see TRANSIENT_FIELDS).
+            _strip_transient(merged)
             diff.save_snapshot(merged)
         return 0
 
@@ -141,6 +140,16 @@ def run(fixtures=None, dry_run=False):
             # doesn't send a second, vaguer alert for the same run.
             _mark_failure_notified()
         return 1
+
+    finally:
+        # Sign out of any live session, whatever happened above.
+        if session is not None:
+            from erp_session import logout
+
+            try:
+                logout(session, headers)
+            except Exception:
+                log.warning("Logout failed", exc_info=True)
 
 
 def main(argv=None):
