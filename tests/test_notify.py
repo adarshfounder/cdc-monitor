@@ -4,8 +4,11 @@ import notify
 from diff import DiffResult
 from notify import (
     ConfigError,
+    _clean_detail,
     _config,
+    _grouped,
     format_alert,
+    format_alert_html,
     format_failure,
     format_first_run,
 )
@@ -32,7 +35,8 @@ def test_alert_subject_two_new():
         [record("a", "Acme"), record("b", "Globex")], []
     )
     assert subject == "[CDC] 2 new: Acme, Globex"
-    assert "NEW (2):" in body
+    assert "COMPANIES" in body
+    assert "[NEW] Acme" in body
     assert "Deadline: 2025-07-03 23:59" in body
 
 
@@ -82,8 +86,53 @@ def test_alert_subject_mixed_and_truncated():
     changed = [record("x", "Changed Co")]
     subject, body = format_alert(new, changed)
     assert subject == "[CDC] 4 new, 1 updated: Co0, Co1, Co2, +2 more"
-    assert "UPDATED (1):" in body
-    assert "[UPDATED]" in body
+    assert "[UPDATED] Changed Co" in body
+
+
+def test_grouped_source_then_status_priority():
+    # company NEW, company UPDATED, notice NEW, notice UPDATED — in that order.
+    cn = record("cn", "Comp New")
+    cu = record("cu", "Comp Upd")
+    nn = record("nn", "Notice New", source="notice")
+    nu = record("nu", "Notice Upd", source="notice")
+    order = [r["id"] for r, _ in _grouped([cn, nn], [cu, nu])]
+    assert order == ["cn", "cu", "nn", "nu"]
+
+
+def test_alert_companies_section_before_notices_section():
+    company = record("c", "Real Co")
+    notice = record("n", "Notice Co", source="notice", deadline=None, applied=None)
+    _, body = format_alert([notice, company], [])
+    assert body.index("COMPANIES") < body.index("NOTICES")
+    assert body.index("Real Co") < body.index("Notice Co")
+
+
+def test_clean_detail_joins_and_drops_redundant():
+    raw = "Type\n: INTERNSHIP\nSubject\n: CV Submission\nCompany\n: Optiver\nApply by 6 PM."
+    cleaned = _clean_detail(raw)
+    # colon-continuation lines joined, redundant Type/Subject/Company dropped
+    assert cleaned == ["Apply by 6 PM."]
+
+
+def test_alert_html_structure_and_priority():
+    company = record("c", "Real Co")
+    notice = record("n", "Notice Co", source="notice",
+                    detail="Apply here: https://forms.gle/abc")
+    html = format_alert_html([notice, company], [])
+    assert "Companies" in html and "Notices" in html
+    # company card rendered before notice card
+    assert html.index("Real Co") < html.index("Notice Co")
+    # NEW badge present, and prose URL linkified
+    assert ">NEW<" in html
+    assert '<a href="https://forms.gle/abc"' in html
+
+
+def test_alert_html_escapes_untrusted_text():
+    rec = record("x", "Evil <script>", detail="<b>bold</b> & co")
+    html = format_alert_html([rec], [])
+    assert "<script>" not in html
+    assert "&lt;script&gt;" in html
+    assert "&lt;b&gt;bold&lt;/b&gt;" in html
 
 
 def test_alert_missing_deadline_falls_back():
