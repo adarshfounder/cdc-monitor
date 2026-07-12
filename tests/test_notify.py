@@ -6,7 +6,6 @@ from notify import (
     ConfigError,
     _config,
     format_alert,
-    format_digest,
     format_failure,
     format_first_run,
 )
@@ -90,13 +89,6 @@ def test_alert_subject_mixed_and_truncated():
 def test_alert_missing_deadline_falls_back():
     _, body = format_alert([record("a", "Acme", deadline=None)], [])
     assert "Deadline: see notice" in body
-
-
-def test_digest_format():
-    subject, body = format_digest(12)
-    assert subject == "[CDC] Daily digest — 12 items tracked"
-    assert "12 item(s)" in body
-    assert "daily check-in" in body
 
 
 def test_first_run_and_failure_formats():

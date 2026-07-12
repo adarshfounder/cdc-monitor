@@ -9,7 +9,12 @@ name: CDC Monitor
 on:
   schedule:
     - cron: "*/10 * * * *"
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      send_test:
+        description: "Send a test email to verify delivery, instead of running the monitor"
+        type: boolean
+        default: false
 
 # Never run two monitors at once (a delayed cron run can collide with the
 # next one); queue instead of cancelling so no poll is silently dropped.
@@ -48,7 +53,19 @@ jobs:
           restore-keys: |
             erp-session-
 
+      # Manual delivery test: run this workflow from the Actions tab with
+      # "send_test" ticked to email a test message straight to ALERT_TO,
+      # bypassing the ERP entirely. Proves SMTP + recipient are correct.
+      - name: Send test email
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.send_test }}
+        env:
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASS: ${{ secrets.SMTP_PASS }}
+          ALERT_TO: ${{ secrets.ALERT_TO }}
+        run: python notify.py --test
+
       - name: Run monitor
+        if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.send_test) }}
         env:
           ERP_ROLL_NUMBER: ${{ secrets.ERP_ROLL_NUMBER }}
           ERP_PASSWORD: ${{ secrets.ERP_PASSWORD }}
@@ -75,14 +92,12 @@ jobs:
         run: |
           git config user.name "cdc-monitor[bot]"
           git config user.email "cdc-monitor@users.noreply.github.com"
-          # Snapshot plus the daily-digest marker; -A picks up last_digest.txt
-          # even on the first run when it did not exist before.
-          git add -A data/
+          git add data/snapshot.json
           if git diff --cached --quiet; then
-            echo "State unchanged; nothing to commit"
+            echo "Snapshot unchanged; nothing to commit"
             exit 0
           fi
-          git commit -m "Update CDC monitor state [skip ci]"
+          git commit -m "Update CDC snapshot [skip ci]"
           # Retry in case a manual run pushed between our checkout and now
           for i in 1 2 3; do
             git push && exit 0

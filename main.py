@@ -26,15 +26,14 @@ from fetch import parse_fixture
 
 log = logging.getLogger("cdc-monitor")
 
-# Tracks the date (UTC) of the last day an email went out, so a "still alive"
-# digest is sent at most once per quiet day. Lives under data/ so the workflow
-# commits it back alongside the snapshot and it survives across runs.
-DIGEST_STATE_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "last_digest.txt")
-
 # Written when main.py has already sent its own failure email, so the
 # workflow-level failure step can skip a duplicate alert. Not under data/,
 # so it is never committed; the runner checks out fresh each run.
 FAILURE_MARKER = os.path.join(os.path.dirname(os.path.abspath(__file__)), ".failure_notified")
+
+
+def _today():
+    return datetime.datetime.now(datetime.timezone.utc).date().isoformat()
 
 
 def _mark_failure_notified(path=None):
@@ -45,28 +44,6 @@ def _mark_failure_notified(path=None):
             f.write(_today() + "\n")
     except OSError as e:
         log.warning("Could not write failure marker %s: %s", path, e)
-
-
-def _today():
-    return datetime.datetime.now(datetime.timezone.utc).date().isoformat()
-
-
-def _digest_due(path=None):
-    """True when no email has gone out yet today."""
-    path = path or DIGEST_STATE_FILE
-    try:
-        with open(path) as f:
-            return f.read().strip() != _today()
-    except FileNotFoundError:
-        return True
-
-
-def _mark_email_sent(path=None):
-    """Record that an email went out today (suppresses the day's digest)."""
-    path = path or DIGEST_STATE_FILE
-    os.makedirs(os.path.dirname(path), exist_ok=True)
-    with open(path, "w") as f:
-        f.write(_today() + "\n")
 
 
 def gather_records(fixtures):
@@ -105,26 +82,16 @@ def run(fixtures=None, dry_run=False):
         result, merged = diff.detect(records)
 
         stage = "notify"
-        sent_mail = False
+        # Automatic runs email only when there is something to report: the
+        # first run's baseline, or new/changed items. Quiet runs stay silent.
         if result.first_run:
             log.info("First run: %d existing items", result.total)
             notify.send_first_run(result.total, dry_run=dry_run)
-            sent_mail = True
         elif result.has_alerts:
             log.info("%d new, %d changed items", len(result.new), len(result.changed))
             notify.send_alert(result, dry_run=dry_run)
-            sent_mail = True
-        elif _digest_due():
-            # Nothing changed, but no mail has gone out today: send a short
-            # daily digest so silence never looks like a broken monitor.
-            log.info("Daily digest: %d items tracked", result.total)
-            notify.send_digest(result.total, dry_run=dry_run)
-            sent_mail = True
         else:
             log.info("No changes (%d items tracked)", result.total)
-
-        if sent_mail and not dry_run:
-            _mark_email_sent()
 
         stage = "snapshot"
         if dry_run:
