@@ -11,6 +11,17 @@
       "subject": "",
       "type": "COMPANY"
     },
+    "company_1_12_2026-2027": {
+      "applied": "",
+      "company": "D. E. Shaw India",
+      "date": "2026-07-12 19:52",
+      "deadline": "2026-07-13 18:00",
+      "id": "company_1_12_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/TPJNFView.jsp?jnf_id=1&com_id=12&yop=2026-2027&user_type=SU&rollno=ROLLNO_REDACTED",
+      "source": "company",
+      "subject": "",
+      "type": "COMPANY"
+    },
     "company_1_18_2026-2027": {
       "applied": "",
       "company": "Trexquant (India) Business Consulting LLP",
@@ -125,7 +136,7 @@
       "applied": "",
       "company": "Pluswealth Capital Management LLP",
       "date": "2026-07-10 19:52",
-      "deadline": "2026-07-12 18:00",
+      "deadline": "2026-07-13 16:00",
       "id": "company_1_46_2026-2027",
       "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/TPJNFView.jsp?jnf_id=1&com_id=46&yop=2026-2027&user_type=SU&rollno=ROLLNO_REDACTED",
       "source": "company",
@@ -136,7 +147,7 @@
       "applied": "",
       "company": "Optiver",
       "date": "2026-07-11 15:49",
-      "deadline": "2026-07-12 16:00",
+      "deadline": "2026-07-13 10:00",
       "id": "company_1_52_2026-2027",
       "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/TPJNFView.jsp?jnf_id=1&com_id=52&yop=2026-2027&user_type=SU&rollno=ROLLNO_REDACTED",
       "source": "company",
@@ -180,7 +191,7 @@
       "applied": "",
       "company": "Pluswealth Capital Management LLP",
       "date": "2026-07-10 19:49",
-      "deadline": "2026-07-12 18:00",
+      "deadline": "2026-07-13 16:00",
       "id": "company_2_46_2026-2027",
       "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/TPJNFView.jsp?jnf_id=2&com_id=46&yop=2026-2027&user_type=SU&rollno=ROLLNO_REDACTED",
       "source": "company",
@@ -1144,6 +1155,17 @@
       "subject": "Date extension",
       "type": "INTERNSHIP"
     },
+    "notice_89_2026-2027": {
+      "applied": null,
+      "company": "STRIPE",
+      "date": "12-07-2026 19:37",
+      "deadline": null,
+      "id": "notice_89_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=89",
+      "source": "notice",
+      "subject": "Schedule",
+      "type": "INTERNSHIP"
+    },
     "notice_8_2026-2027": {
       "applied": null,
       "company": "CV Building for Internship 2026-27",
@@ -1153,6 +1175,61 @@
       "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=8",
       "source": "notice",
       "subject": "Urgent",
+      "type": "INTERNSHIP"
+    },
+    "notice_90_2026-2027": {
+      "applied": null,
+      "company": "IMC",
+      "date": "12-07-2026 19:38",
+      "deadline": null,
+      "id": "notice_90_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=90",
+      "source": "notice",
+      "subject": "PPT/Workshop/Seminars etc",
+      "type": "INTERNSHIP"
+    },
+    "notice_91_2026-2027": {
+      "applied": null,
+      "company": "Optiver",
+      "date": "12-07-2026 19:41",
+      "deadline": null,
+      "id": "notice_91_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=91",
+      "source": "notice",
+      "subject": "CV Submission",
+      "type": "INTERNSHIP"
+    },
+    "notice_92_2026-2027": {
+      "applied": null,
+      "company": "PlusWealth Capital Management",
+      "date": "12-07-2026 19:44",
+      "deadline": null,
+      "id": "notice_92_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=92",
+      "source": "notice",
+      "subject": "CV Submission",
+      "type": "INTERNSHIP"
+    },
+    "notice_93_2026-2027": {
+      "applied": null,
+      "company": "D.E. SHAW INDIA",
+      "date": "12-07-2026 19:54",
+      "deadline": null,
+      "id": "notice_93_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=93",
+      "source": "notice",
+      "subject": "CV Submission",
+      "type": "INTERNSHIP"
+    },
+    "notice_94_2026-2027": {
+      "applied": null,
+      "company": "CDC Internship schedule for 13th July",
+      "date": "12-07-2026 20:16",
+      "deadline": null,
+      "id": "notice_94_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=94",
+      "source": "notice",
+      "subject": "Schedule",
       "type": "INTERNSHIP"
     },
     "notice_9_2026-2027": {
@@ -1167,6 +1244,6 @@
       "type": "INTERNSHIP"
     }
   },
-  "updated_at": "2026-07-12T13:52:19+00:00",
+  "updated_at": "2026-07-12T15:01:41+00:00",
   "version": 1
 }
