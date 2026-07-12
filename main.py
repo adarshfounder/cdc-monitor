@@ -31,13 +31,29 @@ log = logging.getLogger("cdc-monitor")
 # commits it back alongside the snapshot and it survives across runs.
 DIGEST_STATE_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "last_digest.txt")
 
+# Written when main.py has already sent its own failure email, so the
+# workflow-level failure step can skip a duplicate alert. Not under data/,
+# so it is never committed; the runner checks out fresh each run.
+FAILURE_MARKER = os.path.join(os.path.dirname(os.path.abspath(__file__)), ".failure_notified")
+
+
+def _mark_failure_notified(path=None):
+    """Signal to the workflow that a failure alert already went out."""
+    path = path or FAILURE_MARKER
+    try:
+        with open(path, "w") as f:
+            f.write(_today() + "\n")
+    except OSError as e:
+        log.warning("Could not write failure marker %s: %s", path, e)
+
 
 def _today():
     return datetime.datetime.now(datetime.timezone.utc).date().isoformat()
 
 
-def _digest_due(path=DIGEST_STATE_FILE):
+def _digest_due(path=None):
     """True when no email has gone out yet today."""
+    path = path or DIGEST_STATE_FILE
     try:
         with open(path) as f:
             return f.read().strip() != _today()
@@ -45,8 +61,9 @@ def _digest_due(path=DIGEST_STATE_FILE):
         return True
 
 
-def _mark_email_sent(path=DIGEST_STATE_FILE):
+def _mark_email_sent(path=None):
     """Record that an email went out today (suppresses the day's digest)."""
+    path = path or DIGEST_STATE_FILE
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w") as f:
         f.write(_today() + "\n")
@@ -119,6 +136,10 @@ def run(fixtures=None, dry_run=False):
     except Exception as e:
         log.exception("Monitor failed during %s", stage)
         notify.send_failure(stage, e, dry_run=dry_run)
+        if not dry_run:
+            # main.py already emailed this failure; tell the workflow so it
+            # doesn't send a second, vaguer alert for the same run.
+            _mark_failure_notified()
         return 1
 
 

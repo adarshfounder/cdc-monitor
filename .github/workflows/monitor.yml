@@ -93,6 +93,8 @@ jobs:
       # main.py already emails on its own failures; this catches everything
       # outside it (checkout/pip/push breakage). notify.py is stdlib-only,
       # so this works even when dependency installation was the failure.
+      # When main.py handled the failure it drops .failure_notified, so we
+      # skip here instead of sending a duplicate alert for the same run.
       - name: Failure alert
         if: failure()
         env:
@@ -100,6 +102,10 @@ jobs:
           SMTP_PASS: ${{ secrets.SMTP_PASS }}
           ALERT_TO: ${{ secrets.ALERT_TO }}
         run: |
+          if [ -f .failure_notified ]; then
+            echo "main.py already sent a failure alert; skipping duplicate"
+            exit 0
+          fi
           python -c "
           import notify
           notify.send_failure(
