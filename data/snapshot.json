@@ -125,7 +125,7 @@
       "applied": "",
       "company": "Pluswealth Capital Management LLP",
       "date": "2026-07-10 19:52",
-      "deadline": "2026-07-11 18:00",
+      "deadline": "2026-07-12 18:00",
       "id": "company_1_46_2026-2027",
       "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/TPJNFView.jsp?jnf_id=1&com_id=46&yop=2026-2027&user_type=SU&rollno=ROLLNO_REDACTED",
       "source": "company",
@@ -1111,6 +1111,28 @@
       "subject": "Date extension",
       "type": "INTERNSHIP"
     },
+    "notice_86_2026-2027": {
+      "applied": null,
+      "company": "STRIPE",
+      "date": "12-07-2026 12:07",
+      "deadline": null,
+      "id": "notice_86_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=86",
+      "source": "notice",
+      "subject": "Urgent",
+      "type": "INTERNSHIP"
+    },
+    "notice_87_2026-2027": {
+      "applied": null,
+      "company": "IMC",
+      "date": "12-07-2026 12:17",
+      "deadline": null,
+      "id": "notice_87_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=87",
+      "source": "notice",
+      "subject": "Urgent",
+      "type": "INTERNSHIP"
+    },
     "notice_8_2026-2027": {
       "applied": null,
       "company": "CV Building for Internship 2026-27",
@@ -1134,6 +1156,6 @@
       "type": "INTERNSHIP"
     }
   },
-  "updated_at": "2026-07-12T01:11:38+00:00",
+  "updated_at": "2026-07-12T07:06:25+00:00",
   "version": 1
 }
