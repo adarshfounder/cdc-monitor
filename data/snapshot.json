@@ -1232,6 +1232,17 @@
       "subject": "Schedule",
       "type": "INTERNSHIP"
     },
+    "notice_95_2026-2027": {
+      "applied": null,
+      "company": "PLIVO",
+      "date": "13-07-2026 10:09",
+      "deadline": null,
+      "id": "notice_95_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=95",
+      "source": "notice",
+      "subject": "PPT/Workshop/Seminars etc",
+      "type": "INTERNSHIP"
+    },
     "notice_9_2026-2027": {
       "applied": null,
       "company": "CV Building for Internship 2026-27",
@@ -1244,6 +1255,6 @@
       "type": "INTERNSHIP"
     }
   },
-  "updated_at": "2026-07-13T01:06:57+00:00",
+  "updated_at": "2026-07-13T04:44:39+00:00",
   "version": 1
 }
