@@ -176,6 +176,17 @@
       "subject": "",
       "type": "COMPANY"
     },
+    "company_1_77_2026-2027": {
+      "applied": "",
+      "company": "PLIVO SERVICES INDIA PRIVATE LIMITED",
+      "date": "2026-07-13 16:40",
+      "deadline": "2026-07-14 10:00",
+      "id": "company_1_77_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/TPJNFView.jsp?jnf_id=1&com_id=77&yop=2026-2027&user_type=SU&rollno=ROLLNO_REDACTED",
+      "source": "company",
+      "subject": "",
+      "type": "COMPANY"
+    },
     "company_2_1_2026-2027": {
       "applied": "",
       "company": "IMC",
@@ -205,6 +216,17 @@
       "deadline": "2026-07-10 10:00",
       "id": "company_2_53_2026-2027",
       "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/TPJNFView.jsp?jnf_id=2&com_id=53&yop=2026-2027&user_type=SU&rollno=ROLLNO_REDACTED",
+      "source": "company",
+      "subject": "",
+      "type": "COMPANY"
+    },
+    "company_2_77_2026-2027": {
+      "applied": "",
+      "company": "PLIVO SERVICES INDIA PRIVATE LIMITED",
+      "date": "2026-07-13 16:40",
+      "deadline": "2026-07-14 10:00",
+      "id": "company_2_77_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/TPJNFView.jsp?jnf_id=2&com_id=77&yop=2026-2027&user_type=SU&rollno=ROLLNO_REDACTED",
       "source": "company",
       "subject": "",
       "type": "COMPANY"
@@ -1243,6 +1265,39 @@
       "subject": "PPT/Workshop/Seminars etc",
       "type": "INTERNSHIP"
     },
+    "notice_96_2026-2027": {
+      "applied": null,
+      "company": "L.E.K. Consulting",
+      "date": "13-07-2026 15:13",
+      "deadline": null,
+      "id": "notice_96_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=96",
+      "source": "notice",
+      "subject": "PPT/Workshop/Seminars etc",
+      "type": "INTERNSHIP"
+    },
+    "notice_97_2026-2027": {
+      "applied": null,
+      "company": "MICROSOFT",
+      "date": "13-07-2026 16:09",
+      "deadline": null,
+      "id": "notice_97_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=97",
+      "source": "notice",
+      "subject": "Schedule",
+      "type": "INTERNSHIP"
+    },
+    "notice_98_2026-2027": {
+      "applied": null,
+      "company": "PLIVO SERVICES INDIA PRIVATE LIMITED",
+      "date": "13-07-2026 16:45",
+      "deadline": null,
+      "id": "notice_98_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=98",
+      "source": "notice",
+      "subject": "CV Submission",
+      "type": "INTERNSHIP"
+    },
     "notice_9_2026-2027": {
       "applied": null,
       "company": "CV Building for Internship 2026-27",
@@ -1255,6 +1310,6 @@
       "type": "INTERNSHIP"
     }
   },
-  "updated_at": "2026-07-13T04:44:39+00:00",
+  "updated_at": "2026-07-13T11:20:30+00:00",
   "version": 1
 }
