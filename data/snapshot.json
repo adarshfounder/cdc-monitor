@@ -15,7 +15,7 @@
       "applied": "",
       "company": "D. E. Shaw India",
       "date": "2026-07-12 19:52",
-      "deadline": "2026-07-13 18:00",
+      "deadline": "2026-07-14 23:59",
       "id": "company_1_12_2026-2027",
       "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/TPJNFView.jsp?jnf_id=1&com_id=12&yop=2026-2027&user_type=SU&rollno=ROLLNO_REDACTED",
       "source": "company",
@@ -29,6 +29,17 @@
       "deadline": "2026-07-08 23:59",
       "id": "company_1_18_2026-2027",
       "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/TPJNFView.jsp?jnf_id=1&com_id=18&yop=2026-2027&user_type=SU&rollno=ROLLNO_REDACTED",
+      "source": "company",
+      "subject": "",
+      "type": "COMPANY"
+    },
+    "company_1_19_2026-2027": {
+      "applied": "",
+      "company": "Zanskar Research LLP",
+      "date": "2026-07-13 21:34",
+      "deadline": "2026-07-14 18:00",
+      "id": "company_1_19_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/TPJNFView.jsp?jnf_id=1&com_id=19&yop=2026-2027&user_type=SU&rollno=ROLLNO_REDACTED",
       "source": "company",
       "subject": "",
       "type": "COMPANY"
@@ -240,6 +251,83 @@
       "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=100",
       "source": "notice",
       "subject": "Schedule",
+      "type": "INTERNSHIP"
+    },
+    "notice_101_2026-2027": {
+      "applied": null,
+      "company": "CDC Internship schedule for 14th July",
+      "date": "13-07-2026 21:14",
+      "deadline": null,
+      "id": "notice_101_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=101",
+      "source": "notice",
+      "subject": "Schedule",
+      "type": "INTERNSHIP"
+    },
+    "notice_102_2026-2027": {
+      "applied": null,
+      "company": "IMC",
+      "date": "13-07-2026 21:25",
+      "deadline": null,
+      "id": "notice_102_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=102",
+      "source": "notice",
+      "subject": "Shortlist",
+      "type": "INTERNSHIP"
+    },
+    "notice_103_2026-2027": {
+      "applied": null,
+      "company": "IMC",
+      "date": "13-07-2026 21:28",
+      "deadline": null,
+      "id": "notice_103_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=103",
+      "source": "notice",
+      "subject": "Schedule",
+      "type": "INTERNSHIP"
+    },
+    "notice_104_2026-2027": {
+      "applied": null,
+      "company": "D. E. Shaw",
+      "date": "13-07-2026 21:31",
+      "deadline": null,
+      "id": "notice_104_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=104",
+      "source": "notice",
+      "subject": "CV Submission",
+      "type": "INTERNSHIP"
+    },
+    "notice_105_2026-2027": {
+      "applied": null,
+      "company": "Microsoft",
+      "date": "13-07-2026 21:32",
+      "deadline": null,
+      "id": "notice_105_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=105",
+      "source": "notice",
+      "subject": "Shortlist",
+      "type": "INTERNSHIP"
+    },
+    "notice_106_2026-2027": {
+      "applied": null,
+      "company": "Zanskar Research LLP",
+      "date": "13-07-2026 21:34",
+      "deadline": null,
+      "id": "notice_106_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=106",
+      "source": "notice",
+      "subject": "CV Submission",
+      "type": "INTERNSHIP"
+    },
+    "notice_107_2026-2027": {
+      "applied": null,
+      "company": "Ebullient Securities",
+      "date": "13-07-2026 21:35",
+      "deadline": null,
+      "id": "notice_107_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=107",
+      "source": "notice",
+      "subject": "Shortlist",
       "type": "INTERNSHIP"
     },
     "notice_10_2026-2027": {
@@ -1321,6 +1409,6 @@
       "type": "INTERNSHIP"
     }
   },
-  "updated_at": "2026-07-13T13:33:34+00:00",
+  "updated_at": "2026-07-13T16:11:17+00:00",
   "version": 1
 }
