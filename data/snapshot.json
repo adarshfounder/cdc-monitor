@@ -177,7 +177,7 @@
       "type": "COMPANY"
     },
     "company_1_77_2026-2027": {
-      "applied": "",
+      "applied": "Y",
       "company": "PLIVO SERVICES INDIA PRIVATE LIMITED",
       "date": "2026-07-13 16:40",
       "deadline": "2026-07-14 10:00",
@@ -221,7 +221,7 @@
       "type": "COMPANY"
     },
     "company_2_77_2026-2027": {
-      "applied": "",
+      "applied": "Y",
       "company": "PLIVO SERVICES INDIA PRIVATE LIMITED",
       "date": "2026-07-13 16:40",
       "deadline": "2026-07-14 10:00",
@@ -230,6 +230,17 @@
       "source": "company",
       "subject": "",
       "type": "COMPANY"
+    },
+    "notice_100_2026-2027": {
+      "applied": null,
+      "company": "EBULLIENT SECURITIES",
+      "date": "13-07-2026 17:37",
+      "deadline": null,
+      "id": "notice_100_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=100",
+      "source": "notice",
+      "subject": "Schedule",
+      "type": "INTERNSHIP"
     },
     "notice_10_2026-2027": {
       "applied": null,
@@ -1310,6 +1321,6 @@
       "type": "INTERNSHIP"
     }
   },
-  "updated_at": "2026-07-13T11:20:30+00:00",
+  "updated_at": "2026-07-13T13:33:34+00:00",
   "version": 1
 }
