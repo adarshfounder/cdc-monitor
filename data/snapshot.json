@@ -484,6 +484,17 @@
       "subject": "Urgent",
       "type": "INTERNSHIP"
     },
+    "notice_119_2026-2027": {
+      "applied": null,
+      "company": "CDC Internship schedule for 15th July",
+      "date": "14-07-2026 22:34",
+      "deadline": null,
+      "id": "notice_119_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=119",
+      "source": "notice",
+      "subject": "Schedule",
+      "type": "INTERNSHIP"
+    },
     "notice_11_2026-2027": {
       "applied": null,
       "company": "CV Building for Internship 2026-27",
@@ -1552,6 +1563,6 @@
       "type": "INTERNSHIP"
     }
   },
-  "updated_at": "2026-07-14T16:19:55+00:00",
+  "updated_at": "2026-07-14T17:38:34+00:00",
   "version": 1
 }
