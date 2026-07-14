@@ -330,6 +330,28 @@
       "subject": "Shortlist",
       "type": "INTERNSHIP"
     },
+    "notice_108_2026-2027": {
+      "applied": null,
+      "company": "Rubrik",
+      "date": "14-07-2026 09:19",
+      "deadline": null,
+      "id": "notice_108_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=108",
+      "source": "notice",
+      "subject": "PPT/Workshop/Seminars etc",
+      "type": "INTERNSHIP"
+    },
+    "notice_109_2026-2027": {
+      "applied": null,
+      "company": "NEO WEALTH AND ASSET MANAGEMENT",
+      "date": "14-07-2026 09:20",
+      "deadline": null,
+      "id": "notice_109_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=109",
+      "source": "notice",
+      "subject": "PPT/Workshop/Seminars etc",
+      "type": "INTERNSHIP"
+    },
     "notice_10_2026-2027": {
       "applied": null,
       "company": "Nomura",
@@ -1409,6 +1431,6 @@
       "type": "INTERNSHIP"
     }
   },
-  "updated_at": "2026-07-14T03:31:22+00:00",
+  "updated_at": "2026-07-14T05:56:10+00:00",
   "version": 1
 }
