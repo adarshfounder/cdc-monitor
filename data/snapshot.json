@@ -88,6 +88,17 @@
       "subject": "",
       "type": "COMPANY"
     },
+    "company_1_28_2026-2027": {
+      "applied": "",
+      "company": "American Express",
+      "date": "2026-07-14 12:03",
+      "deadline": "2026-07-15 23:59",
+      "id": "company_1_28_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/TPJNFView.jsp?jnf_id=1&com_id=28&yop=2026-2027&user_type=SU&rollno=ROLLNO_REDACTED",
+      "source": "company",
+      "subject": "",
+      "type": "COMPANY"
+    },
     "company_1_32_2026-2027": {
       "applied": "",
       "company": "LEK Consulting",
@@ -191,7 +202,7 @@
       "applied": "Y",
       "company": "PLIVO SERVICES INDIA PRIVATE LIMITED",
       "date": "2026-07-13 16:40",
-      "deadline": "2026-07-14 10:00",
+      "deadline": "2026-07-14 23:59",
       "id": "company_1_77_2026-2027",
       "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/TPJNFView.jsp?jnf_id=1&com_id=77&yop=2026-2027&user_type=SU&rollno=ROLLNO_REDACTED",
       "source": "company",
@@ -205,6 +216,17 @@
       "deadline": "2026-07-11 11:59",
       "id": "company_2_1_2026-2027",
       "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/TPJNFView.jsp?jnf_id=2&com_id=1&yop=2026-2027&user_type=SU&rollno=ROLLNO_REDACTED",
+      "source": "company",
+      "subject": "",
+      "type": "COMPANY"
+    },
+    "company_2_28_2026-2027": {
+      "applied": "",
+      "company": "American Express",
+      "date": "2026-07-14 12:05",
+      "deadline": "2026-07-15 23:59",
+      "id": "company_2_28_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/TPJNFView.jsp?jnf_id=2&com_id=28&yop=2026-2027&user_type=SU&rollno=ROLLNO_REDACTED",
       "source": "company",
       "subject": "",
       "type": "COMPANY"
@@ -235,7 +257,7 @@
       "applied": "Y",
       "company": "PLIVO SERVICES INDIA PRIVATE LIMITED",
       "date": "2026-07-13 16:40",
-      "deadline": "2026-07-14 10:00",
+      "deadline": "2026-07-14 23:59",
       "id": "company_2_77_2026-2027",
       "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/TPJNFView.jsp?jnf_id=2&com_id=77&yop=2026-2027&user_type=SU&rollno=ROLLNO_REDACTED",
       "source": "company",
@@ -361,6 +383,28 @@
       "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=10",
       "source": "notice",
       "subject": "PPT/Workshop/Seminars etc",
+      "type": "INTERNSHIP"
+    },
+    "notice_110_2026-2027": {
+      "applied": null,
+      "company": "American Express",
+      "date": "14-07-2026 12:06",
+      "deadline": null,
+      "id": "notice_110_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=110",
+      "source": "notice",
+      "subject": "CV Submission",
+      "type": "INTERNSHIP"
+    },
+    "notice_111_2026-2027": {
+      "applied": null,
+      "company": "Plivo",
+      "date": "14-07-2026 12:08",
+      "deadline": null,
+      "id": "notice_111_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=111",
+      "source": "notice",
+      "subject": "CV Submission",
       "type": "INTERNSHIP"
     },
     "notice_11_2026-2027": {
@@ -1431,6 +1475,6 @@
       "type": "INTERNSHIP"
     }
   },
-  "updated_at": "2026-07-14T05:56:10+00:00",
+  "updated_at": "2026-07-14T08:10:37+00:00",
   "version": 1
 }
