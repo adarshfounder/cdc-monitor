@@ -15,7 +15,7 @@
       "applied": "",
       "company": "D. E. Shaw India",
       "date": "2026-07-12 19:52",
-      "deadline": "2026-07-14 23:59",
+      "deadline": "2026-07-15 11:59",
       "id": "company_1_12_2026-2027",
       "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/TPJNFView.jsp?jnf_id=1&com_id=12&yop=2026-2027&user_type=SU&rollno=ROLLNO_REDACTED",
       "source": "company",
@@ -37,7 +37,7 @@
       "applied": "",
       "company": "Zanskar Research LLP",
       "date": "2026-07-13 21:34",
-      "deadline": "2026-07-14 18:00",
+      "deadline": "2026-07-15 16:00",
       "id": "company_1_19_2026-2027",
       "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/TPJNFView.jsp?jnf_id=1&com_id=19&yop=2026-2027&user_type=SU&rollno=ROLLNO_REDACTED",
       "source": "company",
@@ -427,6 +427,61 @@
       "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=113",
       "source": "notice",
       "subject": "Shortlist",
+      "type": "INTERNSHIP"
+    },
+    "notice_114_2026-2027": {
+      "applied": null,
+      "company": "STRIPE",
+      "date": "14-07-2026 19:58",
+      "deadline": null,
+      "id": "notice_114_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=114",
+      "source": "notice",
+      "subject": "Shortlist",
+      "type": "INTERNSHIP"
+    },
+    "notice_115_2026-2027": {
+      "applied": null,
+      "company": "Pluswealth Capital Management",
+      "date": "14-07-2026 20:39",
+      "deadline": null,
+      "id": "notice_115_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=115",
+      "source": "notice",
+      "subject": "PPT/Workshop/Seminars etc",
+      "type": "INTERNSHIP"
+    },
+    "notice_116_2026-2027": {
+      "applied": null,
+      "company": "D.E. SHAW INDIA",
+      "date": "14-07-2026 21:15",
+      "deadline": null,
+      "id": "notice_116_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=116",
+      "source": "notice",
+      "subject": "CV Submission",
+      "type": "INTERNSHIP"
+    },
+    "notice_117_2026-2027": {
+      "applied": null,
+      "company": "Zanskar Research",
+      "date": "14-07-2026 21:16",
+      "deadline": null,
+      "id": "notice_117_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=117",
+      "source": "notice",
+      "subject": "CV Submission",
+      "type": "INTERNSHIP"
+    },
+    "notice_118_2026-2027": {
+      "applied": null,
+      "company": "MILLENNIUM",
+      "date": "14-07-2026 21:39",
+      "deadline": null,
+      "id": "notice_118_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=118",
+      "source": "notice",
+      "subject": "Urgent",
       "type": "INTERNSHIP"
     },
     "notice_11_2026-2027": {
@@ -1497,6 +1552,6 @@
       "type": "INTERNSHIP"
     }
   },
-  "updated_at": "2026-07-14T12:56:34+00:00",
+  "updated_at": "2026-07-14T16:19:55+00:00",
   "version": 1
 }
