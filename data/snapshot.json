@@ -275,6 +275,17 @@
       "subject": "",
       "type": "COMPANY"
     },
+    "company_3_20_2026-2027": {
+      "applied": "",
+      "company": "JP MorganChase",
+      "date": "2026-07-15 12:19",
+      "deadline": "2026-07-16 10:00",
+      "id": "company_3_20_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/TPJNFView.jsp?jnf_id=3&com_id=20&yop=2026-2027&user_type=SU&rollno=ROLLNO_REDACTED",
+      "source": "company",
+      "subject": "",
+      "type": "COMPANY"
+    },
     "notice_100_2026-2027": {
       "applied": null,
       "company": "EBULLIENT SECURITIES",
@@ -570,6 +581,17 @@
       "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=124",
       "source": "notice",
       "subject": "Date extension",
+      "type": "INTERNSHIP"
+    },
+    "notice_125_2026-2027": {
+      "applied": null,
+      "company": "JPMC",
+      "date": "15-07-2026 12:20",
+      "deadline": null,
+      "id": "notice_125_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=125",
+      "source": "notice",
+      "subject": "CV Submission",
       "type": "INTERNSHIP"
     },
     "notice_12_2026-2027": {
@@ -1629,6 +1651,6 @@
       "type": "INTERNSHIP"
     }
   },
-  "updated_at": "2026-07-15T05:59:08+00:00",
+  "updated_at": "2026-07-15T08:28:01+00:00",
   "version": 1
 }
