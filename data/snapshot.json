@@ -81,7 +81,7 @@
       "applied": "",
       "company": "Millennium Consulting (India) Private Limited",
       "date": "2026-07-10 16:13",
-      "deadline": "2026-07-11 18:00",
+      "deadline": "2026-07-15 23:59",
       "id": "company_1_25_2026-2027",
       "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/TPJNFView.jsp?jnf_id=1&com_id=25&yop=2026-2027&user_type=SU&rollno=ROLLNO_REDACTED",
       "source": "company",
@@ -202,7 +202,7 @@
       "applied": "Y",
       "company": "PLIVO SERVICES INDIA PRIVATE LIMITED",
       "date": "2026-07-13 16:40",
-      "deadline": "2026-07-14 23:59",
+      "deadline": "2026-07-15 13:00",
       "id": "company_1_77_2026-2027",
       "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/TPJNFView.jsp?jnf_id=1&com_id=77&yop=2026-2027&user_type=SU&rollno=ROLLNO_REDACTED",
       "source": "company",
@@ -257,9 +257,20 @@
       "applied": "",
       "company": "PLIVO SERVICES INDIA PRIVATE LIMITED",
       "date": "2026-07-13 16:40",
-      "deadline": "2026-07-14 23:59",
+      "deadline": "2026-07-15 13:00",
       "id": "company_2_77_2026-2027",
       "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/TPJNFView.jsp?jnf_id=2&com_id=77&yop=2026-2027&user_type=SU&rollno=ROLLNO_REDACTED",
+      "source": "company",
+      "subject": "",
+      "type": "COMPANY"
+    },
+    "company_2_83_2026-2027": {
+      "applied": "",
+      "company": "Graviton Research Capital LLP",
+      "date": "2026-07-15 11:11",
+      "deadline": "2026-07-16 11:59",
+      "id": "company_2_83_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/TPJNFView.jsp?jnf_id=2&com_id=83&yop=2026-2027&user_type=SU&rollno=ROLLNO_REDACTED",
       "source": "company",
       "subject": "",
       "type": "COMPANY"
@@ -504,6 +515,61 @@
       "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=11",
       "source": "notice",
       "subject": "Urgent",
+      "type": "INTERNSHIP"
+    },
+    "notice_120_2026-2027": {
+      "applied": null,
+      "company": "Sprinklr",
+      "date": "15-07-2026 09:28",
+      "deadline": null,
+      "id": "notice_120_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=120",
+      "source": "notice",
+      "subject": "PPT/Workshop/Seminars etc",
+      "type": "INTERNSHIP"
+    },
+    "notice_121_2026-2027": {
+      "applied": null,
+      "company": "Plivo",
+      "date": "15-07-2026 10:25",
+      "deadline": null,
+      "id": "notice_121_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=121",
+      "source": "notice",
+      "subject": "CV Submission",
+      "type": "INTERNSHIP"
+    },
+    "notice_122_2026-2027": {
+      "applied": null,
+      "company": "SPRINKLR",
+      "date": "15-07-2026 10:59",
+      "deadline": null,
+      "id": "notice_122_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=122",
+      "source": "notice",
+      "subject": "CV Submission",
+      "type": "INTERNSHIP"
+    },
+    "notice_123_2026-2027": {
+      "applied": null,
+      "company": "Graviton Research Capital LLP",
+      "date": "15-07-2026 11:13",
+      "deadline": null,
+      "id": "notice_123_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=123",
+      "source": "notice",
+      "subject": "CV Submission",
+      "type": "INTERNSHIP"
+    },
+    "notice_124_2026-2027": {
+      "applied": null,
+      "company": "MILLENNIUM",
+      "date": "15-07-2026 11:13",
+      "deadline": null,
+      "id": "notice_124_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=124",
+      "source": "notice",
+      "subject": "Date extension",
       "type": "INTERNSHIP"
     },
     "notice_12_2026-2027": {
@@ -1563,6 +1629,6 @@
       "type": "INTERNSHIP"
     }
   },
-  "updated_at": "2026-07-15T03:34:02+00:00",
+  "updated_at": "2026-07-15T05:59:08+00:00",
   "version": 1
 }
