@@ -792,6 +792,28 @@
       "subject": "CV Submission",
       "type": "INTERNSHIP"
     },
+    "notice_135_2026-2027": {
+      "applied": null,
+      "company": "Sprinklr",
+      "date": "15-07-2026 21:47",
+      "deadline": null,
+      "id": "notice_135_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=135",
+      "source": "notice",
+      "subject": "CV Submission",
+      "type": "INTERNSHIP"
+    },
+    "notice_136_2026-2027": {
+      "applied": null,
+      "company": "Quantbox Research",
+      "date": "15-07-2026 21:51",
+      "deadline": null,
+      "id": "notice_136_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=136",
+      "source": "notice",
+      "subject": "Urgent",
+      "type": "INTERNSHIP"
+    },
     "notice_13_2026-2027": {
       "applied": null,
       "company": "LEK CONSULTING",
@@ -1838,6 +1860,6 @@
       "type": "INTERNSHIP"
     }
   },
-  "updated_at": "2026-07-15T15:46:18+00:00",
+  "updated_at": "2026-07-15T16:58:44+00:00",
   "version": 1
 }
