@@ -594,6 +594,39 @@
       "subject": "CV Submission",
       "type": "INTERNSHIP"
     },
+    "notice_126_2026-2027": {
+      "applied": null,
+      "company": "PLIVO",
+      "date": "15-07-2026 16:23",
+      "deadline": null,
+      "id": "notice_126_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=126",
+      "source": "notice",
+      "subject": "Urgent",
+      "type": "INTERNSHIP"
+    },
+    "notice_127_2026-2027": {
+      "applied": null,
+      "company": "ACCENTURE",
+      "date": "15-07-2026 16:45",
+      "deadline": null,
+      "id": "notice_127_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=127",
+      "source": "notice",
+      "subject": "PPT/Workshop/Seminars etc",
+      "type": "INTERNSHIP"
+    },
+    "notice_128_2026-2027": {
+      "applied": null,
+      "company": "MORGAN STANLEY",
+      "date": "15-07-2026 16:46",
+      "deadline": null,
+      "id": "notice_128_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=128",
+      "source": "notice",
+      "subject": "PPT/Workshop/Seminars etc",
+      "type": "INTERNSHIP"
+    },
     "notice_12_2026-2027": {
       "applied": null,
       "company": "MCKINSEY & CO.",
@@ -1651,6 +1684,6 @@
       "type": "INTERNSHIP"
     }
   },
-  "updated_at": "2026-07-15T10:23:26+00:00",
+  "updated_at": "2026-07-15T11:59:28+00:00",
   "version": 1
 }
