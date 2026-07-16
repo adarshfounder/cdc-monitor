@@ -924,6 +924,17 @@
       "subject": "Date extension",
       "type": "INTERNSHIP"
     },
+    "notice_145_2026-2027": {
+      "applied": null,
+      "company": "Irage",
+      "date": "16-07-2026 15:22",
+      "deadline": null,
+      "id": "notice_145_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=145",
+      "source": "notice",
+      "subject": "Urgent",
+      "type": "INTERNSHIP"
+    },
     "notice_14_2026-2027": {
       "applied": null,
       "company": "BAIN AND COMPANY",
@@ -1959,6 +1970,6 @@
       "type": "INTERNSHIP"
     }
   },
-  "updated_at": "2026-07-16T09:25:17+00:00",
+  "updated_at": "2026-07-16T11:18:13+00:00",
   "version": 1
 }
