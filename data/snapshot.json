@@ -191,7 +191,7 @@
       "applied": "",
       "company": "QUANTBOX RESEARCH",
       "date": "2026-07-15 19:48",
-      "deadline": "2026-07-16 10:00",
+      "deadline": "2026-07-16 13:00",
       "id": "company_1_55_2026-2027",
       "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/TPJNFView.jsp?jnf_id=1&com_id=55&yop=2026-2027&user_type=SU&rollno=ROLLNO_REDACTED",
       "source": "company",
@@ -249,6 +249,17 @@
       "deadline": "2026-07-15 13:00",
       "id": "company_1_77_2026-2027",
       "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/TPJNFView.jsp?jnf_id=1&com_id=77&yop=2026-2027&user_type=SU&rollno=ROLLNO_REDACTED",
+      "source": "company",
+      "subject": "",
+      "type": "COMPANY"
+    },
+    "company_1_83_2026-2027": {
+      "applied": "",
+      "company": "Graviton Research Capital LLP",
+      "date": "2026-07-16 10:48",
+      "deadline": "2026-07-17 11:59",
+      "id": "company_1_83_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/TPJNFView.jsp?jnf_id=1&com_id=83&yop=2026-2027&user_type=SU&rollno=ROLLNO_REDACTED",
       "source": "company",
       "subject": "",
       "type": "COMPANY"
@@ -323,7 +334,7 @@
       "applied": "",
       "company": "Graviton Research Capital LLP",
       "date": "2026-07-15 11:11",
-      "deadline": "2026-07-16 11:59",
+      "deadline": "2026-07-17 11:59",
       "id": "company_2_83_2026-2027",
       "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/TPJNFView.jsp?jnf_id=2&com_id=83&yop=2026-2027&user_type=SU&rollno=ROLLNO_REDACTED",
       "source": "company",
@@ -334,7 +345,7 @@
       "applied": "",
       "company": "JP MorganChase",
       "date": "2026-07-15 12:19",
-      "deadline": "2026-07-16 10:00",
+      "deadline": "2026-07-16 16:00",
       "id": "company_3_20_2026-2027",
       "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/TPJNFView.jsp?jnf_id=3&com_id=20&yop=2026-2027&user_type=SU&rollno=ROLLNO_REDACTED",
       "source": "company",
@@ -345,7 +356,7 @@
       "applied": "",
       "company": "QUANTBOX RESEARCH",
       "date": "2026-07-15 19:46",
-      "deadline": "2026-07-16 10:00",
+      "deadline": "2026-07-16 13:00",
       "id": "company_4_55_2026-2027",
       "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/TPJNFView.jsp?jnf_id=4&com_id=55&yop=2026-2027&user_type=SU&rollno=ROLLNO_REDACTED",
       "source": "company",
@@ -353,10 +364,10 @@
       "type": "COMPANY"
     },
     "company_5_55_2026-2027": {
-      "applied": "",
+      "applied": "Y",
       "company": "QUANTBOX RESEARCH",
       "date": "2026-07-15 19:45",
-      "deadline": "2026-07-16 10:00",
+      "deadline": "2026-07-16 13:00",
       "id": "company_5_55_2026-2027",
       "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/TPJNFView.jsp?jnf_id=5&com_id=55&yop=2026-2027&user_type=SU&rollno=ROLLNO_REDACTED",
       "source": "company",
@@ -367,7 +378,7 @@
       "applied": "",
       "company": "QUANTBOX RESEARCH",
       "date": "2026-07-15 19:40",
-      "deadline": "2026-07-16 10:00",
+      "deadline": "2026-07-16 13:00",
       "id": "company_7_55_2026-2027",
       "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/TPJNFView.jsp?jnf_id=7&com_id=55&yop=2026-2027&user_type=SU&rollno=ROLLNO_REDACTED",
       "source": "company",
@@ -814,6 +825,39 @@
       "subject": "Urgent",
       "type": "INTERNSHIP"
     },
+    "notice_137_2026-2027": {
+      "applied": null,
+      "company": "CDC Internship schedule for 16th July",
+      "date": "16-07-2026 10:25",
+      "deadline": null,
+      "id": "notice_137_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=137",
+      "source": "notice",
+      "subject": "Schedule",
+      "type": "INTERNSHIP"
+    },
+    "notice_138_2026-2027": {
+      "applied": null,
+      "company": "Optiver",
+      "date": "16-07-2026 10:27",
+      "deadline": null,
+      "id": "notice_138_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=138",
+      "source": "notice",
+      "subject": "Shortlist",
+      "type": "INTERNSHIP"
+    },
+    "notice_139_2026-2027": {
+      "applied": null,
+      "company": "Graviton Research Capital LLP",
+      "date": "16-07-2026 10:49",
+      "deadline": null,
+      "id": "notice_139_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=139",
+      "source": "notice",
+      "subject": "Date extension",
+      "type": "INTERNSHIP"
+    },
     "notice_13_2026-2027": {
       "applied": null,
       "company": "LEK CONSULTING",
@@ -823,6 +867,39 @@
       "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=13",
       "source": "notice",
       "subject": "CV Submission",
+      "type": "INTERNSHIP"
+    },
+    "notice_140_2026-2027": {
+      "applied": null,
+      "company": "JPMC",
+      "date": "16-07-2026 10:50",
+      "deadline": null,
+      "id": "notice_140_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=140",
+      "source": "notice",
+      "subject": "CV Submission",
+      "type": "INTERNSHIP"
+    },
+    "notice_141_2026-2027": {
+      "applied": null,
+      "company": "Quantbox Research",
+      "date": "16-07-2026 11:17",
+      "deadline": null,
+      "id": "notice_141_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=141",
+      "source": "notice",
+      "subject": "CV Submission",
+      "type": "INTERNSHIP"
+    },
+    "notice_142_2026-2027": {
+      "applied": null,
+      "company": "Quadeye",
+      "date": "16-07-2026 12:14",
+      "deadline": null,
+      "id": "notice_142_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=142",
+      "source": "notice",
+      "subject": "Urgent",
       "type": "INTERNSHIP"
     },
     "notice_14_2026-2027": {
@@ -1860,6 +1937,6 @@
       "type": "INTERNSHIP"
     }
   },
-  "updated_at": "2026-07-16T04:28:56+00:00",
+  "updated_at": "2026-07-16T07:04:27+00:00",
   "version": 1
 }
