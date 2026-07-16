@@ -935,6 +935,17 @@
       "subject": "Urgent",
       "type": "INTERNSHIP"
     },
+    "notice_146_2026-2027": {
+      "applied": null,
+      "company": "Trexquant",
+      "date": "16-07-2026 17:18",
+      "deadline": null,
+      "id": "notice_146_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=146",
+      "source": "notice",
+      "subject": "PPT/Workshop/Seminars etc",
+      "type": "INTERNSHIP"
+    },
     "notice_14_2026-2027": {
       "applied": null,
       "company": "BAIN AND COMPANY",
@@ -1970,6 +1981,6 @@
       "type": "INTERNSHIP"
     }
   },
-  "updated_at": "2026-07-16T11:18:13+00:00",
+  "updated_at": "2026-07-16T12:55:44+00:00",
   "version": 1
 }
