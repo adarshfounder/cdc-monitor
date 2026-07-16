@@ -12,6 +12,10 @@ Local end-to-end test without ERP access:
 
 Real run (needs .env / secrets):
     python main.py
+
+On-demand company digest (one mail with every listed company + full details,
+no diff, no snapshot touched):
+    python main.py --company-digest
 """
 
 import argparse
@@ -152,6 +156,51 @@ def run(fixtures=None, dry_run=False):
                 log.warning("Logout failed", exc_info=True)
 
 
+def run_company_digest(fixtures=None, dry_run=False):
+    """Fetch the whole company listing and email it all in one digest.
+
+    Unlike run(), this ignores the snapshot entirely: it reports every company
+    currently listed (not just new/changed ones) and never saves state. Every
+    company is enriched with its detail page so the mail is self-contained.
+    """
+    session = None
+    headers = None
+    stage = "login/fetch"
+    try:
+        records, session, headers = gather_records(fixtures)
+        companies = [r for r in records if r.get("source") == "company"]
+        if not companies:
+            raise RuntimeError("Fetch returned 0 companies; treating as failure")
+
+        stage = "enrich"
+        if session is not None:
+            from fetch import enrich_records
+
+            log.info("Fetching detail pages for %d compan(ies)", len(companies))
+            enrich_records(session, headers, companies)
+
+        stage = "notify"
+        log.info("Sending company digest: %d companies", len(companies))
+        notify.send_digest(companies, dry_run=dry_run)
+        return 0
+
+    except Exception as e:
+        log.exception("Company digest failed during %s", stage)
+        notify.send_failure(stage, e, dry_run=dry_run)
+        if not dry_run:
+            _mark_failure_notified()
+        return 1
+
+    finally:
+        if session is not None:
+            from erp_session import logout
+
+            try:
+                logout(session, headers)
+            except Exception:
+                log.warning("Logout failed", exc_info=True)
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description="ERP CDC monitor: login -> fetch -> diff -> notify")
     parser.add_argument(
@@ -165,12 +214,20 @@ def main(argv=None):
         action="store_true",
         help="print emails instead of sending, and do not save the snapshot",
     )
+    parser.add_argument(
+        "--company-digest",
+        action="store_true",
+        help="email every listed company with full details in one mail; "
+        "no diff, snapshot untouched",
+    )
     args = parser.parse_args(argv)
 
     logging.basicConfig(
         level=logging.INFO,
         format="%(asctime)s %(levelname)s [%(name)s] %(message)s",
     )
+    if args.company_digest:
+        return run_company_digest(fixtures=args.fixture, dry_run=args.dry_run)
     return run(fixtures=args.fixture, dry_run=args.dry_run)
 
 

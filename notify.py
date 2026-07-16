@@ -1,8 +1,10 @@
 """Email delivery via Gmail SMTP (module 4 of the CDC monitor).
 
-Three message kinds, one email per run:
+Message kinds, one email per run:
   * alert          — new/changed items, subject like "[CDC] 2 new: Acme, Globex"
   * first-run      — "monitoring started, N existing items"
+  * digest         — every currently-listed company with full details, in one
+                     mail (on-demand snapshot of the whole listing, not a diff)
   * failure alert  — the monitor itself broke (login/fetch/parse), so the
                      system never fails silently.
 
@@ -208,9 +210,23 @@ def _linkify(escaped_text):
     )
 
 
+# Badge colour per status. NEW/UPDATED are the alert statuses; APPLIED/OPEN
+# are the digest statuses (see _digest_status). Unknown falls back to orange.
+_BADGE_COLORS = {
+    "NEW": "#16a34a",
+    "UPDATED": "#ea580c",
+    "APPLIED": "#16a34a",
+    "OPEN": "#2563eb",
+}
+
+
+def _badge_color(status):
+    return _BADGE_COLORS.get(status, "#ea580c")
+
+
 def _card_html(record, status):
     accent = _COMPANY_ACCENT if record.get("source") == "company" else _NOTICE_ACCENT
-    badge_bg = "#16a34a" if status == "NEW" else "#ea580c"
+    badge_bg = _badge_color(status)
 
     meta_rows = []
     for label, key in _META_FIELDS:
@@ -278,6 +294,22 @@ def _section_html(title, accent, items):
     ).format(accent=accent, title=_esc(title), cards=cards)
 
 
+def _wrap_html(title, summary, sections):
+    """Wrap rendered card sections in the shared email chrome."""
+    return (
+        '<div style="margin:0;padding:24px 12px;background:#f1f5f9">'
+        '<div style="max-width:640px;margin:0 auto;font-family:-apple-system,'
+        "BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif\">"
+        '<div style="font-size:20px;font-weight:800;color:#0f172a">{title}</div>'
+        '<div style="font-size:14px;color:#64748b;margin-top:2px">{summary}</div>'
+        "{sections}"
+        '<div style="margin-top:24px;font-size:12px;color:#94a3b8;'
+        'border-top:1px solid #e2e8f0;padding-top:12px">CDC monitor · '
+        "IIT Kharagpur</div>"
+        "</div></div>"
+    ).format(title=_esc(title), summary=_esc(summary or "update"), sections=sections)
+
+
 def format_alert_html(new, changed):
     """Full HTML alternative for the alert email."""
     grouped = _grouped(new, changed)
@@ -296,18 +328,33 @@ def format_alert_html(new, changed):
     if notices:
         sections += _section_html("Notices", _NOTICE_ACCENT, notices)
 
-    return (
-        '<div style="margin:0;padding:24px 12px;background:#f1f5f9">'
-        '<div style="max-width:640px;margin:0 auto;font-family:-apple-system,'
-        "BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif\">"
-        '<div style="font-size:20px;font-weight:800;color:#0f172a">CDC Update</div>'
-        '<div style="font-size:14px;color:#64748b;margin-top:2px">{summary}</div>'
-        "{sections}"
-        '<div style="margin-top:24px;font-size:12px;color:#94a3b8;'
-        'border-top:1px solid #e2e8f0;padding-top:12px">CDC monitor · '
-        "IIT Kharagpur</div>"
-        "</div></div>"
-    ).format(summary=_esc(" · ".join(summary) or "update"), sections=sections)
+    return _wrap_html("CDC Update", " · ".join(summary), sections)
+
+
+# --- Digest: all companies, full details, one mail ---------------------------
+
+def _digest_status(record):
+    """Badge for a company in the digest: APPLIED if you've applied, else OPEN."""
+    applied = (record.get("applied") or "").strip().upper()
+    return "OPEN" if applied in ("", "N", "NO") else "APPLIED"
+
+
+def format_digest(records):
+    """Build (subject, plain-text body) listing every company with full detail."""
+    subject = f"[CDC] Company digest ({len(records)} companies)"
+    lines = ["ALL COMPANIES", "=" * len("ALL COMPANIES"), ""]
+    for record in records:
+        lines += _item_lines(record, _digest_status(record))
+    lines.append("— CDC monitor")
+    return subject, "\n".join(lines)
+
+
+def format_digest_html(records):
+    """Full HTML alternative for the digest email."""
+    items = [(r, _digest_status(r)) for r in records]
+    sections = _section_html("All Companies", _COMPANY_ACCENT, items) if items else ""
+    summary = f"{len(records)} companies currently listed"
+    return _wrap_html("CDC Company Digest", summary, sections)
 
 
 def format_first_run(total):
@@ -362,6 +409,12 @@ def send(subject, body, dry_run=False, html=None):
 def send_alert(result, dry_run=False):
     subject, body = format_alert(result.new, result.changed)
     html = format_alert_html(result.new, result.changed)
+    send(subject, body, dry_run=dry_run, html=html)
+
+
+def send_digest(records, dry_run=False):
+    subject, body = format_digest(records)
+    html = format_digest_html(records)
     send(subject, body, dry_run=dry_run, html=html)
 
 

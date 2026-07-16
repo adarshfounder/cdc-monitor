@@ -6,9 +6,12 @@ from notify import (
     ConfigError,
     _clean_detail,
     _config,
+    _digest_status,
     _grouped,
     format_alert,
     format_alert_html,
+    format_digest,
+    format_digest_html,
     format_failure,
     format_first_run,
 )
@@ -151,6 +154,35 @@ def test_alert_renders_detail_block():
 def test_alert_no_detail_block_when_absent():
     _, body = format_alert([record("a", "Acme")], [])
     assert "Details:" not in body
+
+
+def test_digest_lists_every_company_with_details():
+    recs = [
+        record("a", "Acme", detail="CTC: 18 LPA"),
+        record("b", "Globex", applied="Y"),
+    ]
+    subject, body = format_digest(recs)
+    assert subject == "[CDC] Company digest (2 companies)"
+    assert "ALL COMPANIES" in body
+    # both companies present, full fields and detail block rendered
+    assert "Acme" in body and "Globex" in body
+    assert "CTC: 18 LPA" in body
+    assert "Deadline: 2025-07-03 23:59" in body
+
+
+def test_digest_status_reflects_applied():
+    assert _digest_status(record("a", "Acme", applied="N")) == "OPEN"
+    assert _digest_status(record("a", "Acme", applied="")) == "OPEN"
+    assert _digest_status(record("a", "Acme", applied=None)) == "OPEN"
+    assert _digest_status(record("a", "Acme", applied="Y")) == "APPLIED"
+
+
+def test_digest_html_renders_and_escapes():
+    html = format_digest_html([record("x", "Evil <script>", applied="Y")])
+    assert "All Companies" in html
+    assert ">APPLIED<" in html
+    assert "<script>" not in html
+    assert "&lt;script&gt;" in html
 
 
 def test_first_run_and_failure_formats():

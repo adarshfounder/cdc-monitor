@@ -72,6 +72,50 @@ def test_live_enriches_only_alerted(monkeypatch):
     assert enriched == [(session, new)]
 
 
+def test_company_digest_emails_all_companies(monkeypatch):
+    # Only company records are digested; notices are dropped, snapshot untouched.
+    records = [
+        {"id": "c1", "source": "company", "company": "Acme"},
+        {"id": "c2", "source": "company", "company": "Globex"},
+        {"id": "n1", "source": "notice", "company": "Notice Co"},
+    ]
+    monkeypatch.setattr(main, "gather_records", lambda fixtures: (records, None, None))
+    sent = []
+    monkeypatch.setattr(main.notify, "send_digest",
+                        lambda recs, dry_run=False: sent.append(recs))
+
+    assert main.run_company_digest(fixtures=["ignored"]) == 0
+    assert [r["id"] for r in sent[0]] == ["c1", "c2"]
+
+
+def test_company_digest_enriches_all_when_live(monkeypatch):
+    session = object()
+    companies = [{"id": "c1", "source": "company", "link": "http://x/jd"}]
+    monkeypatch.setattr(main, "gather_records",
+                        lambda fixtures: (companies, session, {"H": "1"}))
+    monkeypatch.setattr(main.notify, "send_digest", lambda *a, **k: None)
+    monkeypatch.setattr("erp_session.logout", lambda *a, **k: None)
+
+    enriched = []
+    import fetch
+    monkeypatch.setattr(fetch, "enrich_records",
+                        lambda s, h, recs: enriched.append((s, recs)))
+
+    assert main.run_company_digest(fixtures=None) == 0
+    assert enriched == [(session, companies)]
+
+
+def test_company_digest_no_companies_is_failure(monkeypatch):
+    monkeypatch.setattr(main, "gather_records",
+                        lambda fixtures: ([{"id": "n", "source": "notice"}], None, None))
+    sent = []
+    monkeypatch.setattr(main.notify, "send_failure",
+                        lambda stage, err, dry_run=False: sent.append(stage))
+
+    assert main.run_company_digest(fixtures=["ignored"], dry_run=True) == 1
+    assert sent == ["login/fetch"]
+
+
 def test_failure_writes_notified_marker(tmp_path, monkeypatch):
     marker = tmp_path / ".failure_notified"
     monkeypatch.setattr(main, "FAILURE_MARKER", str(marker))

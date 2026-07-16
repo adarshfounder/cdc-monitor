@@ -106,6 +106,11 @@ Troubleshooting.
 
 Optional: `python notify.py --test` sends a real test email to `ALERT_TO`.
 
+On-demand company digest: `python main.py --company-digest` logs in, fetches
+every currently-listed company with its full detail page, and emails them all
+in a single mail (no diff, snapshot untouched). Also available from the Actions
+tab — tick **send_company_digest** on a manual **Run workflow**.
+
 ### 5. GitHub deployment
 
 1. Push this repo to GitHub as a **private** repository.
