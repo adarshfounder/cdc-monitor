@@ -37,7 +37,7 @@
       "applied": "",
       "company": "Zanskar Research LLP",
       "date": "2026-07-13 21:34",
-      "deadline": "2026-07-15 16:00",
+      "deadline": "2026-07-16 18:00",
       "id": "company_1_19_2026-2027",
       "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/TPJNFView.jsp?jnf_id=1&com_id=19&yop=2026-2027&user_type=SU&rollno=ROLLNO_REDACTED",
       "source": "company",
@@ -900,6 +900,28 @@
       "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=142",
       "source": "notice",
       "subject": "Urgent",
+      "type": "INTERNSHIP"
+    },
+    "notice_143_2026-2027": {
+      "applied": null,
+      "company": "OPTIVER",
+      "date": "16-07-2026 12:41",
+      "deadline": null,
+      "id": "notice_143_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=143",
+      "source": "notice",
+      "subject": "Shortlist",
+      "type": "INTERNSHIP"
+    },
+    "notice_144_2026-2027": {
+      "applied": null,
+      "company": "Zanskar Research",
+      "date": "16-07-2026 12:53",
+      "deadline": null,
+      "id": "notice_144_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=144",
+      "source": "notice",
+      "subject": "Date extension",
       "type": "INTERNSHIP"
     },
     "notice_14_2026-2027": {
@@ -1937,6 +1959,6 @@
       "type": "INTERNSHIP"
     }
   },
-  "updated_at": "2026-07-16T07:04:27+00:00",
+  "updated_at": "2026-07-16T09:25:17+00:00",
   "version": 1
 }
