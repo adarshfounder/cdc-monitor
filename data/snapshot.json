@@ -1265,6 +1265,17 @@
       "subject": "Shortlist",
       "type": "INTERNSHIP"
     },
+    "notice_168_2026-2027": {
+      "applied": null,
+      "company": "OPTIVER",
+      "date": "18-07-2026 04:42",
+      "deadline": null,
+      "id": "notice_168_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=168",
+      "source": "notice",
+      "subject": "Shortlist",
+      "type": "INTERNSHIP"
+    },
     "notice_16_2026-2027": {
       "applied": null,
       "company": "Nomura",
@@ -2278,6 +2289,6 @@
       "type": "INTERNSHIP"
     }
   },
-  "updated_at": "2026-07-17T22:57:10+00:00",
+  "updated_at": "2026-07-17T23:56:50+00:00",
   "version": 1
 }
