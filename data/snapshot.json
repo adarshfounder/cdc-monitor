@@ -143,6 +143,17 @@
       "subject": "",
       "type": "COMPANY"
     },
+    "company_1_36_2026-2027": {
+      "applied": "",
+      "company": "Neo Wealth and Asset Management",
+      "date": "2026-07-17 15:54",
+      "deadline": "2026-07-18 23:59",
+      "id": "company_1_36_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/TPJNFView.jsp?jnf_id=1&com_id=36&yop=2026-2027&user_type=SU&rollno=ROLLNO_REDACTED",
+      "source": "company",
+      "subject": "",
+      "type": "COMPANY"
+    },
     "company_1_41_2026-2027": {
       "applied": "Y",
       "company": "Google",
@@ -264,6 +275,17 @@
       "subject": "",
       "type": "COMPANY"
     },
+    "company_1_76_2026-2027": {
+      "applied": "",
+      "company": "KLA",
+      "date": "2026-07-17 16:01",
+      "deadline": "2026-07-18 23:59",
+      "id": "company_1_76_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/TPJNFView.jsp?jnf_id=1&com_id=76&yop=2026-2027&user_type=SU&rollno=ROLLNO_REDACTED",
+      "source": "company",
+      "subject": "",
+      "type": "COMPANY"
+    },
     "company_1_77_2026-2027": {
       "applied": "Y",
       "company": "PLIVO SERVICES INDIA PRIVATE LIMITED",
@@ -315,6 +337,17 @@
       "deadline": "2026-07-17 22:00",
       "id": "company_2_29_2026-2027",
       "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/TPJNFView.jsp?jnf_id=2&com_id=29&yop=2026-2027&user_type=SU&rollno=ROLLNO_REDACTED",
+      "source": "company",
+      "subject": "",
+      "type": "COMPANY"
+    },
+    "company_2_36_2026-2027": {
+      "applied": "",
+      "company": "Neo Wealth and Asset Management",
+      "date": "2026-07-17 15:56",
+      "deadline": "2026-07-18 23:59",
+      "id": "company_2_36_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/TPJNFView.jsp?jnf_id=2&com_id=36&yop=2026-2027&user_type=SU&rollno=ROLLNO_REDACTED",
       "source": "company",
       "subject": "",
       "type": "COMPANY"
@@ -1122,6 +1155,28 @@
       "subject": "Shortlist",
       "type": "INTERNSHIP"
     },
+    "notice_158_2026-2027": {
+      "applied": null,
+      "company": "NEO WEALTH AND ASSET MANAGEMENT",
+      "date": "17-07-2026 16:01",
+      "deadline": null,
+      "id": "notice_158_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=158",
+      "source": "notice",
+      "subject": "CV Submission",
+      "type": "INTERNSHIP"
+    },
+    "notice_159_2026-2027": {
+      "applied": null,
+      "company": "KLA",
+      "date": "17-07-2026 16:02",
+      "deadline": null,
+      "id": "notice_159_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=159",
+      "source": "notice",
+      "subject": "CV Submission",
+      "type": "INTERNSHIP"
+    },
     "notice_15_2026-2027": {
       "applied": null,
       "company": "BOSTON CONSULTING GROUP (BCG)",
@@ -1131,6 +1186,17 @@
       "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=15",
       "source": "notice",
       "subject": "CV Submission",
+      "type": "INTERNSHIP"
+    },
+    "notice_160_2026-2027": {
+      "applied": null,
+      "company": "Pluswealth Management",
+      "date": "17-07-2026 16:04",
+      "deadline": null,
+      "id": "notice_160_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=160",
+      "source": "notice",
+      "subject": "Shortlist",
       "type": "INTERNSHIP"
     },
     "notice_16_2026-2027": {
@@ -2146,6 +2212,6 @@
       "type": "INTERNSHIP"
     }
   },
-  "updated_at": "2026-07-17T08:57:11+00:00",
+  "updated_at": "2026-07-17T10:52:17+00:00",
   "version": 1
 }
