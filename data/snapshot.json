@@ -1243,6 +1243,28 @@
       "subject": "Shortlist",
       "type": "INTERNSHIP"
     },
+    "notice_165_2026-2027": {
+      "applied": null,
+      "company": "Optiver",
+      "date": "18-07-2026 02:52",
+      "deadline": null,
+      "id": "notice_165_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=165",
+      "source": "notice",
+      "subject": "Urgent",
+      "type": "INTERNSHIP"
+    },
+    "notice_166_2026-2027": {
+      "applied": null,
+      "company": "Optiver",
+      "date": "18-07-2026 03:53",
+      "deadline": null,
+      "id": "notice_166_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=166",
+      "source": "notice",
+      "subject": "Shortlist",
+      "type": "INTERNSHIP"
+    },
     "notice_16_2026-2027": {
       "applied": null,
       "company": "Nomura",
@@ -2256,6 +2278,6 @@
       "type": "INTERNSHIP"
     }
   },
-  "updated_at": "2026-07-17T20:57:08+00:00",
+  "updated_at": "2026-07-17T22:57:10+00:00",
   "version": 1
 }
