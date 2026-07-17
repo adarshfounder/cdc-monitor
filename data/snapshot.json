@@ -99,6 +99,17 @@
       "subject": "",
       "type": "COMPANY"
     },
+    "company_1_29_2026-2027": {
+      "applied": "",
+      "company": "NK Securities Research",
+      "date": "2026-07-17 09:53",
+      "deadline": "2026-07-17 22:00",
+      "id": "company_1_29_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/TPJNFView.jsp?jnf_id=1&com_id=29&yop=2026-2027&user_type=SU&rollno=ROLLNO_REDACTED",
+      "source": "company",
+      "subject": "",
+      "type": "COMPANY"
+    },
     "company_1_32_2026-2027": {
       "applied": "",
       "company": "LEK Consulting",
@@ -286,6 +297,17 @@
       "subject": "",
       "type": "COMPANY"
     },
+    "company_2_29_2026-2027": {
+      "applied": "",
+      "company": "NK Securities Research",
+      "date": "2026-07-17 09:53",
+      "deadline": "2026-07-17 22:00",
+      "id": "company_2_29_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/TPJNFView.jsp?jnf_id=2&com_id=29&yop=2026-2027&user_type=SU&rollno=ROLLNO_REDACTED",
+      "source": "company",
+      "subject": "",
+      "type": "COMPANY"
+    },
     "company_2_46_2026-2027": {
       "applied": "",
       "company": "Pluswealth Capital Management LLP",
@@ -348,6 +370,17 @@
       "deadline": "2026-07-16 16:00",
       "id": "company_3_20_2026-2027",
       "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/TPJNFView.jsp?jnf_id=3&com_id=20&yop=2026-2027&user_type=SU&rollno=ROLLNO_REDACTED",
+      "source": "company",
+      "subject": "",
+      "type": "COMPANY"
+    },
+    "company_3_29_2026-2027": {
+      "applied": "",
+      "company": "NK Securities Research",
+      "date": "2026-07-17 09:52",
+      "deadline": "2026-07-17 22:00",
+      "id": "company_3_29_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/TPJNFView.jsp?jnf_id=3&com_id=29&yop=2026-2027&user_type=SU&rollno=ROLLNO_REDACTED",
       "source": "company",
       "subject": "",
       "type": "COMPANY"
@@ -942,6 +975,28 @@
       "deadline": null,
       "id": "notice_146_2026-2027",
       "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=146",
+      "source": "notice",
+      "subject": "PPT/Workshop/Seminars etc",
+      "type": "INTERNSHIP"
+    },
+    "notice_147_2026-2027": {
+      "applied": null,
+      "company": "NK Securities Research",
+      "date": "17-07-2026 09:54",
+      "deadline": null,
+      "id": "notice_147_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=147",
+      "source": "notice",
+      "subject": "CV Submission",
+      "type": "INTERNSHIP"
+    },
+    "notice_148_2026-2027": {
+      "applied": null,
+      "company": "ATLASSIAN",
+      "date": "17-07-2026 09:55",
+      "deadline": null,
+      "id": "notice_148_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=148",
       "source": "notice",
       "subject": "PPT/Workshop/Seminars etc",
       "type": "INTERNSHIP"
@@ -1981,6 +2036,6 @@
       "type": "INTERNSHIP"
     }
   },
-  "updated_at": "2026-07-17T01:09:32+00:00",
+  "updated_at": "2026-07-17T04:25:29+00:00",
   "version": 1
 }
