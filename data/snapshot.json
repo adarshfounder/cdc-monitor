@@ -1089,6 +1089,39 @@
       "subject": "CV Submission",
       "type": "INTERNSHIP"
     },
+    "notice_155_2026-2027": {
+      "applied": null,
+      "company": "Ebullient Securities",
+      "date": "17-07-2026 12:25",
+      "deadline": null,
+      "id": "notice_155_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=155",
+      "source": "notice",
+      "subject": "Urgent",
+      "type": "INTERNSHIP"
+    },
+    "notice_156_2026-2027": {
+      "applied": null,
+      "company": "Pluswealth Management",
+      "date": "17-07-2026 12:25",
+      "deadline": null,
+      "id": "notice_156_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=156",
+      "source": "notice",
+      "subject": "Urgent",
+      "type": "INTERNSHIP"
+    },
+    "notice_157_2026-2027": {
+      "applied": null,
+      "company": "QUANTBOX RESEARCH",
+      "date": "17-07-2026 12:55",
+      "deadline": null,
+      "id": "notice_157_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=157",
+      "source": "notice",
+      "subject": "Shortlist",
+      "type": "INTERNSHIP"
+    },
     "notice_15_2026-2027": {
       "applied": null,
       "company": "BOSTON CONSULTING GROUP (BCG)",
@@ -2113,6 +2146,6 @@
       "type": "INTERNSHIP"
     }
   },
-  "updated_at": "2026-07-17T06:38:54+00:00",
+  "updated_at": "2026-07-17T08:57:11+00:00",
   "version": 1
 }
