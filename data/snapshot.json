@@ -1232,6 +1232,17 @@
       "subject": "Urgent",
       "type": "INTERNSHIP"
     },
+    "notice_164_2026-2027": {
+      "applied": null,
+      "company": "Pluswealth Management",
+      "date": "17-07-2026 21:34",
+      "deadline": null,
+      "id": "notice_164_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=164",
+      "source": "notice",
+      "subject": "Shortlist",
+      "type": "INTERNSHIP"
+    },
     "notice_16_2026-2027": {
       "applied": null,
       "company": "Nomura",
@@ -2245,6 +2256,6 @@
       "type": "INTERNSHIP"
     }
   },
-  "updated_at": "2026-07-17T15:36:35+00:00",
+  "updated_at": "2026-07-17T16:45:01+00:00",
   "version": 1
 }
