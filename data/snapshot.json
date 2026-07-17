@@ -220,11 +220,22 @@
       "subject": "",
       "type": "COMPANY"
     },
+    "company_1_58_2026-2027": {
+      "applied": "",
+      "company": "Uber India Pvt Ltd",
+      "date": "2026-07-17 11:13",
+      "deadline": "2026-07-17 23:59",
+      "id": "company_1_58_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/TPJNFView.jsp?jnf_id=1&com_id=58&yop=2026-2027&user_type=SU&rollno=ROLLNO_REDACTED",
+      "source": "company",
+      "subject": "",
+      "type": "COMPANY"
+    },
     "company_1_66_2026-2027": {
       "applied": "Y",
       "company": "Flipkart",
       "date": "2026-07-15 18:37",
-      "deadline": "2026-07-17 11:59",
+      "deadline": "2026-07-17 23:59",
       "id": "company_1_66_2026-2027",
       "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/TPJNFView.jsp?jnf_id=1&com_id=66&yop=2026-2027&user_type=SU&rollno=ROLLNO_REDACTED",
       "source": "company",
@@ -246,7 +257,7 @@
       "applied": "Y",
       "company": "Flipkart",
       "date": "2026-07-15 18:38",
-      "deadline": "2026-07-17 11:59",
+      "deadline": "2026-07-17 23:59",
       "id": "company_1_72_2026-2027",
       "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/TPJNFView.jsp?jnf_id=1&com_id=72&yop=2026-2027&user_type=SU&rollno=ROLLNO_REDACTED",
       "source": "company",
@@ -268,7 +279,7 @@
       "applied": "",
       "company": "Graviton Research Capital LLP",
       "date": "2026-07-16 10:48",
-      "deadline": "2026-07-17 11:59",
+      "deadline": "2026-07-17 23:59",
       "id": "company_1_83_2026-2027",
       "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/TPJNFView.jsp?jnf_id=1&com_id=83&yop=2026-2027&user_type=SU&rollno=ROLLNO_REDACTED",
       "source": "company",
@@ -298,7 +309,7 @@
       "type": "COMPANY"
     },
     "company_2_29_2026-2027": {
-      "applied": "",
+      "applied": "Y",
       "company": "NK Securities Research",
       "date": "2026-07-17 09:53",
       "deadline": "2026-07-17 22:00",
@@ -356,7 +367,7 @@
       "applied": "",
       "company": "Graviton Research Capital LLP",
       "date": "2026-07-15 11:11",
-      "deadline": "2026-07-17 11:59",
+      "deadline": "2026-07-17 23:59",
       "id": "company_2_83_2026-2027",
       "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/TPJNFView.jsp?jnf_id=2&com_id=83&yop=2026-2027&user_type=SU&rollno=ROLLNO_REDACTED",
       "source": "company",
@@ -1001,6 +1012,17 @@
       "subject": "PPT/Workshop/Seminars etc",
       "type": "INTERNSHIP"
     },
+    "notice_149_2026-2027": {
+      "applied": null,
+      "company": "MILLENNIUM",
+      "date": "17-07-2026 09:56",
+      "deadline": null,
+      "id": "notice_149_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=149",
+      "source": "notice",
+      "subject": "Shortlist",
+      "type": "INTERNSHIP"
+    },
     "notice_14_2026-2027": {
       "applied": null,
       "company": "BAIN AND COMPANY",
@@ -1008,6 +1030,61 @@
       "deadline": null,
       "id": "notice_14_2026-2027",
       "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=14",
+      "source": "notice",
+      "subject": "CV Submission",
+      "type": "INTERNSHIP"
+    },
+    "notice_150_2026-2027": {
+      "applied": null,
+      "company": "IMC",
+      "date": "17-07-2026 09:57",
+      "deadline": null,
+      "id": "notice_150_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=150",
+      "source": "notice",
+      "subject": "Urgent",
+      "type": "INTERNSHIP"
+    },
+    "notice_151_2026-2027": {
+      "applied": null,
+      "company": "CDC Internship schedule for 17th July",
+      "date": "17-07-2026 10:32",
+      "deadline": null,
+      "id": "notice_151_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=151",
+      "source": "notice",
+      "subject": "Schedule",
+      "type": "INTERNSHIP"
+    },
+    "notice_152_2026-2027": {
+      "applied": null,
+      "company": "Flipkart",
+      "date": "17-07-2026 10:41",
+      "deadline": null,
+      "id": "notice_152_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=152",
+      "source": "notice",
+      "subject": "Date extension",
+      "type": "INTERNSHIP"
+    },
+    "notice_153_2026-2027": {
+      "applied": null,
+      "company": "Graviton Research Capital LLP",
+      "date": "17-07-2026 10:41",
+      "deadline": null,
+      "id": "notice_153_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=153",
+      "source": "notice",
+      "subject": "Date extension",
+      "type": "INTERNSHIP"
+    },
+    "notice_154_2026-2027": {
+      "applied": null,
+      "company": "Uber India Pvt Ltd",
+      "date": "17-07-2026 11:16",
+      "deadline": null,
+      "id": "notice_154_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=154",
       "source": "notice",
       "subject": "CV Submission",
       "type": "INTERNSHIP"
@@ -2036,6 +2113,6 @@
       "type": "INTERNSHIP"
     }
   },
-  "updated_at": "2026-07-17T04:25:29+00:00",
+  "updated_at": "2026-07-17T06:38:54+00:00",
   "version": 1
 }
