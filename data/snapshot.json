@@ -100,7 +100,7 @@
       "type": "COMPANY"
     },
     "company_1_29_2026-2027": {
-      "applied": "",
+      "applied": "Y",
       "company": "NK Securities Research",
       "date": "2026-07-17 09:53",
       "deadline": "2026-07-17 22:00",
@@ -276,7 +276,7 @@
       "type": "COMPANY"
     },
     "company_1_76_2026-2027": {
-      "applied": "",
+      "applied": "Y",
       "company": "KLA",
       "date": "2026-07-17 16:01",
       "deadline": "2026-07-18 23:59",
@@ -425,6 +425,17 @@
       "deadline": "2026-07-17 22:00",
       "id": "company_3_29_2026-2027",
       "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/TPJNFView.jsp?jnf_id=3&com_id=29&yop=2026-2027&user_type=SU&rollno=ROLLNO_REDACTED",
+      "source": "company",
+      "subject": "",
+      "type": "COMPANY"
+    },
+    "company_3_36_2026-2027": {
+      "applied": "",
+      "company": "Neo Wealth and Asset Management",
+      "date": "2026-07-17 19:20",
+      "deadline": "2026-07-18 23:59",
+      "id": "company_3_36_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/TPJNFView.jsp?jnf_id=3&com_id=36&yop=2026-2027&user_type=SU&rollno=ROLLNO_REDACTED",
       "source": "company",
       "subject": "",
       "type": "COMPANY"
@@ -1197,6 +1208,28 @@
       "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=160",
       "source": "notice",
       "subject": "Shortlist",
+      "type": "INTERNSHIP"
+    },
+    "notice_161_2026-2027": {
+      "applied": null,
+      "company": "NK Securities Research",
+      "date": "17-07-2026 19:16",
+      "deadline": null,
+      "id": "notice_161_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=161",
+      "source": "notice",
+      "subject": "Urgent",
+      "type": "INTERNSHIP"
+    },
+    "notice_162_2026-2027": {
+      "applied": null,
+      "company": "GOOGLE",
+      "date": "17-07-2026 19:18",
+      "deadline": null,
+      "id": "notice_162_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=162",
+      "source": "notice",
+      "subject": "Urgent",
       "type": "INTERNSHIP"
     },
     "notice_16_2026-2027": {
@@ -2212,6 +2245,6 @@
       "type": "INTERNSHIP"
     }
   },
-  "updated_at": "2026-07-17T12:10:25+00:00",
+  "updated_at": "2026-07-17T14:03:58+00:00",
   "version": 1
 }
