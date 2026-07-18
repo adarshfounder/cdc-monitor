@@ -1232,6 +1232,17 @@
       "subject": "Urgent",
       "type": "INTERNSHIP"
     },
+    "notice_163_2026-2027": {
+      "applied": null,
+      "company": "Pluswealth Management",
+      "date": "17-07-2026 20:37",
+      "deadline": null,
+      "id": "notice_163_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=163",
+      "source": "notice",
+      "subject": "Shortlist",
+      "type": "INTERNSHIP"
+    },
     "notice_164_2026-2027": {
       "applied": null,
       "company": "Pluswealth Management",
@@ -1382,6 +1393,17 @@
       "deadline": null,
       "id": "notice_178_2026-2027",
       "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=178",
+      "source": "notice",
+      "subject": "Urgent",
+      "type": "INTERNSHIP"
+    },
+    "notice_179_2026-2027": {
+      "applied": null,
+      "company": "D.E. SHAW INDIA",
+      "date": "18-07-2026 19:48",
+      "deadline": null,
+      "id": "notice_179_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=179",
       "source": "notice",
       "subject": "Urgent",
       "type": "INTERNSHIP"
@@ -2388,6 +2410,6 @@
       "type": "INTERNSHIP"
     }
   },
-  "updated_at": "2026-07-18T14:06:55+00:00",
+  "updated_at": "2026-07-18T15:12:14+00:00",
   "version": 1
 }
