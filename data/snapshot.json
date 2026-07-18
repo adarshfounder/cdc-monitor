@@ -1309,6 +1309,39 @@
       "subject": "Schedule",
       "type": "INTERNSHIP"
     },
+    "notice_172_2026-2027": {
+      "applied": null,
+      "company": "TREXQUANT",
+      "date": "18-07-2026 14:09",
+      "deadline": null,
+      "id": "notice_172_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=172",
+      "source": "notice",
+      "subject": "Shortlist",
+      "type": "INTERNSHIP"
+    },
+    "notice_173_2026-2027": {
+      "applied": null,
+      "company": "Optiver",
+      "date": "18-07-2026 14:12",
+      "deadline": null,
+      "id": "notice_173_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=173",
+      "source": "notice",
+      "subject": "Urgent",
+      "type": "INTERNSHIP"
+    },
+    "notice_174_2026-2027": {
+      "applied": null,
+      "company": "Uber India Pvt Ltd",
+      "date": "18-07-2026 14:16",
+      "deadline": null,
+      "id": "notice_174_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=174",
+      "source": "notice",
+      "subject": "Date extension",
+      "type": "INTERNSHIP"
+    },
     "notice_17_2026-2027": {
       "applied": null,
       "company": "BAIN AND COMPANY",
@@ -2311,6 +2344,6 @@
       "type": "INTERNSHIP"
     }
   },
-  "updated_at": "2026-07-18T07:12:31+00:00",
+  "updated_at": "2026-07-18T09:01:58+00:00",
   "version": 1
 }
