@@ -1287,6 +1287,28 @@
       "subject": "PPT/Workshop/Seminars etc",
       "type": "INTERNSHIP"
     },
+    "notice_170_2026-2027": {
+      "applied": null,
+      "company": "Boston Consulting Group (BCG)",
+      "date": "18-07-2026 09:09",
+      "deadline": null,
+      "id": "notice_170_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=170",
+      "source": "notice",
+      "subject": "Shortlist",
+      "type": "INTERNSHIP"
+    },
+    "notice_171_2026-2027": {
+      "applied": null,
+      "company": "CDC Internship schedule for 18th July",
+      "date": "18-07-2026 09:28",
+      "deadline": null,
+      "id": "notice_171_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=171",
+      "source": "notice",
+      "subject": "Schedule",
+      "type": "INTERNSHIP"
+    },
     "notice_17_2026-2027": {
       "applied": null,
       "company": "BAIN AND COMPANY",
@@ -2289,6 +2311,6 @@
       "type": "INTERNSHIP"
     }
   },
-  "updated_at": "2026-07-18T02:50:01+00:00",
+  "updated_at": "2026-07-18T07:12:31+00:00",
   "version": 1
 }
