@@ -1342,6 +1342,28 @@
       "subject": "Date extension",
       "type": "INTERNSHIP"
     },
+    "notice_175_2026-2027": {
+      "applied": null,
+      "company": "Millennium",
+      "date": "18-07-2026 15:17",
+      "deadline": null,
+      "id": "notice_175_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=175",
+      "source": "notice",
+      "subject": "PPT/Workshop/Seminars etc",
+      "type": "INTERNSHIP"
+    },
+    "notice_176_2026-2027": {
+      "applied": null,
+      "company": "N K Securities",
+      "date": "18-07-2026 15:40",
+      "deadline": null,
+      "id": "notice_176_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=176",
+      "source": "notice",
+      "subject": "Urgent",
+      "type": "INTERNSHIP"
+    },
     "notice_17_2026-2027": {
       "applied": null,
       "company": "BAIN AND COMPANY",
@@ -2344,6 +2366,6 @@
       "type": "INTERNSHIP"
     }
   },
-  "updated_at": "2026-07-18T09:01:58+00:00",
+  "updated_at": "2026-07-18T10:38:00+00:00",
   "version": 1
 }
