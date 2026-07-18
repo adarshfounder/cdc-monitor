@@ -235,7 +235,7 @@
       "applied": "",
       "company": "Uber India Pvt Ltd",
       "date": "2026-07-17 11:13",
-      "deadline": "2026-07-17 23:59",
+      "deadline": "2026-07-18 23:59",
       "id": "company_1_58_2026-2027",
       "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/TPJNFView.jsp?jnf_id=1&com_id=58&yop=2026-2027&user_type=SU&rollno=ROLLNO_REDACTED",
       "source": "company",
@@ -1364,6 +1364,28 @@
       "subject": "Urgent",
       "type": "INTERNSHIP"
     },
+    "notice_177_2026-2027": {
+      "applied": null,
+      "company": "Optiver",
+      "date": "18-07-2026 18:04",
+      "deadline": null,
+      "id": "notice_177_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=177",
+      "source": "notice",
+      "subject": "Shortlist",
+      "type": "INTERNSHIP"
+    },
+    "notice_178_2026-2027": {
+      "applied": null,
+      "company": "D.E. SHAW INDIA",
+      "date": "18-07-2026 18:07",
+      "deadline": null,
+      "id": "notice_178_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=178",
+      "source": "notice",
+      "subject": "Urgent",
+      "type": "INTERNSHIP"
+    },
     "notice_17_2026-2027": {
       "applied": null,
       "company": "BAIN AND COMPANY",
@@ -2366,6 +2388,6 @@
       "type": "INTERNSHIP"
     }
   },
-  "updated_at": "2026-07-18T11:36:32+00:00",
+  "updated_at": "2026-07-18T14:06:55+00:00",
   "version": 1
 }
