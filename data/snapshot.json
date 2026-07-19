@@ -242,6 +242,17 @@
       "subject": "",
       "type": "COMPANY"
     },
+    "company_1_65_2026-2027": {
+      "applied": "",
+      "company": "Corridor Technologies",
+      "date": "2026-07-19 09:30",
+      "deadline": "2026-07-20 09:00",
+      "id": "company_1_65_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/TPJNFView.jsp?jnf_id=1&com_id=65&yop=2026-2027&user_type=SU&rollno=ROLLNO_REDACTED",
+      "source": "company",
+      "subject": "",
+      "type": "COMPANY"
+    },
     "company_1_66_2026-2027": {
       "applied": "Y",
       "company": "Flipkart",
@@ -304,6 +315,28 @@
       "deadline": "2026-07-17 23:59",
       "id": "company_1_83_2026-2027",
       "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/TPJNFView.jsp?jnf_id=1&com_id=83&yop=2026-2027&user_type=SU&rollno=ROLLNO_REDACTED",
+      "source": "company",
+      "subject": "",
+      "type": "COMPANY"
+    },
+    "company_1_86_2026-2027": {
+      "applied": "",
+      "company": "Morgan Stanley",
+      "date": "2026-07-19 09:30",
+      "deadline": "2026-07-20 09:00",
+      "id": "company_1_86_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/TPJNFView.jsp?jnf_id=1&com_id=86&yop=2026-2027&user_type=SU&rollno=ROLLNO_REDACTED",
+      "source": "company",
+      "subject": "",
+      "type": "COMPANY"
+    },
+    "company_1_87_2026-2027": {
+      "applied": "",
+      "company": "Goldman Sachs",
+      "date": "2026-07-19 09:30",
+      "deadline": "2026-07-20 09:00",
+      "id": "company_1_87_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/TPJNFView.jsp?jnf_id=1&com_id=87&yop=2026-2027&user_type=SU&rollno=ROLLNO_REDACTED",
       "source": "company",
       "subject": "",
       "type": "COMPANY"
@@ -403,6 +436,28 @@
       "deadline": "2026-07-17 23:59",
       "id": "company_2_83_2026-2027",
       "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/TPJNFView.jsp?jnf_id=2&com_id=83&yop=2026-2027&user_type=SU&rollno=ROLLNO_REDACTED",
+      "source": "company",
+      "subject": "",
+      "type": "COMPANY"
+    },
+    "company_2_86_2026-2027": {
+      "applied": "",
+      "company": "Morgan Stanley",
+      "date": "2026-07-19 09:30",
+      "deadline": "2026-07-20 09:00",
+      "id": "company_2_86_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/TPJNFView.jsp?jnf_id=2&com_id=86&yop=2026-2027&user_type=SU&rollno=ROLLNO_REDACTED",
+      "source": "company",
+      "subject": "",
+      "type": "COMPANY"
+    },
+    "company_2_87_2026-2027": {
+      "applied": "",
+      "company": "Goldman Sachs",
+      "date": "2026-07-19 09:30",
+      "deadline": "2026-07-20 09:00",
+      "id": "company_2_87_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/TPJNFView.jsp?jnf_id=2&com_id=87&yop=2026-2027&user_type=SU&rollno=ROLLNO_REDACTED",
       "source": "company",
       "subject": "",
       "type": "COMPANY"
@@ -1419,6 +1474,39 @@
       "subject": "Urgent",
       "type": "INTERNSHIP"
     },
+    "notice_180_2026-2027": {
+      "applied": null,
+      "company": "GOLDMAN SACHS",
+      "date": "19-07-2026 09:44",
+      "deadline": null,
+      "id": "notice_180_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=180",
+      "source": "notice",
+      "subject": "CV Submission",
+      "type": "INTERNSHIP"
+    },
+    "notice_181_2026-2027": {
+      "applied": null,
+      "company": "MORGAN STANLEY",
+      "date": "19-07-2026 09:45",
+      "deadline": null,
+      "id": "notice_181_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=181",
+      "source": "notice",
+      "subject": "CV Submission",
+      "type": "INTERNSHIP"
+    },
+    "notice_182_2026-2027": {
+      "applied": null,
+      "company": "CORRIDOR TECHNOLOGIES",
+      "date": "19-07-2026 09:46",
+      "deadline": null,
+      "id": "notice_182_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=182",
+      "source": "notice",
+      "subject": "CV Submission",
+      "type": "INTERNSHIP"
+    },
     "notice_18_2026-2027": {
       "applied": null,
       "company": "BOSTON CONSULTING GROUP (BCG)",
@@ -2410,6 +2498,6 @@
       "type": "INTERNSHIP"
     }
   },
-  "updated_at": "2026-07-19T01:03:29+00:00",
+  "updated_at": "2026-07-19T04:32:15+00:00",
   "version": 1
 }
