@@ -320,7 +320,7 @@
       "type": "COMPANY"
     },
     "company_1_86_2026-2027": {
-      "applied": "",
+      "applied": "Y",
       "company": "Morgan Stanley",
       "date": "2026-07-19 09:30",
       "deadline": "2026-07-20 09:00",
@@ -452,7 +452,7 @@
       "type": "COMPANY"
     },
     "company_2_87_2026-2027": {
-      "applied": "",
+      "applied": "Y",
       "company": "Goldman Sachs",
       "date": "2026-07-19 09:30",
       "deadline": "2026-07-20 09:00",
@@ -1507,6 +1507,17 @@
       "subject": "CV Submission",
       "type": "INTERNSHIP"
     },
+    "notice_183_2026-2027": {
+      "applied": null,
+      "company": "MILLENNIUM",
+      "date": "19-07-2026 11:36",
+      "deadline": null,
+      "id": "notice_183_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=183",
+      "source": "notice",
+      "subject": "Urgent",
+      "type": "INTERNSHIP"
+    },
     "notice_18_2026-2027": {
       "applied": null,
       "company": "BOSTON CONSULTING GROUP (BCG)",
@@ -2498,6 +2509,6 @@
       "type": "INTERNSHIP"
     }
   },
-  "updated_at": "2026-07-19T04:32:15+00:00",
+  "updated_at": "2026-07-19T07:12:52+00:00",
   "version": 1
 }
