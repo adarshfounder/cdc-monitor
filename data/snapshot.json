@@ -1551,6 +1551,17 @@
       "subject": "Urgent",
       "type": "INTERNSHIP"
     },
+    "notice_187_2026-2027": {
+      "applied": null,
+      "company": "CDC Internship schedule for 20th July",
+      "date": "20-07-2026 00:15",
+      "deadline": null,
+      "id": "notice_187_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=187",
+      "source": "notice",
+      "subject": "Schedule",
+      "type": "INTERNSHIP"
+    },
     "notice_18_2026-2027": {
       "applied": null,
       "company": "BOSTON CONSULTING GROUP (BCG)",
@@ -2542,6 +2553,6 @@
       "type": "INTERNSHIP"
     }
   },
-  "updated_at": "2026-07-19T18:42:00+00:00",
+  "updated_at": "2026-07-19T19:58:23+00:00",
   "version": 1
 }
