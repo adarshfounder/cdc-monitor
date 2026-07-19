@@ -1540,6 +1540,17 @@
       "subject": "CV Submission",
       "type": "INTERNSHIP"
     },
+    "notice_186_2026-2027": {
+      "applied": null,
+      "company": "TREXQUANT",
+      "date": "19-07-2026 15:42",
+      "deadline": null,
+      "id": "notice_186_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=186",
+      "source": "notice",
+      "subject": "Urgent",
+      "type": "INTERNSHIP"
+    },
     "notice_18_2026-2027": {
       "applied": null,
       "company": "BOSTON CONSULTING GROUP (BCG)",
@@ -2531,6 +2542,6 @@
       "type": "INTERNSHIP"
     }
   },
-  "updated_at": "2026-07-19T09:21:26+00:00",
+  "updated_at": "2026-07-19T10:53:46+00:00",
   "version": 1
 }
