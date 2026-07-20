@@ -246,7 +246,7 @@
       "applied": "",
       "company": "Corridor Technologies",
       "date": "2026-07-19 09:30",
-      "deadline": "2026-07-20 09:00",
+      "deadline": "2026-07-20 23:59",
       "id": "company_1_65_2026-2027",
       "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/TPJNFView.jsp?jnf_id=1&com_id=65&yop=2026-2027&user_type=SU&rollno=ROLLNO_REDACTED",
       "source": "company",
@@ -323,7 +323,7 @@
       "applied": "Y",
       "company": "Morgan Stanley",
       "date": "2026-07-19 09:30",
-      "deadline": "2026-07-20 09:00",
+      "deadline": "2026-07-20 17:00",
       "id": "company_1_86_2026-2027",
       "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/TPJNFView.jsp?jnf_id=1&com_id=86&yop=2026-2027&user_type=SU&rollno=ROLLNO_REDACTED",
       "source": "company",
@@ -444,7 +444,7 @@
       "applied": "",
       "company": "Morgan Stanley",
       "date": "2026-07-19 09:30",
-      "deadline": "2026-07-20 09:00",
+      "deadline": "2026-07-20 17:00",
       "id": "company_2_86_2026-2027",
       "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/TPJNFView.jsp?jnf_id=2&com_id=86&yop=2026-2027&user_type=SU&rollno=ROLLNO_REDACTED",
       "source": "company",
@@ -1573,6 +1573,17 @@
       "subject": "Date extension",
       "type": "INTERNSHIP"
     },
+    "notice_189_2026-2027": {
+      "applied": null,
+      "company": "QiCAP",
+      "date": "20-07-2026 10:10",
+      "deadline": null,
+      "id": "notice_189_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=189",
+      "source": "notice",
+      "subject": "PPT/Workshop/Seminars etc",
+      "type": "INTERNSHIP"
+    },
     "notice_18_2026-2027": {
       "applied": null,
       "company": "BOSTON CONSULTING GROUP (BCG)",
@@ -1582,6 +1593,28 @@
       "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=18",
       "source": "notice",
       "subject": "CV Submission",
+      "type": "INTERNSHIP"
+    },
+    "notice_190_2026-2027": {
+      "applied": null,
+      "company": "CORRIDOR TECHNOLOGIES",
+      "date": "20-07-2026 11:49",
+      "deadline": null,
+      "id": "notice_190_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=190",
+      "source": "notice",
+      "subject": "CV Submission",
+      "type": "INTERNSHIP"
+    },
+    "notice_191_2026-2027": {
+      "applied": null,
+      "company": "MORGAN STANLEY",
+      "date": "20-07-2026 11:55",
+      "deadline": null,
+      "id": "notice_191_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=191",
+      "source": "notice",
+      "subject": "Date extension",
       "type": "INTERNSHIP"
     },
     "notice_19_2026-2027": {
@@ -2564,6 +2597,6 @@
       "type": "INTERNSHIP"
     }
   },
-  "updated_at": "2026-07-20T04:09:38+00:00",
+  "updated_at": "2026-07-20T07:29:16+00:00",
   "version": 1
 }
