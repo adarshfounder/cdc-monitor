@@ -323,7 +323,7 @@
       "applied": "Y",
       "company": "Morgan Stanley",
       "date": "2026-07-19 09:30",
-      "deadline": "2026-07-20 17:00",
+      "deadline": "2026-07-20 23:59",
       "id": "company_1_86_2026-2027",
       "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/TPJNFView.jsp?jnf_id=1&com_id=86&yop=2026-2027&user_type=SU&rollno=ROLLNO_REDACTED",
       "source": "company",
@@ -444,7 +444,7 @@
       "applied": "Y",
       "company": "Morgan Stanley",
       "date": "2026-07-19 09:30",
-      "deadline": "2026-07-20 17:00",
+      "deadline": "2026-07-20 23:59",
       "id": "company_2_86_2026-2027",
       "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/TPJNFView.jsp?jnf_id=2&com_id=86&yop=2026-2027&user_type=SU&rollno=ROLLNO_REDACTED",
       "source": "company",
@@ -458,6 +458,17 @@
       "deadline": "2026-07-20 13:00",
       "id": "company_2_87_2026-2027",
       "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/TPJNFView.jsp?jnf_id=2&com_id=87&yop=2026-2027&user_type=SU&rollno=ROLLNO_REDACTED",
+      "source": "company",
+      "subject": "",
+      "type": "COMPANY"
+    },
+    "company_2_93_2026-2027": {
+      "applied": "",
+      "company": "Tower Research Capital",
+      "date": "2026-07-20 16:10",
+      "deadline": "2026-07-21 11:00",
+      "id": "company_2_93_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/TPJNFView.jsp?jnf_id=2&com_id=93&yop=2026-2027&user_type=SU&rollno=ROLLNO_REDACTED",
       "source": "company",
       "subject": "",
       "type": "COMPANY"
@@ -1639,6 +1650,72 @@
       "subject": "Date extension",
       "type": "INTERNSHIP"
     },
+    "notice_194_2026-2027": {
+      "applied": null,
+      "company": "",
+      "date": "20-07-2026 16:13",
+      "deadline": null,
+      "id": "notice_194_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=194",
+      "source": "notice",
+      "subject": "CV Submission",
+      "type": "INTERNSHIP"
+    },
+    "notice_195_2026-2027": {
+      "applied": null,
+      "company": "GOLDMAN SACHS",
+      "date": "20-07-2026 16:43",
+      "deadline": null,
+      "id": "notice_195_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=195",
+      "source": "notice",
+      "subject": "PPT/Workshop/Seminars etc",
+      "type": "INTERNSHIP"
+    },
+    "notice_196_2026-2027": {
+      "applied": null,
+      "company": "MORGAN STANLEY",
+      "date": "20-07-2026 16:57",
+      "deadline": null,
+      "id": "notice_196_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=196",
+      "source": "notice",
+      "subject": "Date extension",
+      "type": "INTERNSHIP"
+    },
+    "notice_197_2026-2027": {
+      "applied": null,
+      "company": "TOWER RESEARCH CAPITAL",
+      "date": "20-07-2026 16:58",
+      "deadline": null,
+      "id": "notice_197_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=197",
+      "source": "notice",
+      "subject": "Date extension",
+      "type": "INTERNSHIP"
+    },
+    "notice_198_2026-2027": {
+      "applied": null,
+      "company": "Atlassian",
+      "date": "20-07-2026 18:28",
+      "deadline": null,
+      "id": "notice_198_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=198",
+      "source": "notice",
+      "subject": "PPO",
+      "type": "PLACEMENT"
+    },
+    "notice_199_2026-2027": {
+      "applied": null,
+      "company": "L.E.K. Consulting",
+      "date": "20-07-2026 18:29",
+      "deadline": null,
+      "id": "notice_199_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=199",
+      "source": "notice",
+      "subject": "PPO",
+      "type": "PLACEMENT"
+    },
     "notice_19_2026-2027": {
       "applied": null,
       "company": "BAIN AND COMPANY",
@@ -1657,6 +1734,50 @@
       "deadline": null,
       "id": "notice_1_2026-2027",
       "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=1",
+      "source": "notice",
+      "subject": "Urgent",
+      "type": "INTERNSHIP"
+    },
+    "notice_200_2026-2027": {
+      "applied": null,
+      "company": "PURPLLE",
+      "date": "20-07-2026 18:30",
+      "deadline": null,
+      "id": "notice_200_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=200",
+      "source": "notice",
+      "subject": "PPO",
+      "type": "PLACEMENT"
+    },
+    "notice_201_2026-2027": {
+      "applied": null,
+      "company": "GOLDMAN SACHS",
+      "date": "20-07-2026 19:22",
+      "deadline": null,
+      "id": "notice_201_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=201",
+      "source": "notice",
+      "subject": "Urgent",
+      "type": "INTERNSHIP"
+    },
+    "notice_202_2026-2027": {
+      "applied": null,
+      "company": "GOLDMAN SACHS",
+      "date": "20-07-2026 19:23",
+      "deadline": null,
+      "id": "notice_202_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=202",
+      "source": "notice",
+      "subject": "Urgent",
+      "type": "INTERNSHIP"
+    },
+    "notice_203_2026-2027": {
+      "applied": null,
+      "company": "GOLDMAN SACHS",
+      "date": "20-07-2026 19:24",
+      "deadline": null,
+      "id": "notice_203_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=203",
       "source": "notice",
       "subject": "Urgent",
       "type": "INTERNSHIP"
@@ -2619,6 +2740,6 @@
       "type": "INTERNSHIP"
     }
   },
-  "updated_at": "2026-07-20T10:26:52+00:00",
+  "updated_at": "2026-07-20T14:54:06+00:00",
   "version": 1
 }
