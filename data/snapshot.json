@@ -455,7 +455,7 @@
       "applied": "Y",
       "company": "Goldman Sachs",
       "date": "2026-07-19 09:30",
-      "deadline": "2026-07-20 09:00",
+      "deadline": "2026-07-20 13:00",
       "id": "company_2_87_2026-2027",
       "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/TPJNFView.jsp?jnf_id=2&com_id=87&yop=2026-2027&user_type=SU&rollno=ROLLNO_REDACTED",
       "source": "company",
@@ -1562,6 +1562,17 @@
       "subject": "Schedule",
       "type": "INTERNSHIP"
     },
+    "notice_188_2026-2027": {
+      "applied": null,
+      "company": "GOLDMAN SACHS",
+      "date": "20-07-2026 09:16",
+      "deadline": null,
+      "id": "notice_188_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=188",
+      "source": "notice",
+      "subject": "Date extension",
+      "type": "INTERNSHIP"
+    },
     "notice_18_2026-2027": {
       "applied": null,
       "company": "BOSTON CONSULTING GROUP (BCG)",
@@ -2553,6 +2564,6 @@
       "type": "INTERNSHIP"
     }
   },
-  "updated_at": "2026-07-20T00:11:32+00:00",
+  "updated_at": "2026-07-20T04:09:38+00:00",
   "version": 1
 }
