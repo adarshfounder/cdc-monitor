@@ -1804,6 +1804,17 @@
       "subject": "Shortlist",
       "type": "INTERNSHIP"
     },
+    "notice_206_2026-2027": {
+      "applied": null,
+      "company": "WELLS FARGO",
+      "date": "21-07-2026 03:20",
+      "deadline": null,
+      "id": "notice_206_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=206",
+      "source": "notice",
+      "subject": "PPT/Workshop/Seminars etc",
+      "type": "INTERNSHIP"
+    },
     "notice_20_2026-2027": {
       "applied": null,
       "company": "LEK CONSULTING",
@@ -2762,6 +2773,6 @@
       "type": "INTERNSHIP"
     }
   },
-  "updated_at": "2026-07-20T21:32:16+00:00",
+  "updated_at": "2026-07-20T23:37:04+00:00",
   "version": 1
 }
