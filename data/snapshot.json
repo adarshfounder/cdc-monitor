@@ -1782,6 +1782,28 @@
       "subject": "Urgent",
       "type": "INTERNSHIP"
     },
+    "notice_204_2026-2027": {
+      "applied": null,
+      "company": "CDC Internship schedule for 21st July 2026",
+      "date": "20-07-2026 23:06",
+      "deadline": null,
+      "id": "notice_204_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=204",
+      "source": "notice",
+      "subject": "Schedule",
+      "type": "INTERNSHIP"
+    },
+    "notice_205_2026-2027": {
+      "applied": null,
+      "company": "IMC",
+      "date": "20-07-2026 23:17",
+      "deadline": null,
+      "id": "notice_205_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=205",
+      "source": "notice",
+      "subject": "Shortlist",
+      "type": "INTERNSHIP"
+    },
     "notice_20_2026-2027": {
       "applied": null,
       "company": "LEK CONSULTING",
@@ -2740,6 +2762,6 @@
       "type": "INTERNSHIP"
     }
   },
-  "updated_at": "2026-07-20T14:54:06+00:00",
+  "updated_at": "2026-07-20T18:29:14+00:00",
   "version": 1
 }
