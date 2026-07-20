@@ -290,7 +290,7 @@
       "applied": "Y",
       "company": "KLA",
       "date": "2026-07-17 16:01",
-      "deadline": "2026-07-18 23:59",
+      "deadline": "2026-07-21 10:59",
       "id": "company_1_76_2026-2027",
       "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/TPJNFView.jsp?jnf_id=1&com_id=76&yop=2026-2027&user_type=SU&rollno=ROLLNO_REDACTED",
       "source": "company",
@@ -441,7 +441,7 @@
       "type": "COMPANY"
     },
     "company_2_86_2026-2027": {
-      "applied": "",
+      "applied": "Y",
       "company": "Morgan Stanley",
       "date": "2026-07-19 09:30",
       "deadline": "2026-07-20 17:00",
@@ -1617,6 +1617,28 @@
       "subject": "Date extension",
       "type": "INTERNSHIP"
     },
+    "notice_192_2026-2027": {
+      "applied": null,
+      "company": "ATLASSIAN",
+      "date": "20-07-2026 15:27",
+      "deadline": null,
+      "id": "notice_192_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=192",
+      "source": "notice",
+      "subject": "CV Submission",
+      "type": "INTERNSHIP"
+    },
+    "notice_193_2026-2027": {
+      "applied": null,
+      "company": "KLA",
+      "date": "20-07-2026 15:50",
+      "deadline": null,
+      "id": "notice_193_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=193",
+      "source": "notice",
+      "subject": "Date extension",
+      "type": "INTERNSHIP"
+    },
     "notice_19_2026-2027": {
       "applied": null,
       "company": "BAIN AND COMPANY",
@@ -2597,6 +2619,6 @@
       "type": "INTERNSHIP"
     }
   },
-  "updated_at": "2026-07-20T07:29:16+00:00",
+  "updated_at": "2026-07-20T10:26:52+00:00",
   "version": 1
 }
