@@ -308,6 +308,17 @@
       "subject": "",
       "type": "COMPANY"
     },
+    "company_1_82_2026-2027": {
+      "applied": "",
+      "company": "WELLS FARGO",
+      "date": "2026-07-21 15:08",
+      "deadline": "2026-07-22 16:00",
+      "id": "company_1_82_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/TPJNFView.jsp?jnf_id=1&com_id=82&yop=2026-2027&user_type=SU&rollno=ROLLNO_REDACTED",
+      "source": "company",
+      "subject": "",
+      "type": "COMPANY"
+    },
     "company_1_83_2026-2027": {
       "applied": "",
       "company": "Graviton Research Capital LLP",
@@ -1881,6 +1892,17 @@
       "subject": "PPO",
       "type": "PLACEMENT"
     },
+    "notice_214_2026-2027": {
+      "applied": null,
+      "company": "WELLS FARGO",
+      "date": "21-07-2026 15:10",
+      "deadline": null,
+      "id": "notice_214_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=214",
+      "source": "notice",
+      "subject": "CV Submission",
+      "type": "INTERNSHIP"
+    },
     "notice_21_2026-2027": {
       "applied": null,
       "company": "MCKINSEY & CO.",
@@ -2828,6 +2850,6 @@
       "type": "INTERNSHIP"
     }
   },
-  "updated_at": "2026-07-21T07:14:09+00:00",
+  "updated_at": "2026-07-21T09:44:13+00:00",
   "version": 1
 }
