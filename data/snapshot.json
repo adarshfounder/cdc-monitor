@@ -210,7 +210,7 @@
       "type": "COMPANY"
     },
     "company_1_49_2026-2027": {
-      "applied": "",
+      "applied": "Y",
       "company": "HINDUSTAN UNILEVER LIMITED",
       "date": "2026-07-21 17:00",
       "deadline": "2026-07-22 16:00",
@@ -271,6 +271,17 @@
       "deadline": "2026-07-18 23:59",
       "id": "company_1_58_2026-2027",
       "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/TPJNFView.jsp?jnf_id=1&com_id=58&yop=2026-2027&user_type=SU&rollno=ROLLNO_REDACTED",
+      "source": "company",
+      "subject": "",
+      "type": "COMPANY"
+    },
+    "company_1_59_2026-2027": {
+      "applied": "",
+      "company": "QI-CAP INVESTMENTS PRIVATE LIMITED",
+      "date": "2026-07-21 17:03",
+      "deadline": "2026-07-22 17:00",
+      "id": "company_1_59_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/TPJNFView.jsp?jnf_id=1&com_id=59&yop=2026-2027&user_type=SU&rollno=ROLLNO_REDACTED",
       "source": "company",
       "subject": "",
       "type": "COMPANY"
@@ -429,6 +440,17 @@
       "subject": "",
       "type": "COMPANY"
     },
+    "company_2_38_2026-2027": {
+      "applied": "",
+      "company": "Glean Search Technologies India Private Limited",
+      "date": "2026-07-21 17:01",
+      "deadline": "2026-07-22 16:00",
+      "id": "company_2_38_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/TPJNFView.jsp?jnf_id=2&com_id=38&yop=2026-2027&user_type=SU&rollno=ROLLNO_REDACTED",
+      "source": "company",
+      "subject": "",
+      "type": "COMPANY"
+    },
     "company_2_46_2026-2027": {
       "applied": "",
       "company": "Pluswealth Capital Management LLP",
@@ -441,7 +463,7 @@
       "type": "COMPANY"
     },
     "company_2_49_2026-2027": {
-      "applied": "",
+      "applied": "Y",
       "company": "HINDUSTAN UNILEVER LIMITED",
       "date": "2026-07-21 17:00",
       "deadline": "2026-07-22 16:00",
@@ -458,6 +480,17 @@
       "deadline": "2026-07-10 10:00",
       "id": "company_2_53_2026-2027",
       "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/TPJNFView.jsp?jnf_id=2&com_id=53&yop=2026-2027&user_type=SU&rollno=ROLLNO_REDACTED",
+      "source": "company",
+      "subject": "",
+      "type": "COMPANY"
+    },
+    "company_2_59_2026-2027": {
+      "applied": "",
+      "company": "QI-CAP INVESTMENTS PRIVATE LIMITED",
+      "date": "2026-07-21 17:02",
+      "deadline": "2026-07-22 17:00",
+      "id": "company_2_59_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/TPJNFView.jsp?jnf_id=2&com_id=59&yop=2026-2027&user_type=SU&rollno=ROLLNO_REDACTED",
       "source": "company",
       "subject": "",
       "type": "COMPANY"
@@ -1958,6 +1991,50 @@
       "subject": "Urgent",
       "type": "INTERNSHIP"
     },
+    "notice_216_2026-2027": {
+      "applied": null,
+      "company": "HINDUSTAN UNILEVER LIMITED",
+      "date": "21-07-2026 17:02",
+      "deadline": null,
+      "id": "notice_216_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=216",
+      "source": "notice",
+      "subject": "CV Submission",
+      "type": "INTERNSHIP"
+    },
+    "notice_217_2026-2027": {
+      "applied": null,
+      "company": "UIPATH",
+      "date": "21-07-2026 17:02",
+      "deadline": null,
+      "id": "notice_217_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=217",
+      "source": "notice",
+      "subject": "CV Submission",
+      "type": "INTERNSHIP"
+    },
+    "notice_218_2026-2027": {
+      "applied": null,
+      "company": "GLEAN SEARCH TECHNOLOGIES",
+      "date": "21-07-2026 17:03",
+      "deadline": null,
+      "id": "notice_218_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=218",
+      "source": "notice",
+      "subject": "CV Submission",
+      "type": "INTERNSHIP"
+    },
+    "notice_219_2026-2027": {
+      "applied": null,
+      "company": "QiCAP",
+      "date": "21-07-2026 17:03",
+      "deadline": null,
+      "id": "notice_219_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=219",
+      "source": "notice",
+      "subject": "CV Submission",
+      "type": "INTERNSHIP"
+    },
     "notice_21_2026-2027": {
       "applied": null,
       "company": "MCKINSEY & CO.",
@@ -1967,6 +2044,28 @@
       "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=21",
       "source": "notice",
       "subject": "CV Submission",
+      "type": "INTERNSHIP"
+    },
+    "notice_220_2026-2027": {
+      "applied": null,
+      "company": "AMERICAN EXPRESS",
+      "date": "21-07-2026 17:45",
+      "deadline": null,
+      "id": "notice_220_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=220",
+      "source": "notice",
+      "subject": "Shortlist",
+      "type": "INTERNSHIP"
+    },
+    "notice_221_2026-2027": {
+      "applied": null,
+      "company": "TOWER RESEARCH CAPITAL",
+      "date": "21-07-2026 18:11",
+      "deadline": null,
+      "id": "notice_221_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=221",
+      "source": "notice",
+      "subject": "Urgent",
       "type": "INTERNSHIP"
     },
     "notice_22_2026-2027": {
@@ -2905,6 +3004,6 @@
       "type": "INTERNSHIP"
     }
   },
-  "updated_at": "2026-07-21T11:31:47+00:00",
+  "updated_at": "2026-07-21T13:04:01+00:00",
   "version": 1
 }
