@@ -1815,6 +1815,28 @@
       "subject": "PPT/Workshop/Seminars etc",
       "type": "INTERNSHIP"
     },
+    "notice_207_2026-2027": {
+      "applied": null,
+      "company": "ATLASSIAN",
+      "date": "21-07-2026 10:49",
+      "deadline": null,
+      "id": "notice_207_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=207",
+      "source": "notice",
+      "subject": "CV Submission",
+      "type": "INTERNSHIP"
+    },
+    "notice_208_2026-2027": {
+      "applied": null,
+      "company": "NOMURA",
+      "date": "21-07-2026 11:00",
+      "deadline": null,
+      "id": "notice_208_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=208",
+      "source": "notice",
+      "subject": "Shortlist",
+      "type": "INTERNSHIP"
+    },
     "notice_20_2026-2027": {
       "applied": null,
       "company": "LEK CONSULTING",
@@ -1825,6 +1847,39 @@
       "source": "notice",
       "subject": "CV Submission",
       "type": "INTERNSHIP"
+    },
+    "notice_210_2026-2027": {
+      "applied": null,
+      "company": "INFO EDGE",
+      "date": "21-07-2026 11:12",
+      "deadline": null,
+      "id": "notice_210_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=210",
+      "source": "notice",
+      "subject": "PPT/Workshop/Seminars etc",
+      "type": "INTERNSHIP"
+    },
+    "notice_212_2026-2027": {
+      "applied": null,
+      "company": "NOMURA",
+      "date": "21-07-2026 11:25",
+      "deadline": null,
+      "id": "notice_212_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=212",
+      "source": "notice",
+      "subject": "Shortlist",
+      "type": "INTERNSHIP"
+    },
+    "notice_213_2026-2027": {
+      "applied": null,
+      "company": "ETERNAL",
+      "date": "21-07-2026 11:35",
+      "deadline": null,
+      "id": "notice_213_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=213",
+      "source": "notice",
+      "subject": "PPO",
+      "type": "PLACEMENT"
     },
     "notice_21_2026-2027": {
       "applied": null,
@@ -2773,6 +2828,6 @@
       "type": "INTERNSHIP"
     }
   },
-  "updated_at": "2026-07-21T04:28:53+00:00",
+  "updated_at": "2026-07-21T07:14:09+00:00",
   "version": 1
 }
