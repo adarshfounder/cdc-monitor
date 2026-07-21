@@ -22,6 +22,17 @@
       "subject": "",
       "type": "COMPANY"
     },
+    "company_1_14_2026-2027": {
+      "applied": "",
+      "company": "UiPath",
+      "date": "2026-07-21 17:00",
+      "deadline": "2026-07-22 23:59",
+      "id": "company_1_14_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/TPJNFView.jsp?jnf_id=1&com_id=14&yop=2026-2027&user_type=SU&rollno=ROLLNO_REDACTED",
+      "source": "company",
+      "subject": "",
+      "type": "COMPANY"
+    },
     "company_1_18_2026-2027": {
       "applied": "",
       "company": "Trexquant (India) Business Consulting LLP",
@@ -154,6 +165,17 @@
       "subject": "",
       "type": "COMPANY"
     },
+    "company_1_38_2026-2027": {
+      "applied": "",
+      "company": "Glean Search Technologies India Private Limited",
+      "date": "2026-07-21 17:01",
+      "deadline": "2026-07-22 16:00",
+      "id": "company_1_38_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/TPJNFView.jsp?jnf_id=1&com_id=38&yop=2026-2027&user_type=SU&rollno=ROLLNO_REDACTED",
+      "source": "company",
+      "subject": "",
+      "type": "COMPANY"
+    },
     "company_1_41_2026-2027": {
       "applied": "Y",
       "company": "Google",
@@ -183,6 +205,17 @@
       "deadline": "2026-07-13 16:00",
       "id": "company_1_46_2026-2027",
       "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/TPJNFView.jsp?jnf_id=1&com_id=46&yop=2026-2027&user_type=SU&rollno=ROLLNO_REDACTED",
+      "source": "company",
+      "subject": "",
+      "type": "COMPANY"
+    },
+    "company_1_49_2026-2027": {
+      "applied": "",
+      "company": "HINDUSTAN UNILEVER LIMITED",
+      "date": "2026-07-21 17:00",
+      "deadline": "2026-07-22 16:00",
+      "id": "company_1_49_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/TPJNFView.jsp?jnf_id=1&com_id=49&yop=2026-2027&user_type=SU&rollno=ROLLNO_REDACTED",
       "source": "company",
       "subject": "",
       "type": "COMPANY"
@@ -403,6 +436,17 @@
       "deadline": "2026-07-13 16:00",
       "id": "company_2_46_2026-2027",
       "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/TPJNFView.jsp?jnf_id=2&com_id=46&yop=2026-2027&user_type=SU&rollno=ROLLNO_REDACTED",
+      "source": "company",
+      "subject": "",
+      "type": "COMPANY"
+    },
+    "company_2_49_2026-2027": {
+      "applied": "",
+      "company": "HINDUSTAN UNILEVER LIMITED",
+      "date": "2026-07-21 17:00",
+      "deadline": "2026-07-22 16:00",
+      "id": "company_2_49_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/TPJNFView.jsp?jnf_id=2&com_id=49&yop=2026-2027&user_type=SU&rollno=ROLLNO_REDACTED",
       "source": "company",
       "subject": "",
       "type": "COMPANY"
@@ -1903,6 +1947,17 @@
       "subject": "CV Submission",
       "type": "INTERNSHIP"
     },
+    "notice_215_2026-2027": {
+      "applied": null,
+      "company": "TOWER RESEARCH CAPITAL",
+      "date": "21-07-2026 16:52",
+      "deadline": null,
+      "id": "notice_215_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=215",
+      "source": "notice",
+      "subject": "Urgent",
+      "type": "INTERNSHIP"
+    },
     "notice_21_2026-2027": {
       "applied": null,
       "company": "MCKINSEY & CO.",
@@ -2850,6 +2905,6 @@
       "type": "INTERNSHIP"
     }
   },
-  "updated_at": "2026-07-21T09:44:13+00:00",
+  "updated_at": "2026-07-21T11:31:47+00:00",
   "version": 1
 }
