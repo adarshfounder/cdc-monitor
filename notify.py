@@ -69,9 +69,14 @@ ITEM_FIELDS = [
     ("Posted", "date"),
     ("Deadline", "deadline"),
     ("Applied", "applied"),
+    ("Auto-apply", "apply_result"),
 ]
 
-_LABEL_WIDTH = max(len(label) for label, _ in ITEM_FIELDS) + 1
+# Column width for the aligned label:value block. 'apply_result' is excluded:
+# it is present only on auto-apply runs, and letting its longer label widen
+# every row would misalign the common case. Its line overflows the column
+# slightly instead — acceptable for the last, occasional field.
+_LABEL_WIDTH = max(len(label) for label, key in ITEM_FIELDS if key != "apply_result") + 1
 
 
 def _grouped(new, changed):
@@ -191,6 +196,7 @@ _META_FIELDS = [
     ("Role", "subject"),
     ("Posted", "date"),
     ("Deadline", "deadline"),
+    ("Auto-apply", "apply_result"),
 ]
 
 _COMPANY_ACCENT = "#2563eb"

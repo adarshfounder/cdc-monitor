@@ -20,6 +20,7 @@ import logging
 import os
 import sys
 
+import apply
 import diff
 import notify
 from fetch import parse_fixture
@@ -46,10 +47,10 @@ def _mark_failure_notified(path=None):
         log.warning("Could not write failure marker %s: %s", path, e)
 
 
-# Fields attached transiently for the alert email (per-item detail-page text)
-# but never persisted — a snapshot carrying detail text would make every later
-# run see a field mismatch and re-alert the item as "changed".
-TRANSIENT_FIELDS = ("detail",)
+# Fields attached transiently for the alert email (per-item detail-page text,
+# per-item apply outcome) but never persisted — a snapshot carrying them would
+# make every later run see a field mismatch and re-alert the item as "changed".
+TRANSIENT_FIELDS = ("detail", "apply_result")
 
 
 def _strip_transient(records_by_id):
@@ -110,6 +111,16 @@ def run(fixtures=None, dry_run=False):
             to_alert = result.new + result.changed
             log.info("Fetching detail pages for %d item(s)", len(to_alert))
             enrich_records(session, headers, to_alert)
+
+        stage = "apply"
+        # Opt-in, irreversible: only with a live session and CDC_AUTO_APPLY set.
+        # apply_records itself skips ineligible items (notices, already-applied)
+        # and never raises, so a bad apply can't sink the run or block the email.
+        if session is not None and apply.auto_apply_enabled():
+            to_apply = result.new + result.changed
+            acted = apply.apply_records(session, headers, to_apply, dry_run=dry_run)
+            if acted:
+                log.info("Auto-apply (CV1) acted on %d item(s)", len(acted))
 
         stage = "notify"
         # Automatic runs email only when there is something to report: the

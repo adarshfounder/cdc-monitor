@@ -15,9 +15,9 @@ authentication, with endpoint/parsing knowledge borrowed from
 ## How it works
 
 ```
-main.py:  erp_session.py ──> fetch.py ──> diff.py ──> notify.py
-          (login, OTP        (noticeboard   (compare vs   (Gmail SMTP
-           via Gmail API)     + companies)   snapshot)      alerts)
+main.py:  erp_session.py ──> fetch.py ──> diff.py ──> apply.py ──> notify.py
+          (login, OTP        (noticeboard   (compare vs   (opt-in     (Gmail SMTP
+           via Gmail API)     + companies)   snapshot)     CV1 apply)   alerts)
 ```
 
 - One email per run: `[CDC] 2 new: CompanyX, CompanyY` with company, role,
@@ -134,6 +134,42 @@ Optional: `python notify.py --test` sends a real test email to `ALERT_TO`.
 After that the cron takes over. Note: scheduled workflows on repos with no
 pushes for 60 days get disabled by GitHub — the snapshot commits keep the
 repo active during the season, but re-enable it manually after long gaps.
+
+## Auto-apply with CV1 (optional, opt-in)
+
+`apply.py` can submit **Apply with CV1** for every newly detected company
+still open for application (`applied == "N"`). It is **off by default** and,
+once on, **irreversible** — it fires real CDC applications unattended. Turn it
+on only if you accept that and understand the CDC application-limit and
+withdrawal rules.
+
+**It stays inert until you do both of these:**
+
+1. **Capture the real apply request** (once). The ERP's `applyJNF()` handler is
+   client-side JS, not in this repo, and must not be guessed. In your browser:
+   log in → company listing → **DevTools → Network** (tick *Preserve log*) →
+   click **Apply** on a company and pick **CV1** and submit → find the request
+   that fires on submit → **Copy as cURL**. From it, fill the constants at the
+   top of `apply.py`:
+   - `APPLY_URL` — the endpoint it POSTs to (use `{jnf_id}`/`{com_id}`/`{year}`
+     placeholders where those appear),
+   - `CV_FIELD` / `CV1_VALUE` — the form field and value that select CV1,
+   - `EXTRA_FIELDS` — any other constant fields the request carries.
+
+   Until `APPLY_URL`/`CV_FIELD` are set, an enabled run records
+   `Auto-apply: not configured` per item and submits nothing.
+
+2. **Enable it.** Set `CDC_AUTO_APPLY=1` in `.env` (local) or as an Actions
+   secret/variable (CI). Test first with a dry run — it logs `WOULD apply …`
+   and submits nothing:
+
+   ```bash
+   python main.py --fixture fixtures/companies.xml --dry-run   # CDC_AUTO_APPLY=1
+   ```
+
+The alert email reports the outcome per item (`Auto-apply: applied` /
+`would apply (dry-run)` / `failed: …`). The apply outcome is transient — it is
+never written to `data/snapshot.json`, so it can't distort change detection.
 
 ## Troubleshooting
 
