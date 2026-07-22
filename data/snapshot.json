@@ -2079,6 +2079,28 @@
       "subject": "Urgent",
       "type": "INTERNSHIP"
     },
+    "notice_223_2026-2027": {
+      "applied": null,
+      "company": "WELLS FARGO",
+      "date": "22-07-2026 09:41",
+      "deadline": null,
+      "id": "notice_223_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=223",
+      "source": "notice",
+      "subject": "PPT/Workshop/Seminars etc",
+      "type": "INTERNSHIP"
+    },
+    "notice_224_2026-2027": {
+      "applied": null,
+      "company": "QUANTBOX RESEARCH",
+      "date": "22-07-2026 11:16",
+      "deadline": null,
+      "id": "notice_224_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=224",
+      "source": "notice",
+      "subject": "Urgent",
+      "type": "INTERNSHIP"
+    },
     "notice_22_2026-2027": {
       "applied": null,
       "company": "CV Building for Internship 2026-27",
@@ -3015,6 +3037,6 @@
       "type": "INTERNSHIP"
     }
   },
-  "updated_at": "2026-07-22T03:42:15+00:00",
+  "updated_at": "2026-07-22T06:17:22+00:00",
   "version": 1
 }
