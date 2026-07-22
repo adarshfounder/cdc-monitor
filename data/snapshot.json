@@ -2101,6 +2101,17 @@
       "subject": "Urgent",
       "type": "INTERNSHIP"
     },
+    "notice_226_2026-2027": {
+      "applied": null,
+      "company": "TREXQUANT",
+      "date": "22-07-2026 12:04",
+      "deadline": null,
+      "id": "notice_226_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=226",
+      "source": "notice",
+      "subject": "Urgent",
+      "type": "INTERNSHIP"
+    },
     "notice_22_2026-2027": {
       "applied": null,
       "company": "CV Building for Internship 2026-27",
@@ -3037,6 +3048,6 @@
       "type": "INTERNSHIP"
     }
   },
-  "updated_at": "2026-07-22T06:17:22+00:00",
+  "updated_at": "2026-07-22T09:03:49+00:00",
   "version": 1
 }
