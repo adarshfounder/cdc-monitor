@@ -529,7 +529,7 @@
       "type": "COMPANY"
     },
     "company_2_64_2026-2027": {
-      "applied": "",
+      "applied": "Y",
       "company": "Piramal Finance",
       "date": "2026-07-22 15:14",
       "deadline": "2026-07-22 23:59",
@@ -2266,6 +2266,17 @@
       "subject": "Urgent",
       "type": "INTERNSHIP"
     },
+    "notice_235_2026-2027": {
+      "applied": null,
+      "company": "CORRIDOR TECHNOLOGIES",
+      "date": "22-07-2026 19:33",
+      "deadline": null,
+      "id": "notice_235_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=235",
+      "source": "notice",
+      "subject": "PPO",
+      "type": "PLACEMENT"
+    },
     "notice_23_2026-2027": {
       "applied": null,
       "company": "BOSTON CONSULTING GROUP (BCG)",
@@ -3191,6 +3202,6 @@
       "type": "INTERNSHIP"
     }
   },
-  "updated_at": "2026-07-22T12:50:39+00:00",
+  "updated_at": "2026-07-22T15:05:05+00:00",
   "version": 1
 }
