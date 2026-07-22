@@ -2321,6 +2321,17 @@
       "subject": "Date extension",
       "type": "INTERNSHIP"
     },
+    "notice_239_2026-2027": {
+      "applied": null,
+      "company": "CDC Internship schedule for 23rd July",
+      "date": "23-07-2026 02:14",
+      "deadline": null,
+      "id": "notice_239_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=239",
+      "source": "notice",
+      "subject": "Schedule",
+      "type": "INTERNSHIP"
+    },
     "notice_23_2026-2027": {
       "applied": null,
       "company": "BOSTON CONSULTING GROUP (BCG)",
@@ -3246,6 +3257,6 @@
       "type": "INTERNSHIP"
     }
   },
-  "updated_at": "2026-07-22T20:39:28+00:00",
+  "updated_at": "2026-07-22T21:44:34+00:00",
   "version": 1
 }
