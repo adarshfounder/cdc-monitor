@@ -2288,6 +2288,39 @@
       "subject": "PPO",
       "type": "PLACEMENT"
     },
+    "notice_236_2026-2027": {
+      "applied": null,
+      "company": "SALESFORCE",
+      "date": "22-07-2026 23:00",
+      "deadline": null,
+      "id": "notice_236_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=236",
+      "source": "notice",
+      "subject": "CV Submission",
+      "type": "INTERNSHIP"
+    },
+    "notice_237_2026-2027": {
+      "applied": null,
+      "company": "PIRAMAL PHARMA",
+      "date": "22-07-2026 23:01",
+      "deadline": null,
+      "id": "notice_237_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=237",
+      "source": "notice",
+      "subject": "CV Submission",
+      "type": "INTERNSHIP"
+    },
+    "notice_238_2026-2027": {
+      "applied": null,
+      "company": "UIPATH",
+      "date": "22-07-2026 23:01",
+      "deadline": null,
+      "id": "notice_238_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=238",
+      "source": "notice",
+      "subject": "Date extension",
+      "type": "INTERNSHIP"
+    },
     "notice_23_2026-2027": {
       "applied": null,
       "company": "BOSTON CONSULTING GROUP (BCG)",
@@ -3213,6 +3246,6 @@
       "type": "INTERNSHIP"
     }
   },
-  "updated_at": "2026-07-22T16:42:50+00:00",
+  "updated_at": "2026-07-22T17:56:38+00:00",
   "version": 1
 }
