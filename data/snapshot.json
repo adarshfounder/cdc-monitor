@@ -330,6 +330,17 @@
       "subject": "",
       "type": "COMPANY"
     },
+    "company_1_67_2026-2027": {
+      "applied": "",
+      "company": "Irage Broking Services LLP",
+      "date": "2026-07-23 12:00",
+      "deadline": "2026-07-23 18:00",
+      "id": "company_1_67_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/TPJNFView.jsp?jnf_id=1&com_id=67&yop=2026-2027&user_type=SU&rollno=ROLLNO_REDACTED",
+      "source": "company",
+      "subject": "",
+      "type": "COMPANY"
+    },
     "company_1_69_2026-2027": {
       "applied": "",
       "company": "Quadeye",
@@ -414,6 +425,17 @@
       "deadline": "2026-07-20 09:00",
       "id": "company_1_87_2026-2027",
       "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/TPJNFView.jsp?jnf_id=1&com_id=87&yop=2026-2027&user_type=SU&rollno=ROLLNO_REDACTED",
+      "source": "company",
+      "subject": "",
+      "type": "COMPANY"
+    },
+    "company_1_92_2026-2027": {
+      "applied": "",
+      "company": "Capital One Services India Pvt. Ltd.",
+      "date": "2026-07-23 12:41",
+      "deadline": "2026-07-24 11:59",
+      "id": "company_1_92_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/TPJNFView.jsp?jnf_id=1&com_id=92&yop=2026-2027&user_type=SU&rollno=ROLLNO_REDACTED",
       "source": "company",
       "subject": "",
       "type": "COMPANY"
@@ -546,6 +568,17 @@
       "deadline": "2026-07-23 17:00",
       "id": "company_2_64_2026-2027",
       "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/TPJNFView.jsp?jnf_id=2&com_id=64&yop=2026-2027&user_type=SU&rollno=ROLLNO_REDACTED",
+      "source": "company",
+      "subject": "",
+      "type": "COMPANY"
+    },
+    "company_2_67_2026-2027": {
+      "applied": "",
+      "company": "Irage Broking Services LLP",
+      "date": "2026-07-23 12:00",
+      "deadline": "2026-07-23 18:00",
+      "id": "company_2_67_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/TPJNFView.jsp?jnf_id=2&com_id=67&yop=2026-2027&user_type=SU&rollno=ROLLNO_REDACTED",
       "source": "company",
       "subject": "",
       "type": "COMPANY"
@@ -2376,6 +2409,39 @@
       "subject": "Shortlist",
       "type": "INTERNSHIP"
     },
+    "notice_244_2026-2027": {
+      "applied": null,
+      "company": "CAPITAL ONE",
+      "date": "23-07-2026 10:52",
+      "deadline": null,
+      "id": "notice_244_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=244",
+      "source": "notice",
+      "subject": "PPT/Workshop/Seminars etc",
+      "type": "INTERNSHIP"
+    },
+    "notice_245_2026-2027": {
+      "applied": null,
+      "company": "IRAGE",
+      "date": "23-07-2026 12:03",
+      "deadline": null,
+      "id": "notice_245_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=245",
+      "source": "notice",
+      "subject": "CV Submission",
+      "type": "INTERNSHIP"
+    },
+    "notice_246_2026-2027": {
+      "applied": null,
+      "company": "CAPITAL ONE",
+      "date": "23-07-2026 12:42",
+      "deadline": null,
+      "id": "notice_246_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=246",
+      "source": "notice",
+      "subject": "CV Submission",
+      "type": "INTERNSHIP"
+    },
     "notice_24_2026-2027": {
       "applied": null,
       "company": "Bain and Company",
@@ -3290,6 +3356,6 @@
       "type": "INTERNSHIP"
     }
   },
-  "updated_at": "2026-07-23T04:42:03+00:00",
+  "updated_at": "2026-07-23T07:24:08+00:00",
   "version": 1
 }
