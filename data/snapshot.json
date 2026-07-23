@@ -2541,6 +2541,17 @@
       "subject": "Urgent",
       "type": "INTERNSHIP"
     },
+    "notice_255_2026-2027": {
+      "applied": null,
+      "company": "Rubrik",
+      "date": "23-07-2026 23:01",
+      "deadline": null,
+      "id": "notice_255_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=255",
+      "source": "notice",
+      "subject": "Date extension",
+      "type": "INTERNSHIP"
+    },
     "notice_25_2026-2027": {
       "applied": null,
       "company": "Lek Consulting",
@@ -3444,6 +3455,6 @@
       "type": "INTERNSHIP"
     }
   },
-  "updated_at": "2026-07-23T16:04:13+00:00",
+  "updated_at": "2026-07-23T17:44:01+00:00",
   "version": 1
 }
