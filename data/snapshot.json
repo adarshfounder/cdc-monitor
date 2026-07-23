@@ -301,7 +301,7 @@
       "applied": "",
       "company": "Piramal Finance",
       "date": "2026-07-22 15:15",
-      "deadline": "2026-07-22 23:59",
+      "deadline": "2026-07-23 17:00",
       "id": "company_1_64_2026-2027",
       "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/TPJNFView.jsp?jnf_id=1&com_id=64&yop=2026-2027&user_type=SU&rollno=ROLLNO_REDACTED",
       "source": "company",
@@ -543,7 +543,7 @@
       "applied": "Y",
       "company": "Piramal Finance",
       "date": "2026-07-22 15:14",
-      "deadline": "2026-07-22 23:59",
+      "deadline": "2026-07-23 17:00",
       "id": "company_2_64_2026-2027",
       "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/TPJNFView.jsp?jnf_id=2&com_id=64&yop=2026-2027&user_type=SU&rollno=ROLLNO_REDACTED",
       "source": "company",
@@ -2343,6 +2343,39 @@
       "subject": "PPT/Workshop/Seminars etc",
       "type": "INTERNSHIP"
     },
+    "notice_241_2026-2027": {
+      "applied": null,
+      "company": "BlackRock",
+      "date": "23-07-2026 07:46",
+      "deadline": null,
+      "id": "notice_241_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=241",
+      "source": "notice",
+      "subject": "PPT/Workshop/Seminars etc",
+      "type": "INTERNSHIP"
+    },
+    "notice_242_2026-2027": {
+      "applied": null,
+      "company": "PIRAMAL FINANCE",
+      "date": "23-07-2026 08:39",
+      "deadline": null,
+      "id": "notice_242_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=242",
+      "source": "notice",
+      "subject": "Date extension",
+      "type": "INTERNSHIP"
+    },
+    "notice_243_2026-2027": {
+      "applied": null,
+      "company": "NOMURA",
+      "date": "23-07-2026 09:24",
+      "deadline": null,
+      "id": "notice_243_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=243",
+      "source": "notice",
+      "subject": "Shortlist",
+      "type": "INTERNSHIP"
+    },
     "notice_24_2026-2027": {
       "applied": null,
       "company": "Bain and Company",
@@ -3257,6 +3290,6 @@
       "type": "INTERNSHIP"
     }
   },
-  "updated_at": "2026-07-23T01:17:53+00:00",
+  "updated_at": "2026-07-23T04:42:03+00:00",
   "version": 1
 }
