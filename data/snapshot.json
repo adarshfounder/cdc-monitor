@@ -1,5 +1,16 @@
 {
   "records": {
+    "company_1_111_2026-2027": {
+      "applied": "Y",
+      "company": "FinMechanics",
+      "date": "2026-07-23 15:38",
+      "deadline": "2026-07-24 16:00",
+      "id": "company_1_111_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/TPJNFView.jsp?jnf_id=1&com_id=111&yop=2026-2027&user_type=SU&rollno=ROLLNO_REDACTED",
+      "source": "company",
+      "subject": "",
+      "type": "COMPANY"
+    },
     "company_1_11_2026-2027": {
       "applied": "Y",
       "company": "Stripe India Pvt Ltd",
@@ -37,7 +48,7 @@
       "applied": "",
       "company": "AlphaGrep Securities Pvt Limited",
       "date": "2026-07-22 15:10",
-      "deadline": "2026-07-23 16:00",
+      "deadline": "2026-07-24 16:00",
       "id": "company_1_15_2026-2027",
       "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/TPJNFView.jsp?jnf_id=1&com_id=15&yop=2026-2027&user_type=SU&rollno=ROLLNO_REDACTED",
       "source": "company",
@@ -180,7 +191,7 @@
       "applied": "",
       "company": "Glean Search Technologies India Private Limited",
       "date": "2026-07-21 17:01",
-      "deadline": "2026-07-23 16:00",
+      "deadline": "2026-07-24 16:00",
       "id": "company_1_38_2026-2027",
       "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/TPJNFView.jsp?jnf_id=1&com_id=38&yop=2026-2027&user_type=SU&rollno=ROLLNO_REDACTED",
       "source": "company",
@@ -224,7 +235,7 @@
       "applied": "Y",
       "company": "HINDUSTAN UNILEVER LIMITED",
       "date": "2026-07-21 17:00",
-      "deadline": "2026-07-23 16:00",
+      "deadline": "2026-07-23 23:59",
       "id": "company_1_49_2026-2027",
       "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/TPJNFView.jsp?jnf_id=1&com_id=49&yop=2026-2027&user_type=SU&rollno=ROLLNO_REDACTED",
       "source": "company",
@@ -455,7 +466,7 @@
       "applied": "",
       "company": "AlphaGrep Securities Pvt Limited",
       "date": "2026-07-22 15:10",
-      "deadline": "2026-07-23 16:00",
+      "deadline": "2026-07-24 16:00",
       "id": "company_2_15_2026-2027",
       "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/TPJNFView.jsp?jnf_id=2&com_id=15&yop=2026-2027&user_type=SU&rollno=ROLLNO_REDACTED",
       "source": "company",
@@ -510,7 +521,7 @@
       "applied": "",
       "company": "Glean Search Technologies India Private Limited",
       "date": "2026-07-21 17:01",
-      "deadline": "2026-07-23 16:00",
+      "deadline": "2026-07-24 16:00",
       "id": "company_2_38_2026-2027",
       "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/TPJNFView.jsp?jnf_id=2&com_id=38&yop=2026-2027&user_type=SU&rollno=ROLLNO_REDACTED",
       "source": "company",
@@ -532,7 +543,7 @@
       "applied": "Y",
       "company": "HINDUSTAN UNILEVER LIMITED",
       "date": "2026-07-21 17:00",
-      "deadline": "2026-07-23 16:00",
+      "deadline": "2026-07-23 23:59",
       "id": "company_2_49_2026-2027",
       "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/TPJNFView.jsp?jnf_id=2&com_id=49&yop=2026-2027&user_type=SU&rollno=ROLLNO_REDACTED",
       "source": "company",
@@ -653,7 +664,7 @@
       "applied": "",
       "company": "AlphaGrep Securities Pvt Limited",
       "date": "2026-07-22 15:10",
-      "deadline": "2026-07-23 16:00",
+      "deadline": "2026-07-24 16:00",
       "id": "company_3_15_2026-2027",
       "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/TPJNFView.jsp?jnf_id=3&com_id=15&yop=2026-2027&user_type=SU&rollno=ROLLNO_REDACTED",
       "source": "company",
@@ -2442,6 +2453,39 @@
       "subject": "CV Submission",
       "type": "INTERNSHIP"
     },
+    "notice_247_2026-2027": {
+      "applied": null,
+      "company": "FinMechanics",
+      "date": "23-07-2026 15:42",
+      "deadline": null,
+      "id": "notice_247_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=247",
+      "source": "notice",
+      "subject": "CV Submission",
+      "type": "INTERNSHIP"
+    },
+    "notice_248_2026-2027": {
+      "applied": null,
+      "company": "HINDUSTAN UNILEVER LIMITED",
+      "date": "23-07-2026 15:43",
+      "deadline": null,
+      "id": "notice_248_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=248",
+      "source": "notice",
+      "subject": "Date extension",
+      "type": "INTERNSHIP"
+    },
+    "notice_249_2026-2027": {
+      "applied": null,
+      "company": "GLEAN SEARCH TECHNOLOGIES",
+      "date": "23-07-2026 15:43",
+      "deadline": null,
+      "id": "notice_249_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=249",
+      "source": "notice",
+      "subject": "Date extension",
+      "type": "INTERNSHIP"
+    },
     "notice_24_2026-2027": {
       "applied": null,
       "company": "Bain and Company",
@@ -2451,6 +2495,17 @@
       "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=24",
       "source": "notice",
       "subject": "CV Submission",
+      "type": "INTERNSHIP"
+    },
+    "notice_250_2026-2027": {
+      "applied": null,
+      "company": "ALPHAGREP SECURITIES",
+      "date": "23-07-2026 15:44",
+      "deadline": null,
+      "id": "notice_250_2026-2027",
+      "link": "https://erp.iitkgp.ac.in/TrainingPlacementSSO/ShowContent.jsp?year=2026-2027&id=250",
+      "source": "notice",
+      "subject": "Date extension",
       "type": "INTERNSHIP"
     },
     "notice_25_2026-2027": {
@@ -3356,6 +3411,6 @@
       "type": "INTERNSHIP"
     }
   },
-  "updated_at": "2026-07-23T09:58:42+00:00",
+  "updated_at": "2026-07-23T11:57:07+00:00",
   "version": 1
 }
