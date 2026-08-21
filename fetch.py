@@ -139,26 +139,27 @@ def parse_companies(text, roll_number=None):
             jd_args = raw_role_cell.split("'")[5].split('"')
             jnf_id, com_id, year = jd_args[1], jd_args[3], jd_args[5]
 
+            # 'link' is persisted to the snapshot (and committed to git), so it
+            # never carries the roll number — the company-overview page needs
+            # none. The roll-number-specific JD page (richer detail text) is
+            # kept only as transient 'detail_link' (see main.TRANSIENT_FIELDS)
+            # for enrich_records() to fetch from, never saved to disk.
+            record = {
+                "id": f"company_{jnf_id}_{com_id}_{year}",
+                "source": "company",
+                "type": "COMPANY",
+                "company": name,
+                "subject": role,
+                "date": _safe_text(row.find("cell[10]")),
+                # ASSUMPTION: end date format is "YYYY-MM-DD HH:MM"
+                # (mftp parses it with that strptime format).
+                "deadline": _safe_text(row.find("cell[11]"), None),
+                "link": COMPANY_DETAILS_URL.format(year, com_id),
+                "applied": _safe_text(row.find("cell[9]"), "N"),
+            }
             if roll_number:
-                link = JD_URL.format(jnf_id, com_id, year, roll_number)
-            else:
-                link = COMPANY_DETAILS_URL.format(year, com_id)
-
-            records.append(
-                {
-                    "id": f"company_{jnf_id}_{com_id}_{year}",
-                    "source": "company",
-                    "type": "COMPANY",
-                    "company": name,
-                    "subject": role,
-                    "date": _safe_text(row.find("cell[10]")),
-                    # ASSUMPTION: end date format is "YYYY-MM-DD HH:MM"
-                    # (mftp parses it with that strptime format).
-                    "deadline": _safe_text(row.find("cell[11]"), None),
-                    "link": link,
-                    "applied": _safe_text(row.find("cell[9]"), "N"),
-                }
-            )
+                record["detail_link"] = JD_URL.format(jnf_id, com_id, year, roll_number)
+            records.append(record)
         except Exception as e:
             log.warning("Skipping malformed company row: %s", e)
     return records
@@ -236,7 +237,7 @@ def enrich_records(session, headers, records):
     pollutes change detection.
     """
     for record in records:
-        url = record.get("link")
+        url = record.get("detail_link") or record.get("link")
         if not url:
             continue
         try:

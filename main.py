@@ -46,10 +46,12 @@ def _mark_failure_notified(path=None):
         log.warning("Could not write failure marker %s: %s", path, e)
 
 
-# Fields attached transiently for the alert email (per-item detail-page text)
-# but never persisted — a snapshot carrying detail text would make every later
-# run see a field mismatch and re-alert the item as "changed".
-TRANSIENT_FIELDS = ("detail",)
+# Fields attached transiently for the alert email but never persisted:
+# 'detail' (per-item detail-page text) would make every later run see a field
+# mismatch and re-alert the item as "changed"; 'detail_link' carries the
+# roll-number-specific JD URL (fetch.parse_companies) and must never reach
+# the snapshot, which is committed to a repo that may be public.
+TRANSIENT_FIELDS = ("detail", "detail_link")
 
 
 def _strip_transient(records_by_id):

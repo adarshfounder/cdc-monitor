@@ -8,9 +8,10 @@ authentication, with endpoint/parsing knowledge borrowed from
 [metakgp/mftp](https://github.com/metakgp/mftp).
 
 > **Disclaimer:** this is a personal-use tool for my own CDC alerts only.
-> It is not to be shared publicly, hosted for others, or used to forward
-> CDC notices outside the institute. Keep the repository **private** — it
-> carries your secrets configuration and monitor state.
+> It is not to be shared, hosted for others, or used to forward CDC notices
+> outside the institute. The repository can be public: credentials live only
+> in GitHub Actions secrets (never in the repo), and `data/snapshot.json`
+> carries no personally-identifying data — company/notice listings only.
 
 ## How it works
 
@@ -108,7 +109,10 @@ Optional: `python notify.py --test` sends a real test email to `ALERT_TO`.
 
 ### 5. GitHub deployment
 
-1. Push this repo to GitHub as a **private** repository.
+1. Push this repo to GitHub. Public repos get unlimited free Actions
+   minutes (private repos are capped at 2000/month, which a `*/10 * * * *`
+   schedule burns through fast) — safe to use public since no secrets or
+   personal data ever land in the repo itself, only in Actions secrets.
 2. **Settings → Secrets and variables → Actions → New repository secret**,
    one per row:
 

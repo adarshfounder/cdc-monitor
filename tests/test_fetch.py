@@ -36,6 +36,8 @@ def test_parse_notices_fixture():
 
 
 def test_parse_companies_fixture():
+    # 'link' is what gets persisted to the (possibly public) snapshot, so it
+    # must never carry the roll number, regardless of roll_number being set.
     records = parse_companies(read_fixture("companies.xml"), roll_number="24XX12345")
     assert len(records) == 3
 
@@ -46,9 +48,14 @@ def test_parse_companies_fixture():
     assert acme["date"] == "2025-07-02 09:00"
     assert acme["deadline"] == "2025-07-04 23:59"
     assert acme["applied"] == "N"
-    assert "jnf_id=JNF101" in acme["link"]
-    assert "com_id=C101" in acme["link"]
-    assert "rollno=24XX12345" in acme["link"]
+    assert "TPComView.jsp" in acme["link"]
+    assert "rollno" not in acme["link"]
+
+    # The roll-number-specific JD link lives only in transient 'detail_link'
+    # (main.TRANSIENT_FIELDS strips it before the snapshot is ever saved).
+    assert "jnf_id=JNF101" in acme["detail_link"]
+    assert "com_id=C101" in acme["detail_link"]
+    assert "rollno=24XX12345" in acme["detail_link"]
 
     assert records[1]["applied"] == "Y"
 
@@ -57,6 +64,7 @@ def test_parse_companies_without_roll_number_uses_details_link():
     records = parse_companies(read_fixture("companies.xml"))
     assert "TPComView.jsp" in records[0]["link"]
     assert "rollno" not in records[0]["link"]
+    assert "detail_link" not in records[0]
 
 
 def test_empty_fixture():

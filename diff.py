@@ -36,8 +36,13 @@ DEFAULT_SNAPSHOT_FILE = os.path.join(
     os.path.dirname(os.path.abspath(__file__)), "data", "snapshot.json"
 )
 
-# Field changes that should not trigger a "changed" alert.
-IGNORED_FIELDS = {"applied"}
+# Field changes that should not trigger a "changed" alert. 'applied' only
+# flips when you apply yourself. 'detail'/'detail_link' are transient
+# per-run fields (see main.TRANSIENT_FIELDS) that are stripped before saving
+# but are still present on the fresh (not-yet-stripped) side of this
+# comparison, so they must be ignored here too or every company record would
+# show as "changed" on every run.
+IGNORED_FIELDS = {"applied", "detail", "detail_link"}
 
 
 @dataclass
